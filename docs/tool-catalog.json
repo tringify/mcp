@@ -27059,7 +27059,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Tax zone name — unique within the market.",
+          "description": "Tax zone name — unique within the market, ignoring case.",
           "type": "string"
         },
         "subdivisions": {
@@ -27155,7 +27155,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Tax zone name — unique within the market. Leave it out to keep the saved name.",
+          "description": "Tax zone name — unique within the market, ignoring case. Leave it out to keep the saved name.",
           "type": [
             "string",
             "null"
