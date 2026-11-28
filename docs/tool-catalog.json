@@ -26746,7 +26746,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Tax class name.",
+          "description": "Tax class name, unique within the market ignoring case and surrounding spaces.",
           "type": "string"
         },
         "slug": {
@@ -26826,7 +26826,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Tax class name.",
+          "description": "Tax class name, unique within the market ignoring case and surrounding spaces.",
           "type": "string"
         },
         "slug": {
