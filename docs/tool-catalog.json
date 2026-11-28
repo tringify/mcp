@@ -3475,11 +3475,11 @@
       "additionalProperties": false,
       "properties": {
         "cursor": {
-          "description": "Opaque cursor from a previous `collections.list` response. Omit for the first page; reset when search, status, or sorting changes.",
+          "description": "`next_cursor` or `previous_cursor` from a previous list response. Omit for the first page; start again without one when search, status, or sorting changes.",
           "type": "string"
         },
         "limit": {
-          "description": "Page size.",
+          "description": "Page size, 1 to `list_max_limit` (100); defaults to `list_page_size` (50).",
           "type": "integer"
         },
         "references_metaobject": {
@@ -3491,11 +3491,11 @@
           "type": "string"
         },
         "sort_by": {
-          "description": "Sort field from the Collection list contract.",
+          "description": "`name` (default), `product_count`, `created_at` or `updated_at`.",
           "type": "string"
         },
         "sort_direction": {
-          "description": "Sort direction from the Collection list contract.",
+          "description": "`asc` (default) or `desc`.",
           "type": "string"
         },
         "status": {
@@ -3519,7 +3519,7 @@
       "additionalProperties": false,
       "properties": {
         "limit": {
-          "description": "Suggestion count.",
+          "description": "Suggestion count, 1 to `search_max_limit` (50); defaults to `search_default_limit` (10).",
           "type": "integer"
         },
         "offset": {
@@ -3798,7 +3798,7 @@
           ]
         },
         "rules": {
-          "description": "Automatic collection rules; at least one. Each rule has field, operator, optional value, include_subcategories, window_days and currency (see the Add rule endpoint for each field). Under `match_type` `all`, rules no product can meet together are rejected with `COLLECTION_RULES_CONTRADICTORY`. A tag rule value may be the tag's ID or its slug; the slug is resolved to the ID when the rule is saved.",
+          "description": "Automatic collection rules, at least one and at most `max_rules` (50); on update, the list replaces every rule. Each rule has field, operator, optional value, include_subcategories, window_days and currency (see the Add rule endpoint for each field). Under `match_type` `all`, rules no product can meet together are rejected with `COLLECTION_RULES_CONTRADICTORY`. A tag rule value may be the tag's ID or its slug; the slug is resolved to the ID when the rule is saved.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -3869,7 +3869,7 @@
           ]
         },
         "template_handle": {
-          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in list_theme_templates (`resource_type` `collection`).",
+          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in List theme templates (`resource_type` `collection`).",
           "type": [
             "string",
             "null"
@@ -3959,7 +3959,7 @@
           ]
         },
         "rules": {
-          "description": "Automatic collection rules; at least one. Each rule has field, operator, optional value, include_subcategories, window_days and currency (see the Add rule endpoint for each field). Under `match_type` `all`, rules no product can meet together are rejected with `COLLECTION_RULES_CONTRADICTORY`. A tag rule value may be the tag's ID or its slug; the slug is resolved to the ID when the rule is saved.",
+          "description": "Automatic collection rules, at least one and at most `max_rules` (50); on update, the list replaces every rule. Each rule has field, operator, optional value, include_subcategories, window_days and currency (see the Add rule endpoint for each field). Under `match_type` `all`, rules no product can meet together are rejected with `COLLECTION_RULES_CONTRADICTORY`. A tag rule value may be the tag's ID or its slug; the slug is resolved to the ID when the rule is saved.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -4030,7 +4030,7 @@
           ]
         },
         "template_handle": {
-          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in list_theme_templates (`resource_type` `collection`).",
+          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in List theme templates (`resource_type` `collection`).",
           "type": [
             "string",
             "null"
@@ -4165,7 +4165,7 @@
       "additionalProperties": false,
       "properties": {
         "cursor": {
-          "description": "Opaque cursor from this collection's previous response. Omit for the first page; reset when the page size or search changes.",
+          "description": "`next_cursor` or `previous_cursor` from this collection's previous response. Omit for the first page; start again without one when the page size or search changes.",
           "type": "string"
         },
         "id": {
@@ -4174,7 +4174,7 @@
           "type": "string"
         },
         "limit": {
-          "description": "Page size.",
+          "description": "Page size, 1 to `list_max_limit` (100); defaults to `list_page_size` (50).",
           "type": "integer"
         }
       },
@@ -4197,7 +4197,7 @@
       "additionalProperties": false,
       "properties": {
         "cursor": {
-          "description": "Opaque cursor from this collection's previous response. Omit for the first page; reset when the page size or search changes.",
+          "description": "`next_cursor` or `previous_cursor` from this collection's previous response. Omit for the first page; start again without one when the page size or search changes.",
           "type": "string"
         },
         "id": {
@@ -4206,7 +4206,7 @@
           "type": "string"
         },
         "limit": {
-          "description": "Page size.",
+          "description": "Page size, 1 to `list_max_limit` (100); defaults to `list_page_size` (50).",
           "type": "integer"
         },
         "search": {
@@ -4284,7 +4284,7 @@
           "type": "string"
         },
         "value": {
-          "description": "Rule value, required for `equals`, `not_equals`, `contains` and `not_contains` and not accepted for `is_empty` and `is_not_empty`. Tag rules take the tag's ID as a string (for example `\"7\"`) or its slug (for example `\"summer-sale\"`): a slug is resolved to the tag ID when the rule is saved, and the rule stores and returns the ID with the tag's name in `value_label`. A value that is the ID of a tag in this store is read as that ID, even when another tag has it as its slug. An ID or slug that matches no tag in this store is rejected with `COLLECTION_RULE_TAG_NOT_FOUND`. Category, vendor and brand rules take the entity's numeric ID as a string, not its slug or name. Title rules take the text to match, case-insensitively, against the product's title and its translated titles in every store language (`equals`, `contains`, `starts_with` and `ends_with` match when any of them does; `not_equals` and `not_contains` only when none does; `is_empty` and `is_not_empty` read the source title). `price` and `regular_price` take an amount (up to 4 decimals) in the rule's `currency`, the store's base currency when it has none, for `greater_than` and `less_than`, or `from..to` for `between` (both included); they compare the lowest of the product's prices set in that currency, where `price` is the sale price while a sale runs, and a product with no price set in it matches no such rule. `stock` takes a whole number of available units across tracked stock. `created` takes a number of days (1 to 3650) for `within_last_days` and `not_within_last_days`. `option` takes an option value's numeric ID and matches products with a variant that has it. `on_sale` and `in_stock` take no value with `is_true` and `is_false`; a product with any untracked variant is in stock. Price, stock and option rules follow product changes within about a minute, and sales that start or end on a schedule within about ten minutes. Product-number fields cover the last `window_days` days and are recomputed once a day per store: `units_sold` (units sold less units refunded) and `views` (product page views) take a whole number for `greater_than` and `less_than`, or `from..to` for `between`; `best_seller` and `most_viewed` take N (1 to 1000) for `in_top` and match the store's N products with the most units sold or views among those shoppers can browse on the Online Store (active, not gift-only, not hidden from listings, available on the Online Store; ties share a rank); `sales_growth` takes a percentage for `greater_than` and matches products whose units sold rose by more than it over the same number of days before, where a product with sales now and none before always matches; `viewed_not_bought` takes a number of views for `greater_than` and matches products viewed more than that many times with no sales.",
+          "description": "Rule value, required by every operator except `is_empty`, `is_not_empty`, `is_true` and `is_false`, which take none. Tag rules take the tag's ID as a string (for example `\"7\"`) or its slug (for example `\"summer-sale\"`): a slug is resolved to the tag ID when the rule is saved, and the rule stores and returns the ID with the tag's name in `value_label`. A value that is the ID of a tag in this store is read as that ID, even when another tag has it as its slug. An ID or slug that matches no tag in this store is rejected with `COLLECTION_RULE_TAG_NOT_FOUND`. Category, vendor and brand rules take the entity's numeric ID as a string, not its slug or name. Title rules take `contains` or `not_contains` and the text to look for (up to 200 characters), matched case-insensitively and accent-sensitively against the product's title and its translated titles in every store language: `contains` matches when any of them contains it, `not_contains` only when none does. `price` and `regular_price` take an amount (up to 4 decimals) in the rule's `currency`, the store's base currency when it has none, for `greater_than` and `less_than`, or `from..to` for `between` (both included); they compare the lowest of the product's prices set in that currency, where `price` is the sale price while a sale runs, and a product with no price set in it matches no such rule. `stock` takes a whole number of available units across tracked stock for `greater_than` and `less_than`. `created` takes a number of days (1 to 3650) for `within_last_days` and `not_within_last_days`. `option` takes an option value's numeric ID for `equals` and `not_equals` and matches products with a variant that has it. `on_sale` and `in_stock` take no value with `is_true` and `is_false`; a product with any untracked variant is in stock. Price, stock and option rules follow product changes within about a minute, and sales that start or end on a schedule within about ten minutes. Product-number fields cover the last `window_days` days and are recomputed once a day per store: `units_sold` (units sold less units refunded) and `views` (product page views) take a whole number for `greater_than` and `less_than`, or `from..to` for `between`; `best_seller` and `most_viewed` take N (1 to 1000) for `in_top` and match the store's N products with the most units sold or views among those shoppers can browse on the Online Store (active, not gift-only, not hidden from listings, available on the Online Store; ties share a rank); `sales_growth` takes a whole percentage (0 to 1000000) for `greater_than` and matches products whose units sold rose by more than it over the same number of days before, where a product with sales now and none before always matches; `viewed_not_bought` takes a number of views for `greater_than` and matches products viewed more than that many times with no sales. Only active products are ever matched.",
           "type": [
             "string",
             "null"
@@ -4351,7 +4351,7 @@
           "type": "string"
         },
         "value": {
-          "description": "Rule value, required for `equals`, `not_equals`, `contains` and `not_contains` and not accepted for `is_empty` and `is_not_empty`. Tag rules take the tag's ID as a string (for example `\"7\"`) or its slug (for example `\"summer-sale\"`): a slug is resolved to the tag ID when the rule is saved, and the rule stores and returns the ID with the tag's name in `value_label`. A value that is the ID of a tag in this store is read as that ID, even when another tag has it as its slug. An ID or slug that matches no tag in this store is rejected with `COLLECTION_RULE_TAG_NOT_FOUND`. Category, vendor and brand rules take the entity's numeric ID as a string, not its slug or name. Title rules take the text to match, case-insensitively, against the product's title and its translated titles in every store language (`equals`, `contains`, `starts_with` and `ends_with` match when any of them does; `not_equals` and `not_contains` only when none does; `is_empty` and `is_not_empty` read the source title). `price` and `regular_price` take an amount (up to 4 decimals) in the rule's `currency`, the store's base currency when it has none, for `greater_than` and `less_than`, or `from..to` for `between` (both included); they compare the lowest of the product's prices set in that currency, where `price` is the sale price while a sale runs, and a product with no price set in it matches no such rule. `stock` takes a whole number of available units across tracked stock. `created` takes a number of days (1 to 3650) for `within_last_days` and `not_within_last_days`. `option` takes an option value's numeric ID and matches products with a variant that has it. `on_sale` and `in_stock` take no value with `is_true` and `is_false`; a product with any untracked variant is in stock. Price, stock and option rules follow product changes within about a minute, and sales that start or end on a schedule within about ten minutes. Product-number fields cover the last `window_days` days and are recomputed once a day per store: `units_sold` (units sold less units refunded) and `views` (product page views) take a whole number for `greater_than` and `less_than`, or `from..to` for `between`; `best_seller` and `most_viewed` take N (1 to 1000) for `in_top` and match the store's N products with the most units sold or views among those shoppers can browse on the Online Store (active, not gift-only, not hidden from listings, available on the Online Store; ties share a rank); `sales_growth` takes a percentage for `greater_than` and matches products whose units sold rose by more than it over the same number of days before, where a product with sales now and none before always matches; `viewed_not_bought` takes a number of views for `greater_than` and matches products viewed more than that many times with no sales.",
+          "description": "Rule value, required by every operator except `is_empty`, `is_not_empty`, `is_true` and `is_false`, which take none. Tag rules take the tag's ID as a string (for example `\"7\"`) or its slug (for example `\"summer-sale\"`): a slug is resolved to the tag ID when the rule is saved, and the rule stores and returns the ID with the tag's name in `value_label`. A value that is the ID of a tag in this store is read as that ID, even when another tag has it as its slug. An ID or slug that matches no tag in this store is rejected with `COLLECTION_RULE_TAG_NOT_FOUND`. Category, vendor and brand rules take the entity's numeric ID as a string, not its slug or name. Title rules take `contains` or `not_contains` and the text to look for (up to 200 characters), matched case-insensitively and accent-sensitively against the product's title and its translated titles in every store language: `contains` matches when any of them contains it, `not_contains` only when none does. `price` and `regular_price` take an amount (up to 4 decimals) in the rule's `currency`, the store's base currency when it has none, for `greater_than` and `less_than`, or `from..to` for `between` (both included); they compare the lowest of the product's prices set in that currency, where `price` is the sale price while a sale runs, and a product with no price set in it matches no such rule. `stock` takes a whole number of available units across tracked stock for `greater_than` and `less_than`. `created` takes a number of days (1 to 3650) for `within_last_days` and `not_within_last_days`. `option` takes an option value's numeric ID for `equals` and `not_equals` and matches products with a variant that has it. `on_sale` and `in_stock` take no value with `is_true` and `is_false`; a product with any untracked variant is in stock. Price, stock and option rules follow product changes within about a minute, and sales that start or end on a schedule within about ten minutes. Product-number fields cover the last `window_days` days and are recomputed once a day per store: `units_sold` (units sold less units refunded) and `views` (product page views) take a whole number for `greater_than` and `less_than`, or `from..to` for `between`; `best_seller` and `most_viewed` take N (1 to 1000) for `in_top` and match the store's N products with the most units sold or views among those shoppers can browse on the Online Store (active, not gift-only, not hidden from listings, available on the Online Store; ties share a rank); `sales_growth` takes a whole percentage (0 to 1000000) for `greater_than` and matches products whose units sold rose by more than it over the same number of days before, where a product with sales now and none before always matches; `viewed_not_bought` takes a number of views for `greater_than` and matches products viewed more than that many times with no sales. Only active products are ever matched.",
           "type": [
             "string",
             "null"
