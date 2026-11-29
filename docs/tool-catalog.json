@@ -16616,6 +16616,49 @@
     ]
   },
   {
+    "api_key": "orders.confirmation.resend",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/orders/{id}/resend-confirmation",
+    "description": "Send the order's Order Placed email or message to its customer again. Goes only to the order's own customer email and phone, with the store's current Order Placed email or message rendered from the order as it is now. Only for orders that are sales (paid, cash on delivery, pay later or created by staff), not cancelled, not imported, from a sales channel that allows contacting the customer; each requested channel must be on in customer notification settings, have an address, and (for a message) a ready SMS or WhatsApp channel. If either requested channel is refused, nothing is sent: ORDER_CONFIRMATION_RESEND_UNAVAILABLE with error.details.reason and error.details.channel. Each channel waits 5 minutes between resends (ORDER_CONFIRMATION_RESEND_TOO_SOON, error.details.retry_after) and an order can be resent 10 times (ORDER_CONFIRMATION_RESEND_LIMIT). Read the order's confirmation_resends first: it says per channel whether a resend is available and why not. Recorded on the order timeline; sends no webhook. Returns the order.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Order id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "email": {
+          "description": "Send the Order Placed email to the order's customer email address.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "message": {
+          "description": "Send the Order Placed message to the order's phone, by SMS or WhatsApp.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "idempotency_key": {
+          "description": "Stable key for this exact request, up to 255 characters. Reuse it only to repeat the same request after an uncertain response.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "idempotency_key"
+      ],
+      "type": "object"
+    },
+    "name": "resend_order_confirmation",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
     "api_key": "orders.refunds.options",
     "api_method": "GET",
     "api_path": "/api/2025-01/orders/{id}/refund-options",

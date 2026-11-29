@@ -1,5 +1,12 @@
 # Changelog
 
+## Resend the Order Placed notification — 29 November 2026
+
+- `resend_order_confirmation` sends an order's Order Placed email or message to its own customer again, with the store's current Order Placed email or message. It takes `email`, `message` (at least one true) and `idempotency_key`.
+- Only orders that are sales, not cancelled and not imported, from a channel that allows contacting the customer, can be resent; each requested channel must be on in customer notification settings and have an address, and a message needs a ready SMS or WhatsApp channel. Refusals are `ORDER_CONFIRMATION_RESEND_UNAVAILABLE` with `error.details.reason` (`not_a_sale`, `cancelled`, `imported`, `channel_forbids`, `notification_disabled`, `no_email`, `no_phone`, `message_channel_not_ready`, `test_order_contact`).
+- Each channel can be resent once every 5 minutes (`ORDER_CONFIRMATION_RESEND_TOO_SOON`, `error.details.retry_after`) and an order 10 times (`ORDER_CONFIRMATION_RESEND_LIMIT`).
+- `get_order` returns `confirmation_resends`: `count`, `max`, `remaining`, `last_at`, `next_available_at`, and per channel (`email`, `message`) `available`, `reason`, `reason_display`, `last_at` and `next_available_at`.
+
 ## Returns and exchanges — 29 November 2026
 
 - Returns are back: `get_return_settings`, `update_return_settings`, `list_returns`, `get_return`, `list_order_returns`, `create_order_return`, `create_return`, `approve_return`, `mark_return_in_transit`, `decline_return`, `receive_return` and `close_return`.

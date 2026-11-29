@@ -1073,7 +1073,7 @@ Value translations require both owner and Languages access: read for get, write 
 
 ## Orders: lists, fulfilment, refunds and settings
 
-Use `get_order_refund_options` before `refund_order`: it returns what the order can still give back, the destinations it can use, and `can_cancel_order` (whether `refund_order` can also cancel the order with `cancel_order: true` when nothing has shipped and the refund covers every unshipped unit). `retry_order_refunds` retries a refund whose provider payout failed and `redirect_order_refunds` sends it to another destination the order allows. `cancel_order` cancels with or without a refund. Fulfilments are created with `create_order_fulfillment`; `update_fulfillment_tracking`, `update_fulfillment_status` and `record_fulfillment_event` move a shipment forward, and `cancel_order_fulfillment` cancels one that has not shipped.
+Use `get_order_refund_options` before `refund_order`: it returns what the order can still give back, the destinations it can use, and `can_cancel_order` (whether `refund_order` can also cancel the order with `cancel_order: true` when nothing has shipped and the refund covers every unshipped unit). `retry_order_refunds` retries a refund whose provider payout failed and `redirect_order_refunds` sends it to another destination the order allows. `cancel_order` cancels with or without a refund. `resend_order_confirmation` sends the order's Order Placed email or message to its own customer again (`email`, `message`, `idempotency_key`); read the order's `confirmation_resends` first, which says per channel whether it can go now and why not. Fulfilments are created with `create_order_fulfillment`; `update_fulfillment_tracking`, `update_fulfillment_status` and `record_fulfillment_event` move a shipment forward, and `cancel_order_fulfillment` cancels one that has not shipped.
 
 Fake Pay is a simulator and moves no real money. Use `get_order` and the ordinary refund tools to show the platform’s recorded results. The platform reads the app’s live status endpoints; browser returns and provider notifications never establish payment. There are no separate merchant tools for the app’s signed provider operations.
 
@@ -1081,6 +1081,7 @@ Fake Pay is a simulator and moves no real money. Use `get_order` and the ordinar
 | --- | --- | --- |
 | `list_orders` | `GET /api/2025-01/orders` | store:orders:read |
 | `cancel_order` | `POST /api/2025-01/orders/{id}/cancel` | store:orders:write |
+| `resend_order_confirmation` | `POST /api/2025-01/orders/{id}/resend-confirmation` | store:orders:write |
 | `get_order_refund_options` | `GET /api/2025-01/orders/{id}/refund-options` | store:orders:read |
 | `refund_order` | `POST /api/2025-01/orders/{id}/refunds` | store:orders:write |
 | `retry_order_refunds` | `POST /api/2025-01/orders/{id}/refunds/{refund_id}/retry` | store:orders:write |
