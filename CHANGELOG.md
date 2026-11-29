@@ -1,5 +1,12 @@
 # Changelog
 
+## Customer addresses, privacy requests, journey and bulk status — 29 November 2026
+
+- Customer addresses: `list_customer_addresses`, `get_customer_address`, `create_customer_address`, `update_customer_address`, `set_default_customer_address` and `delete_customer_address`. Addresses follow their country's address rules; one default per address type. Changes send the `customer_addresses/create`, `customer_addresses/update` and `customer_addresses/delete` webhooks.
+- Privacy requests: `get_privacy_request_limits`, `list_privacy_requests`, `get_privacy_request` (history in `events`; an approved deletion that cannot run yet is `processing` with `waiting`: `reason`, `reason_display`, `since` and, for `open_orders`, the open orders), `record_privacy_request`, `approve_privacy_request`, `decline_privacy_request`, `extend_privacy_request`, `hold_privacy_request` and `release_privacy_request_hold`. They use `store:customers:read` and `store:customers:write`.
+- `list_customer_journey` reads a customer's timeline. `bulk_set_customer_status` enables or disables customers by id and returns `updated`, `unchanged` and `not_found`. `update_customer_store_credit_settings` replaces the Store Credit checkout policy.
+- `list_customers` filters by `rto_count_min` and `rto_count_max` and sorts by `rto_desc` and `rto_asc`; customers carry `email_verified_at` and `last_login_at`.
+
 ## Resend the Order Placed notification — 29 November 2026
 
 - `resend_order_confirmation` sends an order's Order Placed email or message to its own customer again, with the store's current Order Placed email or message. It takes `email`, `message` (at least one true) and `idempotency_key`.

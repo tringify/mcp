@@ -658,6 +658,28 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `add_customer_group_members` | `POST /api/2025-01/customer-groups/{id}/members` | store:customers:write |
 | `remove_customer_group_members` | `POST /api/2025-01/customer-groups/{id}/members/remove` | store:customers:write |
 | `impact_customer_group` | `GET /api/2025-01/customer-groups/{id}/impact` | store:customers:read |
+| `create_customer_bulk_operation` | `POST /api/2025-01/customers/bulk-operations` | store:customers:write |
+| `get_customer_bulk_operation` | `GET /api/2025-01/customers/bulk-operations/{operationId}` | store:customers:write |
+| `cancel_customer_bulk_operation` | `POST /api/2025-01/customers/bulk-operations/{operationId}/cancel` | store:customers:write |
+| `acknowledge_customer_bulk_operation` | `POST /api/2025-01/customers/bulk-operations/{operationId}/acknowledge` | store:customers:write |
+| `list_customer_journey` | `GET /api/2025-01/customers/{id}/journey` | store:customers:read |
+| `bulk_set_customer_status` | `POST /api/2025-01/customers/bulk-status` | store:customers:write |
+| `list_customer_addresses` | `GET /api/2025-01/customers/{id}/addresses` | store:customers:read |
+| `get_customer_address` | `GET /api/2025-01/customers/{id}/addresses/{addressId}` | store:customers:read |
+| `create_customer_address` | `POST /api/2025-01/customers/{id}/addresses` | store:customers:write |
+| `update_customer_address` | `PUT /api/2025-01/customers/{id}/addresses/{addressId}` | store:customers:write |
+| `set_default_customer_address` | `POST /api/2025-01/customers/{id}/addresses/{addressId}/default` | store:customers:write |
+| `delete_customer_address` | `DELETE /api/2025-01/customers/{id}/addresses/{addressId}` | store:customers:write |
+| `update_customer_store_credit_settings` | `PUT /api/2025-01/customers/store-credit/settings` | store:customers:write |
+| `get_privacy_request_limits` | `GET /api/2025-01/privacy-requests/limits` | store:customers:read |
+| `list_privacy_requests` | `GET /api/2025-01/privacy-requests` | store:customers:read |
+| `get_privacy_request` | `GET /api/2025-01/privacy-requests/{id}` | store:customers:read |
+| `record_privacy_request` | `POST /api/2025-01/privacy-requests` | store:customers:write |
+| `approve_privacy_request` | `POST /api/2025-01/privacy-requests/{id}/approve` | store:customers:write |
+| `decline_privacy_request` | `POST /api/2025-01/privacy-requests/{id}/decline` | store:customers:write |
+| `extend_privacy_request` | `POST /api/2025-01/privacy-requests/{id}/extend` | store:customers:write |
+| `hold_privacy_request` | `POST /api/2025-01/privacy-requests/{id}/hold` | store:customers:write |
+| `release_privacy_request_hold` | `POST /api/2025-01/privacy-requests/{id}/release-hold` | store:customers:write |
 
 ## Inventory, inventory groups and locations
 
@@ -1005,6 +1027,8 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `preview_metaobject` | `POST /api/2025-01/metaobjects/{metaobjectId}/preview` | store:metaobjects:read |
 | `get_metaobject_theme_samples` | `GET /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:read |
 | `add_metaobject_theme_samples` | `POST /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:write |
+| `bulk_file_usage` | `POST /api/2025-01/files/usage` | store:files:read |
+| `list_file_videoss` | `GET /api/2025-01/files/videos` | store:ai.image_generation:write, store:files:read |
 
 ## Customer emails
 
@@ -1081,7 +1105,6 @@ Fake Pay is a simulator and moves no real money. Use `get_order` and the ordinar
 | --- | --- | --- |
 | `list_orders` | `GET /api/2025-01/orders` | store:orders:read |
 | `cancel_order` | `POST /api/2025-01/orders/{id}/cancel` | store:orders:write |
-| `resend_order_confirmation` | `POST /api/2025-01/orders/{id}/resend-confirmation` | store:orders:write |
 | `get_order_refund_options` | `GET /api/2025-01/orders/{id}/refund-options` | store:orders:read |
 | `refund_order` | `POST /api/2025-01/orders/{id}/refunds` | store:orders:write |
 | `retry_order_refunds` | `POST /api/2025-01/orders/{id}/refunds/{refund_id}/retry` | store:orders:write |
@@ -1282,6 +1305,17 @@ Read and answer the store's customer messages: email (including contact-form mes
 | `delete_inbox_message` | `DELETE /api/2025-01/inbox/conversations/{id}` | store:customers:write |
 | `bulk_delete_inbox_messages` | `POST /api/2025-01/inbox/conversations/bulk-delete` | store:customers:write |
 | `context_inbox` | `GET /api/2025-01/inbox/conversations/{id}/context` | store:customers:read |
+| `get_inbox_live_chat` | `GET /api/2025-01/inbox/live-chat` | store:customers:read |
+| `update_inbox_live_chat` | `PUT /api/2025-01/inbox/live-chat` | store:customers:write |
+| `list_inbox_assigneess` | `GET /api/2025-01/inbox/assignees` | store:customers:read |
+| `open_inbox_case` | `POST /api/2025-01/inbox/conversations/{id}/case` | store:customers:write |
+| `update_inbox_case` | `PUT /api/2025-01/inbox/conversations/{id}/case` | store:customers:write |
+| `create_inbox_notes` | `POST /api/2025-01/inbox/conversations/{id}/notes` | store:customers:write |
+| `delete_inbox_notes` | `DELETE /api/2025-01/inbox/conversations/{id}/notes/{note_id}` | store:customers:write |
+| `preview_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations/preview` | store:customers:read |
+| `create_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations` | store:customers:write |
+| `get_inbox_bulk_operations` | `GET /api/2025-01/inbox/bulk-operations/{operation_id}` | store:customers:read |
+| `cancel_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations/{operation_id}/cancel` | store:customers:write |
 
 ## Content Studio posts
 
