@@ -577,7 +577,7 @@
     "api_key": "reviews.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/reviews/limits",
-    "description": "Fetch review moderation limits and enums. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews/limits. Only the connected store is accessible.",
+    "description": "Fetch review moderation limits and enums. Returns the current limits and supported values for review lists, content, photos, moderation, and display. Use these values to configure your app. `photo_storage` reports this store's plan allowance and current review-photo usage, including reserved uploads. It contains limit_bytes, used_bytes, reserved_bytes, available_bytes, uploads_available, reason, message, label, reserved_display, deleting_bytes and deleting_display. Deleting bytes remain included in used_bytes until the files are removed. Photo uploads stop when capacity is exhausted; ratings and text reviews remain available. `status_options` lists each review status `value` with its English display `label`. `moderation_modes` are the values of the `moderation_mode` setting; `disabled` turns reviews off. `list_page_size` is the default `limit`, `list_max_limit` the largest, and `page_size_options` the page sizes Store Admin offers. `bulk_max` caps `review_ids` in a bulk action; a `filter` has no cap. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -592,7 +592,7 @@
     "api_key": "reviews.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/reviews",
-    "description": "List the store-wide product review moderation queue. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews. Only the connected store is accessible.",
+    "description": "List the store-wide product review moderation queue. Search and filters run before pagination. The default sort is newest first. Pages follow next_cursor; has_more is false on the last page. total is exact, except when the list is filtered by search, has_store_response, or rating or ratings without status=approved: then it counts at most the first 10,000 matches and sets total_capped. `stats` summarises approved reviews (`average_rating` is not rounded; round it for display) and `status_counts` counts reviews in each status, for the whole store, or for one product when product_id is set; the other filters do not change them. `enable_responses` is the store's Allow store responses setting. An invalid or oversized limit is rejected. Fields you have no scope for are left out: `reviewer_email` and `customer_id` need `read_customers`, `product_title` needs `read_products`, and `order_id` needs `read_orders`. `verification_source` is `order` for a qualifying Tringify purchase or valid invitation, `import` for verification claimed in an imported CSV, or `none`. `verified_purchase` is true for either verified source; use the source to label imported claims distinctly. Each review has the same fields as Get review, and `status_display`, its `status` as shown in Tringify, in English. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -644,7 +644,7 @@
     "api_key": "reviews.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/reviews/{id}",
-    "description": "Fetch one review in this store. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews/{id}. Only the connected store is accessible.",
+    "description": "Fetch one review in this store. Returns the moderation record, photos, helpful and unhelpful vote counts, and store response. Optional fields are left out when empty: `title`, `variant_id` (the variant reviewed), `moderation_reason`, `moderated_at` and `moderated_by` (when the status was last changed by a moderator, and the staff member's user ID), `store_response`, `store_response_at` and `store_response_by`. Each `images` entry has the photo `id` (used to remove it), `url`, `width`, `height` and `sort_order`. `is_edited` is always false: a submitted review is never edited. `verification_source` is `order`, `import`, or `none`; an imported claim has not been checked against Tringify orders. It does not list individual voters. Fields you have no scope for are left out: `reviewer_email` and `customer_id` need `read_customers`, `product_title` needs `read_products`, and `order_id` needs `read_orders`. `status_display` is its `status` as shown in Tringify, in English. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews/{id}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -668,7 +668,7 @@
     "api_key": "reviews.moderate",
     "api_method": "PUT",
     "api_path": "/api/2025-01/reviews/{id}",
-    "description": "Approve, reject, hide or mark one review as spam. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/reviews/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Approve, reject, hide or mark one review as spam. Sets the status and the moderation reason; leaving reason out or empty clears the saved reason. A review cannot be moved back to pending. Responds with ADMIN_REVIEW_APPROVED, ADMIN_REVIEW_REJECTED, ADMIN_REVIEW_HIDDEN or ADMIN_REVIEW_MARKED_SPAM and sends reviews/update with `status` and `moderation_reason` in `changed_fields`, also when the status is unchanged. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/reviews/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -685,7 +685,7 @@
           ]
         },
         "status": {
-          "description": "approved, rejected, hidden, or spam. Spam puts the reviewer's email and IP address on the store's block list for reviews, blog comments and the contact form for 90 days; moving the review out of spam to approved or pending takes them off.",
+          "description": "approved, rejected, hidden, or spam; a review cannot be moved back to pending. Spam puts the reviewer's email and IP address on the store's block list for reviews, blog comments and the contact form for 90 days; approving the review later takes them off again, while rejecting or hiding it keeps them.",
           "type": "string"
         }
       },
@@ -704,7 +704,7 @@
     "api_key": "reviews.respond",
     "api_method": "PUT",
     "api_path": "/api/2025-01/reviews/{id}/response",
-    "description": "Add or replace the merchant response. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/reviews/{id}/response. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Add or replace the merchant response. Responses must be enabled and the review must be approved; otherwise the request is refused with 409. The response is saved trimmed, replacing any earlier one, with `store_response_at` set to now. Responds with ADMIN_REVIEW_RESPONSE_SAVED and sends reviews/update with `store_response` in `changed_fields`. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/reviews/{id}/response. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -733,7 +733,7 @@
     "api_key": "reviews.response.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/reviews/{id}/response",
-    "description": "Remove the store response from one review. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/reviews/{id}/response. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Remove the store response from one review. Only the store response is removed; the review keeps its status and content. Responds with ADMIN_REVIEW_RESPONSE_REMOVED and sends a review update event with `store_response` in `changed_fields`. You can remove a response regardless of the review status or whether responses are enabled. Removing a response that is already gone succeeds without changes or an event. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/reviews/{id}/response. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -757,7 +757,7 @@
     "api_key": "reviews.photo.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/reviews/{id}/images/{imageId}",
-    "description": "Remove one photo while keeping its review. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/reviews/{id}/images/{imageId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Remove one photo while keeping its review. Use the image id returned in the review's images array. The review's rating, text and status are unchanged. Removing an already absent image from an existing review succeeds. Photo storage is released after the file is deleted. A removal emits reviews/update with images in changed_fields; removing an absent image emits nothing. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/reviews/{id}/images/{imageId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -787,7 +787,7 @@
     "api_key": "reviews.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/reviews/{id}",
-    "description": "Permanently delete one review. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/reviews/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Permanently delete one review. Deletes the review, its photo attachments and votes, responds with ADMIN_REVIEW_DELETED and sends reviews/delete. Photo removal may finish after the deletion response. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/reviews/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -811,7 +811,7 @@
     "api_key": "reviews.bulk-moderate",
     "api_method": "POST",
     "api_path": "/api/2025-01/reviews/bulk-moderate",
-    "description": "Queue approval, rejection, hiding or marking as spam of selected reviews, or of every review matching a filter. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/reviews/bulk-moderate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Queue approval, rejection, hiding or marking as spam of selected reviews, or of every review matching a filter. Returns HTTP 202 with an operation ID; acceptance does not mean the reviews have changed yet. Poll Get review bulk operation until completed or failed. Reusing operation_id with identical input returns the same operation (HTTP 200 if already finished); different input returns 409. Send review_ids (up to bulk_max) or filter, not both. Existing selected reviews are changed together; missing review IDs are reported as per-review failures while valid IDs can succeed. A filter selects every review that matches it and was created before the request, with no bulk_max; it is processed in steps, so processed_count rises until the operation completes, and reviews that stop matching before their step are left alone. Polling and acknowledgement require write_reviews and are restricted to the creating credential. Results remain available for 30 days after completion. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/reviews/bulk-moderate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -844,7 +844,7 @@
           ]
         },
         "status": {
-          "description": "approved, rejected, hidden, or spam. Spam puts the reviewer's email and IP address on the store's block list for reviews, blog comments and the contact form for 90 days; moving the review out of spam to approved or pending takes them off.",
+          "description": "approved, rejected, hidden, or spam; a review cannot be moved back to pending. Spam puts the reviewer's email and IP address on the store's block list for reviews, blog comments and the contact form for 90 days; approving the review later takes them off again, while rejecting or hiding it keeps them.",
           "type": "string"
         }
       },
@@ -863,7 +863,7 @@
     "api_key": "reviews.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/reviews/bulk-delete",
-    "description": "Queue permanent deletion of selected reviews, or of every review matching a filter, with their photos and votes. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/reviews/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Queue permanent deletion of selected reviews, or of every review matching a filter, with their photos and votes. Returns HTTP 202 with an operation ID; acceptance does not mean the reviews have changed yet. Poll Get review bulk operation until completed or failed. Reusing operation_id with identical input returns the same operation (HTTP 200 if already finished); different input returns 409. Send review_ids (up to bulk_max) or filter, not both. Existing selected reviews are changed together; missing review IDs are reported as per-review failures while valid IDs can succeed. A filter selects every review that matches it and was created before the request, with no bulk_max; it is processed in steps, so processed_count rises until the operation completes, and reviews that stop matching before their step are left alone. Polling and acknowledgement require write_reviews and are restricted to the creating credential. Results remain available for 30 days after completion. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/reviews/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -903,7 +903,7 @@
     "api_key": "reviews.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/reviews/bulk-operations/{operationId}",
-    "description": "Read a queued bulk action and its saved results. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a queued bulk action and its saved results. Use the operation UUID returned when queueing the action, or `current` for your oldest unacknowledged action. Only the credential that created it can retrieve it. Status is queued, completed, or failed. A finished operation's `code` says how it ended: `ADMIN_REVIEWS_BULK_UPDATED` or `ADMIN_REVIEWS_BULK_DELETED` when every selected review succeeded, `ADMIN_REVIEWS_BULK_PARTIAL` when some `review_ids` failed (each failed result carries `success` false, its `code` and an English `error`, for example `ADMIN_REVIEW_NOT_FOUND` for a review that no longer exists). For review_ids, completed results include one entry per selected review and a failed operation saved no review changes. For a filter, processed_count grows while the action runs, results stay empty, and a failed operation keeps the processed_count reviews it already changed (ADMIN_REVIEW_BULK_OPERATION_STOPPED), or changed none (ADMIN_REVIEW_BULK_OPERATION_FAILED). A filter moderation counts only reviews whose status it changed. A failed operation carries `error` with its `code` and `message`. `target_status` is the status a moderation sets. Results remain available for 30 days after completion. `current` returns `operation: null` when nothing remains to acknowledge. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -927,7 +927,7 @@
     "api_key": "reviews.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/reviews/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished result as seen. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/reviews/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished result as seen. After presenting a completed or failed result, acknowledge its UUID. This removes it from `current`; it remains retrievable by UUID during the 30-day retention period. Repeating acknowledgement is safe. Queued operations cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/reviews/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -951,7 +951,7 @@
     "api_key": "reviews.settings.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/reviews/settings",
-    "description": "Fetch the store's review submission, moderation, and display settings. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews/settings. Only the connected store is accessible.",
+    "description": "Fetch the store's review submission, moderation, and display settings. Every authorized merchant or app observes the same store-scoped values. `allow_images` is the saved merchant preference. `photos_available` combines it with the live review-photo storage allowance; quota exhaustion never overwrites the preference. `photo_storage` has the same shape as Review limits. Imported photos use the allowance too, independently of allow_images. `review_request_type_info` describes, in English, the Review Request notification that `review_request_delay_days` schedules: `name`, a one-line `description`, `sent_when`, `category` (`key` `promotional`, with its `label` and `description`), `conditions` (what every send also needs: its channel switched on and the customer's contact, with its default), `channels`, `required` (false: the merchant can switch it off), `related_settings` (the settings that control it, each a `key` with a `label`) and `tax_details` (always false here). `created_at` and `updated_at` are absent until the settings are first saved. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/reviews/settings. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -966,7 +966,7 @@
     "api_key": "reviews.settings.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/reviews/settings",
-    "description": "Patch review submission, moderation, and display settings. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/reviews/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Patch review submission, moderation, and display settings. Omitted fields remain unchanged. A patch that changes nothing returns the settings as they are, without an event. Content filters apply on their own: each one that is on refuses matching submissions, whatever the moderation mode. `require_purchase` and `allow_anonymous` cannot both be true. The minimum content length must be less than the maximum. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/reviews/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -1051,14 +1051,14 @@
           ]
         },
         "moderation_mode": {
-          "description": "auto_approve publishes each review that passes the content filters as soon as it is submitted, unless flag_low_ratings holds it for approval; manual keeps every review pending until it is approved; disabled stops new reviews and helpful votes and hides existing reviews from the storefront. Default auto_approve.",
+          "description": "auto_approve publishes each review that passes the content filters as soon as it is submitted, unless flag_low_ratings holds it for approval; manual keeps every review pending until it is approved; disabled stops new reviews and helpful votes and hides existing reviews and their ratings from the storefront without deleting anything; they return when reviews are switched back on, and review requests that fall due meanwhile are skipped. Default auto_approve.",
           "type": [
             "string",
             "null"
           ]
         },
         "require_purchase": {
-          "description": "Accept reviews only from customers whose order for the product counts as a purchase (paid, cash on delivery, or partly or fully refunded; never cancelled or test orders), or from a review invitation. Cannot be true while allow_anonymous is true. Default false.",
+          "description": "Accept reviews only from customers whose order for the product counts as a purchase (paid, cash on delivery, or partly or fully refunded; never cancelled or test orders), or from a review invitation. A test order's invitation lets its reviewer in, but that review is not a verified purchase and always waits for approval. Cannot be true while allow_anonymous is true. Default false.",
           "type": [
             "boolean",
             "null"
@@ -3842,10 +3842,7 @@
             ],
             "type": "object"
           },
-          "type": [
-            "array",
-            "null"
-          ]
+          "type": "array"
         },
         "seo_description": {
           "description": "Optional SEO description.",
@@ -3869,7 +3866,7 @@
           ]
         },
         "template_handle": {
-          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in List theme templates (`resource_type` `collection`).",
+          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in list_theme_templates (`resource_type` `collection`).",
           "type": [
             "string",
             "null"
@@ -3877,7 +3874,8 @@
         }
       },
       "required": [
-        "name"
+        "name",
+        "rules"
       ],
       "type": "object"
     },
@@ -4030,7 +4028,7 @@
           ]
         },
         "template_handle": {
-          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in List theme templates (`resource_type` `collection`).",
+          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in list_theme_templates (`resource_type` `collection`).",
           "type": [
             "string",
             "null"
@@ -6678,7 +6676,7 @@
     "api_key": "pages.bulk-operation.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/pages/bulk-operations",
-    "description": "Queue a change to every page that matches a filter. Selects every page matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most `bulk_max`; a page already in the target status counts as succeeded and sends no webhook. Actions: `delete` deletes each page exactly as Bulk delete pages does (translations, custom-data values, the redirects Tringify created, menu links, its place in other items' custom data values, and webhooks); `publish` sets each page to published as Bulk update page status does, sending `pages/update` with `changed_fields: [\"status\"]` for each one that was a draft; `unpublish` sets each page to draft as Bulk update page status does, sending `pages/update` with `changed_fields: [\"status\"]` for each one that was published. Returns HTTP 202 with the operation; poll Get page bulk operation until its status is no longer queued. For `delete`, if menus link to any selected page, theme sections use one or other items' custom data values point to one, the first request returns `CONFIRMATION_REQUIRED` listing the menu links, the storefront places that go empty and how many custom data values lose it; repeat it with `confirmed: true` and the returned token. `publish` and `unpublish` need no confirmation. The token covers exactly the pages selected at that moment: if the selection changes before you repeat, the request asks again. Pages created or changed to match after the request are not included. A store runs one page bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Queue a change to every page that matches a filter. Selects every page matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most `bulk_max`; a page already in the target status counts as succeeded and sends no webhook. Actions: `delete` deletes each page exactly as Bulk delete pages does (translations, custom-data values, the redirects Tringify created, menu links, its place in other items' custom data values, and webhooks); `publish` sets each page to published as Bulk update page status does, sending `pages/update` with `changed_fields: [\"status\"]` for each one that was a draft; `unpublish` sets each page to draft as Bulk update page status does, sending `pages/update` with `changed_fields: [\"status\"]` for each one that was published. Returns HTTP 202 with the operation; poll Get page bulk operation until its status is no longer queued. For `delete`, if menus link to any selected page, theme sections use one or other items' custom data values point to one, the first request returns `CONFIRMATION_REQUIRED` listing the menu links, the storefront places that go empty and how many custom data values lose it; repeat it with `confirmed: true` and the returned token. `publish` and `unpublish` need no confirmation. The token covers exactly the pages selected at that moment: if the selection changes before you repeat, the request asks again. Pages created or changed to match after the request are not included. A store runs one page bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6751,7 +6749,7 @@
     "api_key": "pages.bulk-operation.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/pages/bulk-operations/{operationId}/cancel",
-    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Pages already changed stay changed; the others are left as they were. Returns the operation with status cancelled. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Pages already changed stay changed; the others are left as they were. Returns the operation with status cancelled. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6775,7 +6773,7 @@
     "api_key": "pages.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/pages/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -8154,7 +8152,7 @@
     "api_key": "blog_posts.bulk-operation.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/posts/bulk-operations",
-    "description": "Queue a change to every blog post that matches a filter. Selects every blog post matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most `bulk_max` from the limits, each step exactly as the matching bulk endpoint does (webhooks included); a blog post the action would push past the per-post category or tag limit is reported in `failures` while the others go ahead. Actions: `delete` deletes each blog post as Bulk delete blog posts does, removing it from other items' custom data values; a step whose posts hold more than 100 comments archives them and deletes them with a background lifecycle job, one per post; `update_status` sets the status as Bulk update blog post status does; `assign_categories` adds categories, keeping the others; `remove_categories` removes categories, keeping the others; `assign_tags` adds tags, keeping the others; `remove_tags` removes tags, keeping the others. Returns HTTP 202 with the operation; poll Get blog post bulk operation until its status is no longer queued. For `delete`, if menus link to any selected blog post or other items' custom data values point to one, the first request returns `CONFIRMATION_REQUIRED` listing the menu links that will be removed and how many custom data values lose it; repeat it with `confirmed: true` and the returned token. The token covers exactly the blog posts selected at that moment: if the selection changes before you repeat, the request asks again. Blog Posts created or changed to match after the request are not included. A store runs one blog post bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Queue a change to every blog post that matches a filter. Selects every blog post matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most `bulk_max` from the limits, each step exactly as the matching bulk endpoint does (webhooks included); a blog post the action would push past the per-post category or tag limit is reported in `failures` while the others go ahead. Actions: `delete` deletes each blog post as Bulk delete blog posts does, removing it from other items' custom data values; a step whose posts hold more than 100 comments archives them and deletes them with a background lifecycle job, one per post; `update_status` sets the status as Bulk update blog post status does; `assign_categories` adds categories, keeping the others; `remove_categories` removes categories, keeping the others; `assign_tags` adds tags, keeping the others; `remove_tags` removes tags, keeping the others. Returns HTTP 202 with the operation; poll Get blog post bulk operation until its status is no longer queued. For `delete`, if menus link to any selected blog post or other items' custom data values point to one, the first request returns `CONFIRMATION_REQUIRED` listing the menu links that will be removed and how many custom data values lose it; repeat it with `confirmed: true` and the returned token. The token covers exactly the blog posts selected at that moment: if the selection changes before you repeat, the request asks again. Blog Posts created or changed to match after the request are not included. A store runs one blog post bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -8234,7 +8232,7 @@
     "api_key": "blog_posts.bulk-operation.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/posts/bulk-operations/{operationId}/cancel",
-    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Blog Posts already changed stay changed; the others are left as they were. Returns the operation with status cancelled. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Blog Posts already changed stay changed; the others are left as they were. Returns the operation with status cancelled. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -8258,7 +8256,7 @@
     "api_key": "blog_posts.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/posts/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -9446,7 +9444,7 @@
     "api_key": "blog_tags.bulk-operation.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/tags/bulk-operations",
-    "description": "Queue a change to every blog tag that matches a filter. Selects every blog tag matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most `bulk_delete_max_items` from the limits. Actions: `delete` deletes each blog tag as Bulk delete blog tags does, taking it off its blog posts (each changed post sends `blog_posts/update`); a step whose tags are on more than 100 posts deletes those tags with background lifecycle jobs. Returns HTTP 202 with the operation; poll Get blog tag bulk operation until its status is no longer queued. If any selected blog tag is assigned to blog posts, the first request returns `CONFIRMATION_REQUIRED` with a warning that counts those posts; repeat it with `confirmed: true` and the returned token. The token covers exactly the blog tags selected at that moment: if the selection changes before you repeat, the request asks again. Blog Tags created or changed to match after the request are not included. A store runs one blog tag bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/tags/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Queue a change to every blog tag that matches a filter. Selects every blog tag matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most `bulk_delete_max_items` from the limits. Actions: `delete` deletes each blog tag as Bulk delete blog tags does, taking it off its blog posts (each changed post sends `blog_posts/update`); a step whose tags are on more than 100 posts deletes those tags with background lifecycle jobs. Returns HTTP 202 with the operation; poll Get blog tag bulk operation until its status is no longer queued. If any selected blog tag is assigned to blog posts, the first request returns `CONFIRMATION_REQUIRED` with a warning that counts those posts; repeat it with `confirmed: true` and the returned token. The token covers exactly the blog tags selected at that moment: if the selection changes before you repeat, the request asks again. Blog Tags created or changed to match after the request are not included. A store runs one blog tag bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/tags/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -9519,7 +9517,7 @@
     "api_key": "blog_tags.bulk-operation.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/tags/bulk-operations/{operationId}/cancel",
-    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Blog Tags already changed stay changed; the others are left as they were. Returns the operation with status cancelled. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/tags/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Blog Tags already changed stay changed; the others are left as they were. Returns the operation with status cancelled. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/tags/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -9543,7 +9541,7 @@
     "api_key": "blog_tags.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/tags/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/tags/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/tags/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -10393,7 +10391,7 @@
     "api_key": "blog_comments.bulk-operation.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/comments/bulk-operations",
-    "description": "Queue a change to every blog comment that matches a filter. Selects every blog comment matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most the bulk limits (`bulk_update_max_items`, `bulk_delete_max_items`). Actions: `update_status` moderates each blog comment as Bulk moderate blog comments does; `delete` permanently deletes each blog comment as Bulk delete blog comments does. Returns HTTP 202 with the operation; poll Get blog comment bulk operation until its status is no longer queued. Blog Comments created or changed to match after the request are not included. A store runs one blog comment bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/comments/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Queue a change to every blog comment that matches a filter. Selects every blog comment matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most the bulk limits (`bulk_update_max_items`, `bulk_delete_max_items`). Actions: `update_status` moderates each blog comment as Bulk moderate blog comments does; `delete` permanently deletes each blog comment as Bulk delete blog comments does. Returns HTTP 202 with the operation; poll Get blog comment bulk operation until its status is no longer queued. Blog Comments created or changed to match after the request are not included. A store runs one blog comment bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/comments/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -10459,7 +10457,7 @@
     "api_key": "blog_comments.bulk-operation.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/comments/bulk-operations/{operationId}/cancel",
-    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Blog Comments already changed stay changed; the others are left as they were. Returns the operation with status cancelled. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/comments/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Blog Comments already changed stay changed; the others are left as they were. Returns the operation with status cancelled. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/comments/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -10483,7 +10481,7 @@
     "api_key": "blog_comments.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/comments/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/comments/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/comments/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15649,7 +15647,7 @@
           "type": "integer"
         },
         "search": {
-          "description": "Search order ID, order number, external order ID, customer first/last name, full name, email or phone; at most 200 characters. Literal substring matching; SQL wildcard characters are treated literally.",
+          "description": "Search order ID, order number, external order ID, customer first/last name, full name, email or phone; at most 200 characters. Literal substring matching; SQL wildcard characters are treated literally. A search of at least 6 characters without spaces also finds the order whose payment reference equals it exactly, ignoring case: the payment provider's payment or transaction ID, the payment attempt's reference, or a refund ID.",
           "type": "string"
         },
         "sort_by": {
@@ -19414,6 +19412,635 @@
     "name": "list_delivery_issues",
     "scopes": [
       "store:orders:read"
+    ]
+  },
+  {
+    "api_key": "returns.settings.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/returns/settings",
+    "description": "Read the store's rules for customer returns and exchanges. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/returns/settings. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_return_settings",
+    "scopes": [
+      "store:orders:read"
+    ]
+  },
+  {
+    "api_key": "returns.settings.update",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/returns/settings",
+    "description": "Change the store's rules for customer returns and exchanges. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/returns/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_exchanges": {
+          "description": "Customers can ask for an exchange.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "allow_original_payment": {
+          "description": "Returns can be refunded to the original payment.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "allow_pickup": {
+          "description": "Returns can be collected by the shipping app's courier (pickup) when the app that delivered the order arranges pickups.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "allow_return_label": {
+          "description": "Returns can use the shipping app's prepaid return label (return_label) when the app that delivered the order issues them.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "allow_store_credit": {
+          "description": "Returns can be refunded as Store Credit.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "default_restock": {
+          "description": "Returned units go back on hand by default.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "enabled": {
+          "description": "Customers can ask for returns on the Returns portal.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "require_approval": {
+          "description": "Customers' requests wait for the merchant's approval.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "return_address": {
+          "description": "Where customers send self-shipped returns: name, company, address1, address2, city, state, postcode, country_code and phone. Omitted, the saved address stays; null clears it.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "window_days": {
+          "description": "Days after the order is placed that customers can ask, 1 to 365.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "update_return_settings",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/returns",
+    "description": "The store's returns and exchanges, newest first. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/returns. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "description": "Returns per page, 1 to 100; any other value gives 25.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Returns to skip.",
+          "type": "integer"
+        },
+        "status": {
+          "description": "Only returns in this status. Omit for all.",
+          "enum": [
+            "requested",
+            "approved",
+            "in_transit",
+            "received",
+            "closed",
+            "declined"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_returns",
+    "scopes": [
+      "store:orders:read"
+    ]
+  },
+  {
+    "api_key": "returns.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/returns/{id}",
+    "description": "Fetch one return with its items. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/returns/{id}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Return id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "get_return",
+    "scopes": [
+      "store:orders:read"
+    ]
+  },
+  {
+    "api_key": "returns.order.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/orders/{id}/returns",
+    "description": "Every return and exchange of one order, newest first. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/{id}/returns. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Order id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "list_order_returns",
+    "scopes": [
+      "store:orders:read"
+    ]
+  },
+  {
+    "api_key": "returns.order.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/orders/{id}/returns",
+    "description": "Open a return or exchange for an order's lines. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/returns. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_note": {
+          "description": "The customer's note.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Order id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "items": {
+          "description": "Order lines and quantities to return, each at most the line's quantity, with an optional reason. An exchange line can add exchange_product_id, exchange_variant_id, exchange_sku, exchange_title and exchange_unit_price.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "return (default) or exchange.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "merchant_note": {
+          "description": "The merchant's note.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "description": "Why the units come back.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "refund_method": {
+          "description": "How the return is refunded when it closes: original_payment, store_credit, manual or none. Omitted, none for an exchange, else the first the rules allow of original_payment and store_credit, else manual.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_by": {
+          "description": "merchant (default) or customer. A customer's request follows the return rules: they must be enabled and the order within window_days, an exchange needs allow_exchanges, and the order's channel must allow returns.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shipping_mode": {
+          "description": "self_ship, returnless, pickup or return_label. Omitted, pickup when the fulfillment app that delivered the items arranges pickups and the return rules allow them, else return_label on the same terms, else self_ship. pickup or return_label that is not offered is refused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "items"
+      ],
+      "type": "object"
+    },
+    "name": "create_order_return",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/returns",
+    "description": "Open a return or exchange for an order's lines. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/returns. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_note": {
+          "description": "The customer's note.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "items": {
+          "description": "Order lines and quantities to return, each at most the line's quantity, with an optional reason. An exchange line can add exchange_product_id, exchange_variant_id, exchange_sku, exchange_title and exchange_unit_price.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "return (default) or exchange.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "merchant_note": {
+          "description": "The merchant's note.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "order_id": {
+          "description": "The order the units come from.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the units come back.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "refund_method": {
+          "description": "How the return is refunded when it closes: original_payment, store_credit, manual or none. Omitted, none for an exchange, else the first the rules allow of original_payment and store_credit, else manual.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_by": {
+          "description": "merchant (default) or customer. A customer's request follows the return rules: they must be enabled and the order within window_days, an exchange needs allow_exchanges, and the order's channel must allow returns.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shipping_mode": {
+          "description": "self_ship, returnless, pickup or return_label. Omitted, pickup when the fulfillment app that delivered the items arranges pickups and the return rules allow them, else return_label on the same terms, else self_ship. pickup or return_label that is not offered is refused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "order_id",
+        "items"
+      ],
+      "type": "object"
+    },
+    "name": "create_return",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.approve",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/returns/{id}/approve",
+    "description": "Accept a requested return. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/returns/{id}/approve. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Return id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "merchant_note": {
+          "description": "The merchant's note on the return; omitted, the saved note stays.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reverse_carrier": {
+          "description": "Carrier bringing the units back.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reverse_tracking_number": {
+          "description": "Tracking number of the return shipment.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reverse_tracking_url": {
+          "description": "Tracking link of the return shipment.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shipping_mode": {
+          "description": "self_ship, returnless, pickup or return_label. Omitted, the return keeps its mode.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "approve_return",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.in-transit",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/returns/{id}/in-transit",
+    "description": "Record that the units are on their way back. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/returns/{id}/in-transit. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Return id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "merchant_note": {
+          "description": "The merchant's note on the return; omitted, the saved note stays.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reverse_carrier": {
+          "description": "Carrier bringing the units back.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reverse_tracking_number": {
+          "description": "Tracking number of the return shipment.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reverse_tracking_url": {
+          "description": "Tracking link of the return shipment.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "mark_return_in_transit",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.decline",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/returns/{id}/decline",
+    "description": "Refuse a requested return. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/returns/{id}/decline. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Return id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "merchant_note": {
+          "description": "The merchant's note on the return; omitted, the saved note stays.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "decline_return",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.receive",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/returns/{id}/receive",
+    "description": "Record the units that came back. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/returns/{id}/receive. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Return id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "items": {
+          "description": "The return's items (return_item_id from `items[].id`) with received_quantity, restock_quantity and an optional condition.",
+          "items": {
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "merchant_note": {
+          "description": "The merchant's note on the return; omitted, the saved note stays.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "receive_return",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.close",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/returns/{id}/close",
+    "description": "Finish a return, with a refund or an exchange shipment. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/returns/{id}/close. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Return id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "price_difference_collected": {
+          "description": "For an exchange with a positive price_difference: the customer paid it.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "refund_method": {
+          "description": "original_payment, store_credit, manual or none. Omitted, the return's refund_method.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skip_refund": {
+          "description": "Close without refunding.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "close_return",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.retry-booking",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/returns/{id}/retry-booking",
+    "description": "Ask the shipping app to book a failed pickup or return label again. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/returns/{id}/retry-booking. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Return id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "retry_return_booking",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
+    "api_key": "returns.switch-to-self-ship",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/returns/{id}/switch-to-self-ship",
+    "description": "Have the customer send the items back themselves. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/returns/{id}/switch-to-self-ship. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Return id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "merchant_note": {
+          "description": "The merchant's note on the return; omitted, the saved note stays.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "switch_return_to_self_ship",
+    "scopes": [
+      "store:orders:write"
     ]
   },
   {
@@ -24376,7 +25003,7 @@
     "api_key": "list-page-seo.translations.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/list-page-seo/translations/{locale}",
-    "description": "Get translations for several catalog list pages. Omit `page_types` to return brand_list, vendor_list, category_list, and collection_list. Otherwise pass a comma-separated subset; duplicates and unknown values are rejected. Fields without a translation in this locale are omitted from the response. The storefront does not show the source-language text for them: shoppers browsing in this locale get the generated default for this language. Generated copy exists in ar, bn, cs, da, de, en, es, fi, fr, he, id, it, ja, ko, ms, nb, nl, pl, pt, pt-BR, pt-PT, ru, sv, th, tr, vi, zh, zh-CN and zh-TW; other languages get the English generated copy, so write your own text for them. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/list-page-seo/translations/{locale}. Only the connected store is accessible.",
+    "description": "Get translations for several catalog list pages. Omit `page_types` to return brand_list, vendor_list, category_list, and collection_list. Otherwise pass a comma-separated subset; a page type sent twice is refused with `STORE_API_INVALID_REQUEST_BODY` and an unknown one with `PAGE_SEO_PAGE_TYPE_INVALID`. Fields without a translation in this locale are omitted from the response. The storefront does not show the source-language text for them: shoppers browsing in this locale get the generated default for this language. Generated copy exists in ar, bn, cs, da, de, en, es, fi, fr, he, id, it, ja, ko, ms, nb, nl, pl, pt, pt-BR, pt-PT, ru, sv, th, tr, vi, zh, zh-CN and zh-TW; other languages get the English generated copy, so write your own text for them. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/list-page-seo/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -33778,7 +34405,7 @@
     "api_key": "storefronts.languages.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/languages",
-    "description": "Replace the languages a storefront publishes. Send the complete list. It must include the storefront's primary language, and every code must be a language enabled for the store (enable it first with Set languages). Codes are matched without regard to case; blanks and repeats are ignored. An unchanged list changes nothing. A change publishes storefront/locales/update. Adding a language to this set does not make it selectable by shoppers: use Set storefront country languages to assign it to active-market countries and choose each default. Without an explicit country assignment only storefront primary is served. Merchant connections also need the online_store.storefronts:write staff permission. Changes return HTTP 409 CONFIRMATION_REQUIRED before committing. Show error.details.warnings and impact. impact.countries lists only the countries whose languages or default language change, each with previous/resulting language codes, previous_default, default_locale and inherits_primary; country_count is every country the storefront serves and unchanged_countries how many of them keep their languages. language_labels supplies localized display names once per storefront; retired_address_units counts removed country/language pairs and urls.translated_slugs counts affected translated resource slugs. Repeat the identical request only after merchant approval with confirmed=true and confirmation_token. The five-minute single-use token is bound to the reviewed outcome; changed state requires a fresh preview. Success code/message and country/language labels are backend-owned and English on the Store API and localized to the merchant interface language on Admin and MCP. Unpublishing retains translations. Removed-language links resolve the original resource before redirecting to its current exact-language slug in the same served country; invalid countries and deleted resources return 404. A translated slug later taken by another resource belongs to that resource. Query strings are preserved. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefronts/{storefrontId}/languages. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Replace the languages a storefront publishes. Send the complete list. It must include the storefront's primary language, and every code must be a language enabled for the store (enable it first with Set languages). Codes are matched without regard to case; blanks and repeats are ignored. An unchanged list changes nothing. A change publishes storefront/locales/update. Adding a language to this set does not make it selectable by shoppers: use Set storefront country languages to assign it to active-market countries and choose each default. Without an explicit country assignment only storefront primary is served. Merchant connections also need the online_store.storefronts:write staff permission. Changes return HTTP 409 CONFIRMATION_REQUIRED before committing. Show error.details.warnings and impact. impact.countries lists only the countries whose languages or default language change, each with previous/resulting language codes, previous_default, default_locale and inherits_primary; country_count is every country the storefront serves and unchanged_countries how many of them keep their languages. language_labels supplies localized display names once per storefront; retired_address_units counts removed country/language pairs and urls.translated_slugs counts affected translated resource slugs. Repeat the identical request only after merchant approval with confirmed=true and confirmation_token. The five-minute single-use token is bound to the reviewed outcome; changed state requires a fresh preview. Success code/message and country/language labels are backend-owned and English on the Store API and localized to the merchant interface language on Admin and MCP. Unpublishing retains translations. Removed-language links resolve the original resource before redirecting to its current exact-language slug in the same served country; invalid countries and deleted resources return 404. A translated slug later taken by another resource belongs to that resource. Query strings are preserved. Only a change that removes a language needs this confirmation; a list that only adds languages is saved at once. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefronts/{storefrontId}/languages. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -34817,6 +35444,30 @@
     ]
   },
   {
+    "api_key": "storefronts.page-seo.limits",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/storefronts/{storefrontId}/page-seo/limits",
+    "description": "Get the length limits of the home, shop and search pages' SEO text. Titles (`seo_title`, `social_title`) and descriptions (`seo_description`, `social_description`) are limited to these lengths in Unicode characters, for source values, translations and country rows alike. The limits are the same for every storefront. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/storefronts/{storefrontId}/page-seo/limits. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "storefront_id": {
+          "description": "Storefront id from List storefronts.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "storefront_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_storefront_page_seo_limits",
+    "scopes": [
+      "store:online_store.storefronts:read"
+    ]
+  },
+  {
     "api_key": "storefronts.page-seo.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}",
@@ -34855,7 +35506,7 @@
     "api_key": "storefronts.page-seo.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}",
-    "description": "Update source SEO for a storefront's home, shop or search page. This is a patch: omitted fields remain unchanged. Text values are trimmed. To return a field to its generated default, send an empty string or `null` for it, or set its `*_is_default` flag to `true`; the flag wins over a value sent with it. The GET response carries the same flags, so sending it back unchanged keeps generated defaults generated instead of saving their current text. A title you save is final: the title pattern and store-name suffix are not applied to it. A source field with stored translations cannot be cleared until those translations are removed. Changing source text marks that field's translations outdated. A non-empty `social_image_id` additionally requires `read_files` and an image from this store's Media library, like the share images of products, pages and blog posts. The response has the same shape as the GET. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update source SEO for a storefront's home, shop or search page. This is a patch: omitted fields remain unchanged. Text values are trimmed. To return a field to its generated default, send an empty string or `null` for it, or set its `*_is_default` flag to `true`; the flag wins over a value sent with it. The GET response carries the same flags, so sending it back unchanged keeps generated defaults generated instead of saving their current text. A title you save is final: the title pattern and store-name suffix are not applied to it. A source field with stored translations cannot be cleared until those translations are removed. Changing source text marks that field's translations outdated. A non-empty `social_image_id` additionally requires `read_files` and an image from this store's Media library, like the share images of products, pages and blog posts. Length limits come from Storefront page SEO limits. A change sends `storefront_page_seo/update`. The response has the same shape as the GET. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -35081,7 +35732,7 @@
     "api_key": "storefronts.page-seo.translations.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/page-seo/translations/{locale}",
-    "description": "Get translations for several of a storefront's system pages. Omit `page_types` to return home, shop and search. Otherwise pass a comma-separated subset; duplicates and unknown values are rejected. Fields without a translation in this locale are omitted from the response. The storefront does not show the source-language text for them: shoppers browsing in this locale get the generated default for this language. Generated copy exists in ar, bn, cs, da, de, en, es, fi, fr, he, id, it, ja, ko, ms, nb, nl, pl, pt, pt-BR, pt-PT, ru, sv, th, tr, vi, zh, zh-CN and zh-TW; other languages get the English generated copy, so write your own text for them. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/storefronts/{storefrontId}/page-seo/translations/{locale}. Only the connected store is accessible.",
+    "description": "Get translations for several of a storefront's system pages. Omit `page_types` to return home, shop and search. Otherwise pass a comma-separated subset; a page type sent twice is refused with `STORE_API_INVALID_REQUEST_BODY` and an unknown one with `PAGE_SEO_PAGE_TYPE_INVALID`. Fields without a translation in this locale are omitted from the response. The storefront does not show the source-language text for them: shoppers browsing in this locale get the generated default for this language. Generated copy exists in ar, bn, cs, da, de, en, es, fi, fr, he, id, it, ja, ko, ms, nb, nl, pl, pt, pt-BR, pt-PT, ru, sv, th, tr, vi, zh, zh-CN and zh-TW; other languages get the English generated copy, so write your own text for them. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/storefronts/{storefrontId}/page-seo/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -36565,7 +37216,7 @@
     "api_key": "metaobjects.bulk-operation.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/metaobjects/bulk-operations",
-    "description": "Queue a change to every entry that matches a filter. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Queue a change to every entry that matches a filter. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -36643,7 +37294,7 @@
     "api_key": "metaobjects.bulk-operation.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/metaobjects/bulk-operations/{operationId}/cancel",
-    "description": "Stop a running bulk operation. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Stop a running bulk operation. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -36667,7 +37318,7 @@
     "api_key": "metaobjects.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/metaobjects/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -40733,7 +41384,7 @@
     "api_key": "imports.errors.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/imports/{importId}/errors",
-    "description": "Read an import's row errors, one page at a time. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/imports/{importId}/errors. Only the connected store is accessible. Before confirmation these are the preview's row errors; after it, the rows the job could not apply. Each error names the CSV `row`, the `field` when known, a `code` and a `message`; a historical order error also names the order number in `reference`. A job keeps its first `row_error_limit` row errors; `total` counts them all.",
+    "description": "Read an import's row errors, one page at a time. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/imports/{importId}/errors. Only the connected store is accessible. Before confirmation these are the preview's row errors; after it, the rows the job could not apply. Each error names the CSV `row` (the header is row 1), a `code` and a `message`, and the `field` when known: `row` means the error concerns the row as a whole. A row's `reference` names its record when the file has one, such as the order number of a historical order or the SKU of a review. A job keeps its first `row_error_limit` row errors; `total` counts them all.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -41484,7 +42135,7 @@
     "api_key": "emails.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/emails",
-    "description": "List the store's order and account emails. Each email type (email-types.list) has exactly one email in the store: its `subject`, `preview_text` and `code`. Returns `emails`, one per email type in the registry's order, each with its `email_type`, `type_info`, `toggleable`, `enabled`, `subject`, `preview_text` and `updated_at` (read an email's code with emails.get). `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/emails. Only the connected store is accessible.",
+    "description": "List the store's order and account emails. Each email type (email-types.list) has exactly one email in the store: its `subject`, `preview_text` and `code`. Returns `emails`, one per email type in the registry's order, each with its `email_type`, `type_info`, `toggleable`, `enabled`, `subject`, `preview_text` and `updated_at` (read an email's code with emails.get). `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `conditions` (what every send also needs, such as its channel switched on and the customer's contact, and its default), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/emails. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -41999,7 +42650,7 @@
     "api_key": "email-types.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/email-types",
-    "description": "List the transactional and promotional customer-email registry. Returns the supported email types (without `type`, each type is listed briefly; read the types you need in full with `type`, or all of them with `summary=false`), whether merchants may turn it off, and its `data_schema`: the values its templates read, as dotted paths such as `order.number` (the same values as the SMS and WhatsApp templates of the type, apart from the per-channel `email` root and the `message` root that only texts of promotional types have). Each type carries `type_info`; classify a type by `type_info.category` rather than by its name. `sample_variants` names the sample data a preview or test send of the type can use (emails.render, emails.send-test), `full` first; `minimal` holds only the values every send has, so it shows how an email reads when optional values are empty. Write emails from the `data_schema`: the platform refuses any other value. Promotional campaigns use the marketing sender and consent rules. A type whose `type_info.tax_details` is true also returns `sample_tax_details`: the `heading` and `rows` (`label`, `value`) of its sample tax breakdown, as its Tax details block shows them. A type whose data has the `order` root also returns `sample_order_details`: the parts of its sample order (`key` is `shipping_address`, `billing_address`, `delivery` (the shipping method, or the pickup location of a pickup order), `payment` or `note`; `heading`; `lines`), in their default order, as its Order details block shows them; a type without it does not offer the block. The samples follow the store: amounts in its base currency, addresses and phone numbers in its home country, and one tax line per tax its own tax setup charges there, marked Included or Added as its prices include tax or not; a store with no tax there shows one line, `Tax (10%)`. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email-types. Only the connected store is accessible.",
+    "description": "List the transactional and promotional customer-email registry. Returns the supported email types (without `type`, each type is listed briefly; read the types you need in full with `type`, or all of them with `summary=false`), whether merchants may turn it off, and its `data_schema`: the values its templates read, as dotted paths such as `order.number` (the same values as the SMS and WhatsApp templates of the type, apart from the per-channel `email` root and the `message` root that only texts of promotional types have). Each type carries `type_info`; classify a type by `type_info.category` rather than by its name. `sample_variants` names the sample data a preview or test send of the type can use (emails.render, emails.send-test), `full` first; `minimal` holds only the values every send has, so it shows how an email reads when optional values are empty. Write emails from the `data_schema`: the platform refuses any other value. Promotional campaigns use the marketing sender and consent rules. A type whose `type_info.tax_details` is true also returns `sample_tax_details`: the `heading` and `rows` (`label`, `value`) of its sample tax breakdown, as its Tax details block shows them. A type whose data has the `order` root also returns `sample_order_details`: the parts of its sample order (`key` is `shipping_address`, `billing_address`, `delivery` (the shipping method, or the pickup location of a pickup order), `payment` or `note`; `heading`; `lines`), in their default order, as its Order details block shows them; a type without it does not offer the block. The samples follow the store: amounts in its base currency, addresses and phone numbers in its home country, and one tax line per tax its own tax setup charges there, marked Included or Added as its prices include tax or not; a store with no tax there shows one line, `Tax (10%)`. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `conditions` (what every send also needs, such as its channel switched on and the customer's contact, and its default), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email-types. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -42023,7 +42674,7 @@
     "api_key": "message-templates.types",
     "api_method": "GET",
     "api_path": "/api/2025-01/message-templates/types",
-    "description": "List supported customer message types. Returns every message type, its `type_info`, its supported template channels and its `data_schema`: the values its templates read, in the same shape and with the same paths as the email of the type (`{{ order.number }}`). Promotional types (`type_info.category.key` `promotional`) also have the per-send `message` root (`message.opt_out_url`, the text's opt-out link); no other type has it. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/message-templates/types. Only the connected store is accessible.",
+    "description": "List supported customer message types. Returns every message type, its `type_info`, its supported template channels and its `data_schema`: the values its templates read, in the same shape and with the same paths as the email of the type (`{{ order.number }}`). Promotional types (`type_info.category.key` `promotional`) also have the per-send `message` root (`message.opt_out_url`, the text's opt-out link); no other type has it. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `conditions` (what every send also needs, such as its channel switched on and the customer's contact, and its default), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/message-templates/types. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -42038,7 +42689,7 @@
     "api_key": "message-templates.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/message-templates",
-    "description": "List SMS and WhatsApp templates. Returns a separate template row for each message type and channel. SMS and WhatsApp content is never shared implicitly. Each row carries `type_info` for its message type. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Each row has its `id` (the ID its translations use), `default_locale` and `default_label` (the language of `content`), `translations`: its state in every other store language (`translated`, `outdated` or `not_translated`, with `updated_at` of the translation), and `translations_updated_at`. Read and write the other languages with the message template translation endpoints. A WhatsApp row of a type whose message carries buttons (Confirm Cash on Delivery Order) has `buttons`, in the order sends use them: each `key`, `kind` (`reply`: the tap answers the store; `url`: it opens a page) and `labels`, the store's wording in its default and each other language (`locale`, `label`). The wording is the store's Storefront Messages for those buttons. A WhatsApp template made from the row (for example by a WhatsApp app) puts its buttons in the same order. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/message-templates. Only the connected store is accessible.",
+    "description": "List SMS and WhatsApp templates. Returns a separate template row for each message type and channel. SMS and WhatsApp content is never shared implicitly. Each row carries `type_info` for its message type. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `conditions` (what every send also needs, such as its channel switched on and the customer's contact, and its default), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Each row has its `id` (the ID its translations use), `default_locale` and `default_label` (the language of `content`), `translations`: its state in every other store language (`translated`, `outdated` or `not_translated`, with `updated_at` of the translation), and `translations_updated_at`. Read and write the other languages with the message template translation endpoints. A WhatsApp row of a type whose message carries buttons (Confirm Cash on Delivery Order) has `buttons`, in the order sends use them: each `key`, `kind` (`reply`: the tap answers the store; `url`: it opens a page) and `labels`, the store's wording in its default and each other language (`locale`, `label`). The wording is the store's Storefront Messages for those buttons. A WhatsApp template made from the row (for example by a WhatsApp app) puts its buttons in the same order. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/message-templates. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},

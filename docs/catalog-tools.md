@@ -804,6 +804,7 @@ Storefront tools read each storefront with its `go_live` verdict and `cache` sta
 | `get_storefront_page_seo_translations` | `GET /api/2025-01/storefronts/{storefrontId}/page-seo/translations/{locale}` | store:online_store.storefronts:read, store:settings.languages:read |
 | `set_storefront_page_seo_translations` | `PUT /api/2025-01/storefronts/{storefrontId}/page-seo/translations` | store:online_store.storefronts:write, store:settings.languages:write |
 | `get_storefront_page_seo_country` | `GET /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:read |
+| `get_storefront_page_seo_limits` | `GET /api/2025-01/storefronts/{storefrontId}/page-seo/limits` | store:online_store.storefronts:read |
 | `update_storefront_page_seo_country` | `PUT /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:write |
 | `delete_storefront_page_seo_country` | `DELETE /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:write |
 | `update_storefront_password` | `PUT /api/2025-01/storefronts/{storefrontId}/password` | store:online_store.storefronts:write |
@@ -1179,6 +1180,27 @@ A returned shipment (RTO) is a shipment that came back to the store undelivered.
 | `list_order_delivery_issues` | `GET /api/2025-01/orders/{id}/delivery-issues` | store:orders:read |
 | `answer_order_delivery_issues` | `POST /api/2025-01/orders/{id}/delivery-issues/{issueId}/answer` | store:orders:write |
 | `list_delivery_issues` | `GET /api/2025-01/delivery-issues` | store:orders:read |
+
+## Returns and exchanges
+
+A return is a customer's request to send back items of a delivered order, for a refund or an exchange. The store's rules (`get_return_settings`, `update_return_settings`) decide whether customers can ask on the Returns portal, within how many days, whether a request waits for approval, and how the return can come back. A return comes back by `self_ship` (the customer sends it to the store's return address), `returnless` (the customer keeps it), or, when the fulfillment app that delivered the order arranges it and the store allows it, `pickup` (a courier collects it) or `return_label` (the customer uses a prepaid label). A return's `available_shipping_modes` lists what it can use. For `pickup` and `return_label` the app books the return once it is approved: `booking_status` is `requested`, `booked` (with the carrier, tracking, and for a label `return_label_url`, `return_qr_url` and `label_expires_at`) or `failed` (with `booking_error`), after which `retry_return_booking` asks the app again or `switch_return_to_self_ship` lets the customer send it themselves. The courier's progress moves the return to in transit and received; `receive_return` then records the inspection and what is restocked, and `close_return` refunds it or ships the exchange. `events` is the return's timeline.
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
+| `get_return_settings` | `GET /api/2025-01/returns/settings` | store:orders:read |
+| `update_return_settings` | `PUT /api/2025-01/returns/settings` | store:orders:write |
+| `list_returns` | `GET /api/2025-01/returns` | store:orders:read |
+| `get_return` | `GET /api/2025-01/returns/{id}` | store:orders:read |
+| `list_order_returns` | `GET /api/2025-01/orders/{id}/returns` | store:orders:read |
+| `create_order_return` | `POST /api/2025-01/orders/{id}/returns` | store:orders:write |
+| `create_return` | `POST /api/2025-01/returns` | store:orders:write |
+| `approve_return` | `POST /api/2025-01/returns/{id}/approve` | store:orders:write |
+| `mark_return_in_transit` | `POST /api/2025-01/returns/{id}/in-transit` | store:orders:write |
+| `decline_return` | `POST /api/2025-01/returns/{id}/decline` | store:orders:write |
+| `receive_return` | `POST /api/2025-01/returns/{id}/receive` | store:orders:write |
+| `close_return` | `POST /api/2025-01/returns/{id}/close` | store:orders:write |
+| `retry_return_booking` | `POST /api/2025-01/returns/{id}/retry-booking` | store:orders:write |
+| `switch_return_to_self_ship` | `POST /api/2025-01/returns/{id}/switch-to-self-ship` | store:orders:write |
 
 ## Customer settings, tags on customers and merging
 

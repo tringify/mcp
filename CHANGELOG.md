@@ -1,5 +1,13 @@
 # Changelog
 
+## Returns and exchanges — 29 November 2026
+
+- Returns are back: `get_return_settings`, `update_return_settings`, `list_returns`, `get_return`, `list_order_returns`, `create_order_return`, `create_return`, `approve_return`, `mark_return_in_transit`, `decline_return`, `receive_return` and `close_return`.
+- A return can come back by courier pickup (`pickup`) or prepaid return label (`return_label`) when the fulfillment app that delivered the order arranges it and the store allows it (`allow_pickup`, `allow_return_label`). The app books it; `booking_status`, `booking_error`, `return_label_url`, `return_qr_url` and `label_expires_at` report the booking. A failed booking is handled with `retry_return_booking` or `switch_return_to_self_ship`.
+- `update_return_settings` changes only the fields sent, and `return_address` set to null clears it. Request bodies with trailing data are refused.
+- An exchange's replacement shipment is numbered after its order (`1022-EX1`).
+- `get_storefront_page_seo_limits` reads the storefront page SEO limits.
+
 ## No cancellation fee — 29 November 2026
 
 - `get_order_cancellation_settings` and `update_order_cancellation_settings` no longer carry a cancellation fee (`fee_type`, `fee_amount`, `fee_percent`, `fee_free_hours`, `clear_fee_free_hours`) or a channel choice (`channels`, `channel_options`). Customers can cancel only orders placed on the Online Store, a headless storefront or through an AI agent.
