@@ -609,6 +609,17 @@ Filter definitions are capped at 50 per store, including built-in and disabled f
 | `get_review_settings` | `GET /api/2025-01/reviews/settings` | store:reviews:read |
 | `update_review_settings` | `PUT /api/2025-01/reviews/settings` | store:reviews:write |
 
+## Partner reviews
+
+The store owner's reviews of the partner organizations that worked on the store. `list_partner_reviews` lists every partner that handed the store over or held collaborator access, current and past, with `can_review` (or a `reason`: `too_soon`, `no_listing`, `own_organization`) and the store's review of it. A review takes 1 to 5 stars and text, is public on the partner's Partner Directory listing as soon as it is written, and is signed with the store's name only when `show_store_name` is true. Only the store owner reviews partners: confirm the rating, text and signature with the merchant before writing.
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
+| `list_partner_reviews` | `GET /api/2025-01/partner-reviews` | store:reviews:read |
+| `create_partner_review` | `POST /api/2025-01/partner-reviews` | store:reviews:write |
+| `update_partner_review` | `PUT /api/2025-01/partner-reviews/{id}` | store:reviews:write |
+| `delete_partner_review` | `DELETE /api/2025-01/partner-reviews/{id}` | store:reviews:write |
+
 ## Customers, customer tags and customer groups
 
 `list_marketing_subscribers` filters by `status` (`active`, `pending_confirmation`, `unsubscribed`), `source` (`coming_soon` for sign-ups from a storefront's Coming Soon page) or `search`. `get_marketing_subscriber` returns `consent`, the latest proof stored with a sign-up (the consent wording the visitor agreed to, its `text_version`, language, time, IP address, user agent and page), or `null` when the sign-up carried none, and `consent_records` (up to 20, newest first). Times are RFC 3339 in the store's timezone. IP address and user agent are personal data: keep them only as long as the proof is needed.

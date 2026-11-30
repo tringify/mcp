@@ -1,5 +1,11 @@
 # Changelog
 
+## Partner reviews — 30 November 2026
+
+- `list_partner_reviews` lists the partner organizations that handed the store over or worked on it as collaborators, current and past, with whether each can be reviewed and the store's review of it.
+- `create_partner_review`, `update_partner_review` and `delete_partner_review` write, change and remove the store owner's review: 1 to 5 stars and 10 to 2,000 characters, optionally signed with the store's name. Reviews appear on the partner's Partner Directory listing at once.
+- Only the store owner can review partners (`PARTNER_REVIEW_OWNER_ONLY`). They use `store:reviews:read` and `store:reviews:write`.
+
 ## Customer addresses, privacy requests, journey and bulk status — 29 November 2026
 
 - Customer addresses: `list_customer_addresses`, `get_customer_address`, `create_customer_address`, `update_customer_address`, `set_default_customer_address` and `delete_customer_address`. Addresses follow their country's address rules; one default per address type. Changes send the `customer_addresses/create`, `customer_addresses/update` and `customer_addresses/delete` webhooks.

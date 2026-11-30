@@ -20626,7 +20626,7 @@
           ]
         },
         "filter": {
-          "description": "The customers to change, as the list filters them: `search` (email, name or phone), `status` (active or disabled), `tag` (a Customer Tag name), `account_status` (registered or none), `email_verified`, `phone_verified`, `has_phone`, `accepts_marketing` and `text_marketing` (booleans), `created_after` and `created_before` (RFC 3339 timestamps or store-local YYYY-MM-DD dates, inclusive), as List customers takes them, and `ids` (an array of at most 5000 customer UUIDs: exactly those customers, for a selection made row by row). All optional and combined with AND. An empty or omitted filter selects every customer in the store. An unknown field is refused.",
+          "description": "The customers to change, as the list filters them: `search` (email, name or phone), `status` (active or disabled), `tag` (a Customer Tag name), `account_status` (registered or none), `email_verified`, `phone_verified`, `has_phone`, `accepts_marketing` and `text_marketing` (booleans), `created_after` and `created_before` (RFC 3339 timestamps or store-local YYYY-MM-DD dates, inclusive), `rto_count_min` and `rto_count_max` (whole numbers of 0 or more: orders returned undelivered), as List customers takes them, and `ids` (an array of at most 5000 customer UUIDs: exactly those customers, for a selection made row by row). All optional and combined with AND. An empty or omitted filter selects every customer in the store. An unknown field is refused.",
           "type": [
             "object",
             "null"
@@ -20953,7 +20953,7 @@
           "type": "string"
         },
         "is_default": {
-          "description": "Make this the customer's default address of its type. Defaults to false.",
+          "description": "Make this the customer's default address of its type. Defaults to false, except for the customer's first address of a type, which always becomes its default.",
           "type": [
             "boolean",
             "null"
@@ -23113,6 +23113,126 @@
     ]
   },
   {
+    "api_key": "partner_reviews.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/partner-reviews",
+    "description": "List the partner organizations that worked on the store, with the store's review of each. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/partner-reviews. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "list_partner_reviews",
+    "scopes": [
+      "store:reviews:read"
+    ]
+  },
+  {
+    "api_key": "partner_reviews.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/partner-reviews",
+    "description": "Review a partner organization. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/partner-reviews. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "description": "The review, 10 to 2000 characters of plain text.",
+          "type": "string"
+        },
+        "organization_id": {
+          "description": "The partner organization, from List partners to review.",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Stars, 1 to 5.",
+          "type": "integer"
+        },
+        "show_store_name": {
+          "description": "Sign the review with the store's name. Default false: it is signed \"Verified client\".",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "organization_id",
+        "rating",
+        "body"
+      ],
+      "type": "object"
+    },
+    "name": "create_partner_review",
+    "scopes": [
+      "store:reviews:write"
+    ]
+  },
+  {
+    "api_key": "partner_reviews.update",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/partner-reviews/{id}",
+    "description": "Change the store's review of a partner. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/partner-reviews/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "description": "The review, 10 to 2000 characters of plain text.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Review id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "rating": {
+          "description": "Stars, 1 to 5.",
+          "type": "integer"
+        },
+        "show_store_name": {
+          "description": "Sign the review with the store's name. Default false: it is signed \"Verified client\".",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "rating",
+        "body"
+      ],
+      "type": "object"
+    },
+    "name": "update_partner_review",
+    "scopes": [
+      "store:reviews:write"
+    ]
+  },
+  {
+    "api_key": "partner_reviews.delete",
+    "api_method": "DELETE",
+    "api_path": "/api/2025-01/partner-reviews/{id}",
+    "description": "Delete the store's review of a partner. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/partner-reviews/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Review id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "delete_partner_review",
+    "scopes": [
+      "store:reviews:write"
+    ]
+  },
+  {
     "api_key": "social_posts.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/social-posts/limits",
@@ -24247,7 +24367,7 @@
           "type": "string"
         },
         "rules": {
-          "description": "Automatic rules shaped as `{field, op, value, value_id}`.",
+          "description": "Automatic rules shaped as `{field, op, value, value_id, window_days}`.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -24343,7 +24463,7 @@
           ]
         },
         "rules": {
-          "description": "Automatic rules shaped as `{field, op, value, value_id}`.",
+          "description": "Automatic rules shaped as `{field, op, value, value_id, window_days}`.",
           "items": {
             "additionalProperties": false,
             "properties": {
