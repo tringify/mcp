@@ -611,7 +611,7 @@ Filter definitions are capped at 50 per store, including built-in and disabled f
 
 ## Partner reviews
 
-The store owner's reviews of the partner organizations that worked on the store. `list_partner_reviews` lists every partner that handed the store over or held collaborator access, current and past, with `can_review` (or a `reason`: `too_soon`, `no_listing`, `own_organization`) and the store's review of it. A review takes 1 to 5 stars and text, is public on the partner's Partner Directory listing as soon as it is written, and is signed with the store's name only when `show_store_name` is true. Only the store owner reviews partners: confirm the rating, text and signature with the merchant before writing.
+The store owner's reviews of the partner organizations that worked on the store. `list_partner_reviews` lists every partner that handed the store over or held collaborator access, current and past, with `can_review` (or a `reason`: `too_soon`, `no_listing`, `own_organization`) and the store's review of it. A review takes 1 to 5 stars and text, is public on the partner's Partner Directory listing as soon as it is written, and is signed with the store's name only when `show_store_name` is true. Only the store owner reviews partners: confirm the rating, text and signature with the merchant before writing. Edits are public at once; each real edit is kept as the review's next version (`version`, `edited_at`) and the partner is told, while a request that changes nothing records nothing. A review Tringify has hidden has `can_edit` false and can only be deleted (`PARTNER_REVIEW_HIDDEN_LOCKED`). A `reply` with `earlier_version` true answered an earlier version of the review.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |

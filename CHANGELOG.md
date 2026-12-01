@@ -1,5 +1,11 @@
 # Changelog
 
+## Partner review edits — 1 December 2026
+
+- `update_partner_review` edits stay instant and public. Each real edit is kept as the review's next version: `version` goes up, `edited_at` is set, the partner is told and the public listing shows the review as edited. A request that changes nothing returns the review as it is.
+- A review Tringify has hidden can't be edited (`PARTNER_REVIEW_HIDDEN_LOCKED`; `can_edit` is false and `edit_blocked_reason` says why). It can still be deleted.
+- Reviews carry `created_display` and `edited_display`, written in the store's time zone; a `reply` with `earlier_version` true answered a version before the current one.
+
 ## Partner reviews — 30 November 2026
 
 - `list_partner_reviews` lists the partner organizations that handed the store over or worked on it as collaborators, current and past, with whether each can be reviewed and the store's review of it.
