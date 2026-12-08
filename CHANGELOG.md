@@ -1,5 +1,13 @@
 # Changelog
 
+## Product shots: transparent background, style and recent scenes — 9 December 2026
+
+- `create_image_job` and `estimate_image_job` with `action` `product_shot` take the `transparent_background` scene, a PNG cut-out of the product. A shot that comes back without a transparent background fails with `error_code` `not_transparent` and costs nothing.
+- `mood` (`clean_studio`, `warm_natural` or `minimal`) and `brand_colors` (up to 3 `#RRGGBB` colours) style the scene around the product; the product keeps its own colours. An invalid value returns `STORAGE_PRODUCT_SHOT_STYLE_INVALID`.
+- The store's own scenes are kept, the latest 6: `list_product_shot_recent_scenes` lists them and `remove_product_shot_recent_scene` removes one. Both use `store:ai.image_generation:write` and charge nothing.
+- To review shots before they reach a live product, leave out `add_to_product_id` and add the shots the merchant keeps with `update_product`.
+- The inventory also lists the storefront selling mode and app links tools.
+
 ## Partner review edits — 1 December 2026
 
 - `update_partner_review` edits stay instant and public. Each real edit is kept as the review's next version: `version` goes up, `edited_at` is set, the partner is told and the public listing shows the review as edited. A request that changes nothing returns the review as it is.
