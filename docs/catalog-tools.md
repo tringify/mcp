@@ -312,6 +312,8 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `estimate_background_removal` | `POST /api/2025-01/files/{id}/remove-background/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `remove_background` | `POST /api/2025-01/files/{id}/remove-background` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `product_shot_scenes_file` | `POST /api/2025-01/files/{id}/product-shot-scenes` | store:ai.image_generation:write, store:files:read |
+| `list_product_shot_recent_scenes` | `GET /api/2025-01/files/product-shot-scenes/recent` | store:ai.image_generation:write |
+| `remove_product_shot_recent_scene` | `DELETE /api/2025-01/files/product-shot-scenes/recent` | store:ai.image_generation:write |
 | `estimate_image_reframe` | `POST /api/2025-01/files/{id}/reframe/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `reframe_image` | `POST /api/2025-01/files/{id}/reframe` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `get_image_subject` | `GET /api/2025-01/files/{id}/subject` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
@@ -841,6 +843,10 @@ Storefront tools read each storefront with its `go_live` verdict and `cache` sta
 | `update_storefront_page_seo_country` | `PUT /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:write |
 | `delete_storefront_page_seo_country` | `DELETE /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:write |
 | `update_storefront_password` | `PUT /api/2025-01/storefronts/{storefrontId}/password` | store:online_store.storefronts:write |
+| `get_storefront_selling_mode` | `GET /api/2025-01/storefronts/{storefrontId}/selling-mode` | store:online_store.storefronts:read |
+| `update_storefront_selling_mode` | `PUT /api/2025-01/storefronts/{storefrontId}/selling-mode` | store:online_store.storefronts:write |
+| `get_storefront_app_links` | `GET /api/2025-01/storefronts/{storefrontId}/app-links` | store:online_store.storefronts:read |
+| `update_storefront_app_links` | `PUT /api/2025-01/storefronts/{storefrontId}/app-links` | store:online_store.storefronts:write |
 | `get_storefront_languages` | `GET /api/2025-01/storefronts/{storefrontId}/languages` | store:online_store.storefronts:read |
 | `set_storefront_languages` | `PUT /api/2025-01/storefronts/{storefrontId}/languages` | store:online_store.storefronts:write |
 | `set_storefront_primary_language` | `PUT /api/2025-01/storefronts/{storefrontId}/languages/primary` | store:online_store.storefronts:write |
@@ -1060,9 +1066,6 @@ An email's code is the whole email, Vascula HTML written like a web page: `{{ va
 | `list_email_starters` | `GET /api/2025-01/email-starters` | store:marketing:read |
 | `get_email_design` | `GET /api/2025-01/email-design` | store:marketing:read |
 | `update_email_brand` | `PUT /api/2025-01/email-design/brand` | store:marketing:write |
-| `get_email_section` | `GET /api/2025-01/email-sections/{name}` | store:marketing:read |
-| `save_email_section` | `PUT /api/2025-01/email-sections/{name}` | store:marketing:write |
-| `delete_email_section` | `DELETE /api/2025-01/email-sections/{name}` | store:marketing:write |
 | `get_email_translation_coverage` | `GET /api/2025-01/emails/translations/coverage` | store:marketing:read, store:settings.languages:read |
 | `get_email_translation` | `GET /api/2025-01/emails/{type}/translations/{locale}` | store:marketing:read, store:settings.languages:read |
 | `set_email_translation` | `PUT /api/2025-01/emails/{type}/translations/{locale}` | store:marketing:write, store:settings.languages:write |
