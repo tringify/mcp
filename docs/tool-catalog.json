@@ -7154,6 +7154,60 @@
     ]
   },
   {
+    "api_key": "policies.revisions.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/policies/{type}/revisions",
+    "description": "List the saved versions of one policy. Returns the policy's saved versions, newest first, without their content. Every save that changes the title or content adds one, and so does a restore (which saves an earlier version's title and content again); the first change also records the text it replaced. The newest `retention_limit` (100) are kept and older ones are deleted. Each version carries `revision` (the policy `revision` its save produced), `title`, `content_hash` (SHA-256 of the content), `author_name` (the staff member or app that saved it; null for the text recorded before the history began), `matches_current` (the current title and content are this version's) and `created_at`, in the store's timezone. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/policies/{type}/revisions. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Policy type: privacy, terms, refund, shipping, cookie, legal_notice, contact_information, or terms_of_sale.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "name": "list_policy_revisions",
+    "scopes": [
+      "store:pages:read"
+    ]
+  },
+  {
+    "api_key": "policies.revisions.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/policies/{type}/revisions/{revision}",
+    "description": "Fetch one saved version of a policy with its content. Returns one saved version of the policy with its `content`. To restore it, update the policy with this `title` and `content` and the current `expected_revision`; the restore is saved as a new version and the versions in between stay in the history. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/policies/{type}/revisions/{revision}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "description": "The version's `revision`, from List policy revisions.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "type": {
+          "description": "Policy type: privacy, terms, refund, shipping, cookie, legal_notice, contact_information, or terms_of_sale.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "name": "get_policy_revision",
+    "scopes": [
+      "store:pages:read"
+    ]
+  },
+  {
     "api_key": "policies.translation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/policies/{id}/translations/{locale}",
@@ -10230,7 +10284,7 @@
     "api_key": "blog_comments.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/blog/comments",
-    "description": "List blog comments for moderation. Returns store-wide comments in newest-first order. Filter by status or post, or search author name, author email, and content. Each comment carries `status_display`, its `status` as shown in Tringify, in English. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/comments. Only the connected store is accessible.",
+    "description": "List blog comments for moderation. Returns store-wide comments, newest first; `sort_direction=asc` lists them oldest first. Filter by status or post, or search author name, author email, and content. Each comment carries `status_display`, its `status` as shown in Tringify, in English. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/comments. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -10252,6 +10306,21 @@
         },
         "search": {
           "description": "Search author name, author email, or comment content.",
+          "type": "string"
+        },
+        "sort_by": {
+          "description": "Sort field: created_at (the default and only one).",
+          "enum": [
+            "created_at"
+          ],
+          "type": "string"
+        },
+        "sort_direction": {
+          "description": "desc lists the newest comments first (the default); asc lists the oldest first.",
+          "enum": [
+            "asc",
+            "desc"
+          ],
           "type": "string"
         },
         "status": {
@@ -10276,10 +10345,19 @@
     "api_key": "blog_comments.counts",
     "api_method": "GET",
     "api_path": "/api/2025-01/blog/comments/counts",
-    "description": "Fetch counts by moderation status. Returns the current pending, approved, spam, and trash counts for the store. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/comments/counts. Only the connected store is accessible.",
+    "description": "Fetch counts by moderation status. Returns the current pending, approved, spam, and trash counts for the store. Pass the list's `post_id` and `search` to count only the comments that list would show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/comments/counts. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
-      "properties": {},
+      "properties": {
+        "post_id": {
+          "description": "Count only the comments on this Blog Post.",
+          "type": "string"
+        },
+        "search": {
+          "description": "Count only the comments whose author name, author email, or content matches, as the list's search does.",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "name": "get_blog_comment_counts",

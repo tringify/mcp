@@ -122,6 +122,8 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `list_policies` | `GET /api/2025-01/policies` | store:pages:read |
 | `get_policy` | `GET /api/2025-01/policies/{type}` | store:pages:read |
 | `update_policy` | `PUT /api/2025-01/policies/{type}` | store:pages:write |
+| `list_policy_revisions` | `GET /api/2025-01/policies/{type}/revisions` | store:pages:read |
+| `get_policy_revision` | `GET /api/2025-01/policies/{type}/revisions/{revision}` | store:pages:read |
 | `get_policy_translation` | `GET /api/2025-01/policies/{id}/translations/{locale}` | store:pages:read, store:settings.languages:read |
 | `set_policy_translation` | `PUT /api/2025-01/policies/{id}/translations/{locale}` | store:pages:write, store:settings.languages:write |
 | `get_policy_translations` | `GET /api/2025-01/policies/translations/{locale}` | store:pages:read, store:settings.languages:read |

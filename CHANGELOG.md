@@ -1,5 +1,11 @@
 # Changelog
 
+## Policy version history and comment sorting — 9 December 2026
+
+- `list_policy_revisions` lists a policy's saved versions, newest first: every save that changes its title or content, including a restore, with `author_name`, `created_at` in the store's time zone, `content_hash` and `matches_current`. The newest 100 are kept. `get_policy_revision` reads one with its `content`; to restore it, call `update_policy` with its `title` and `content` and the current `expected_revision`. Both use `store:pages:read`.
+- `list_blog_comments` takes `sort_by` (`created_at`) and `sort_direction` (`desc`, newest first, the default, or `asc`). `get_blog_comment_counts` takes `post_id` and `search` to count only the comments that list would show.
+- Changing the slug of a draft page or a draft, scheduled or archived blog post no longer creates a redirect: only a published item had a public old address.
+
 ## Product shots: transparent background, style and recent scenes — 9 December 2026
 
 - `create_image_job` and `estimate_image_job` with `action` `product_shot` take the `transparent_background` scene, a PNG cut-out of the product. A shot that comes back without a transparent background fails with `error_code` `not_transparent` and costs nothing.
