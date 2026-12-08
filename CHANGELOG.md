@@ -1,5 +1,11 @@
 # Changelog
 
+## Product Studio: designs, blueprints and product jobs — 9 December 2026
+
+- Fifteen Product Studio tools: `get_product_studio_contract` (every option, limit and price), blueprint list, get, create, update and delete, design list, get, add (from uploads with type `product_studio_design`, or PNG and JPEG images from Media and Site assets) and delete, and job estimate, create, list, get and cancel.
+- A design is a private print file: it has no public URL. Read it with `get_file` for a short-lived download link.
+- `create_product_studio_job` generates designs, or creates products from a blueprint with template mockups (free), optional AI lifestyle photos and text written from the mockup. New designs cost 1.5 AI credits (3 in HD), lifestyle photos the same, each product's text 0.1. It needs `store:ai.image_generation:write`, `max_credits` and an idempotency key.
+
 ## Colour variants and Select product — 9 December 2026
 
 - `create_image_job` and `estimate_image_job` take `action` `color_variants`: one image (`file_ids` with one id) recoloured to each of `colors` (1 to `color_variants_max_colors`, each `{color: "#RRGGBB", name}`), one new JPEG per colour at the image's own size. Only the product changes colour, matched to the exact hex; the angle, light, shadows and backdrop stay as they are. Each colour is charged like an image edit once its image is saved; `max_credits` is required.

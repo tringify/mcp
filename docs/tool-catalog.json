@@ -46520,6 +46520,818 @@
     ]
   },
   {
+    "api_key": "product-studio.contract",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/product-studio/contract",
+    "description": "Product types, mockup templates, defaults, limits and prices. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-studio/contract. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_product_studio_contract",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "product-studio.blueprints.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/product-studio/blueprints",
+    "description": "The store's Product Studio blueprints, newest change first. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-studio/blueprints. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "description": "Items per page, 1 to 100. Default 50.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Items to skip.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_product_studio_blueprints",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "product-studio.blueprints.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/product-studio/blueprints/{blueprintId}",
+    "description": "One blueprint. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-studio/blueprints/{blueprintId}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "blueprint_id": {
+          "description": "Blueprint ID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "blueprint_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_product_studio_blueprint",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "product-studio.blueprints.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/product-studio/blueprints",
+    "description": "Save a reusable product recipe. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/product-studio/blueprints. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "base_price": {
+          "description": "Decimal price every new combination starts at.",
+          "type": "string"
+        },
+        "brand_id": {
+          "description": "Brand.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "category_ids": {
+          "description": "Categories every product joins.",
+          "items": {
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "copy": {
+          "description": "`preset` (`concise_bullets`, `editorial_story`, `specs_care` or `custom`), `instructions`, `footer_html` (added to every description) and `generate_tags`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "design_aspect_ratio": {
+          "description": "Their shape.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "design_mode": {
+          "description": "How designs from prompts are generated: `transparent` or `full_bleed`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dimensions": {
+          "description": "Up to 3 options: `name`, `kind` (`size`, `finish`, `color` or `other`) and `values` (`value`, and `hex` #RRGGBB for colours).",
+          "items": {
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "inventory_group_id": {
+          "description": "With `group`: the inventory group every variant draws on (a variant may name its own).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inventory_source": {
+          "description": "`none`, `track` or `group`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lifestyle": {
+          "description": "`count` (0 to 2 AI lifestyle photos per product), `quality` and optional `scene`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "mockups": {
+          "description": "1 to 6 templates of the contract (`template`, `options`).",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Blueprint name, unique in the store.",
+          "type": "string"
+        },
+        "print_spec": {
+          "description": "`dpi`, `bleed_mm`, `cut_contour`, `color_space` and `sizes` (`value`, `width_mm`, `height_mm`).",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "product_status": {
+          "description": "`draft` (default) or `active`: the status of products made from it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product_type": {
+          "description": "`sticker`, `poster`, `tshirt` or `custom`.",
+          "type": "string"
+        },
+        "requires_shipping": {
+          "description": "Whether products ship physically.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sku_pattern": {
+          "description": "Tokens {design} (required), {options}, {blueprint} and {n}. Default `PS-{design}-{options}`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tag_ids": {
+          "description": "Tags every product gets.",
+          "items": {
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tax_classes": {
+          "description": "Per market tax classes (`market_id`, `tax_class_id`).",
+          "items": {
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "variants": {
+          "description": "Per combination (`options`, one value per dimension in order): `enabled`, `price`, `compare_at_price`, `cost_price`, `weight` and `inventory_group_id`. Combinations you leave out start enabled at `base_price`.",
+          "items": {
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "vendor_id": {
+          "description": "Vendor.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "weight": {
+          "description": "Product weight, in `weight_unit` (g, kg, lb or oz).",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "product_type",
+        "base_price",
+        "mockups"
+      ],
+      "type": "object"
+    },
+    "name": "create_product_studio_blueprint",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "product-studio.blueprints.update",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/product-studio/blueprints/{blueprintId}",
+    "description": "Replace a blueprint. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/product-studio/blueprints/{blueprintId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "base_price": {
+          "description": "Decimal price every new combination starts at.",
+          "type": "string"
+        },
+        "blueprint_id": {
+          "description": "Blueprint ID.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "brand_id": {
+          "description": "Brand.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "category_ids": {
+          "description": "Categories every product joins.",
+          "items": {
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "copy": {
+          "description": "`preset` (`concise_bullets`, `editorial_story`, `specs_care` or `custom`), `instructions`, `footer_html` (added to every description) and `generate_tags`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "design_aspect_ratio": {
+          "description": "Their shape.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "design_mode": {
+          "description": "How designs from prompts are generated: `transparent` or `full_bleed`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dimensions": {
+          "description": "Up to 3 options: `name`, `kind` (`size`, `finish`, `color` or `other`) and `values` (`value`, and `hex` #RRGGBB for colours).",
+          "items": {
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "inventory_group_id": {
+          "description": "With `group`: the inventory group every variant draws on (a variant may name its own).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inventory_source": {
+          "description": "`none`, `track` or `group`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lifestyle": {
+          "description": "`count` (0 to 2 AI lifestyle photos per product), `quality` and optional `scene`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "mockups": {
+          "description": "1 to 6 templates of the contract (`template`, `options`).",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Blueprint name, unique in the store.",
+          "type": "string"
+        },
+        "print_spec": {
+          "description": "`dpi`, `bleed_mm`, `cut_contour`, `color_space` and `sizes` (`value`, `width_mm`, `height_mm`).",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "product_status": {
+          "description": "`draft` (default) or `active`: the status of products made from it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product_type": {
+          "description": "`sticker`, `poster`, `tshirt` or `custom`.",
+          "type": "string"
+        },
+        "requires_shipping": {
+          "description": "Whether products ship physically.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sku_pattern": {
+          "description": "Tokens {design} (required), {options}, {blueprint} and {n}. Default `PS-{design}-{options}`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tag_ids": {
+          "description": "Tags every product gets.",
+          "items": {
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tax_classes": {
+          "description": "Per market tax classes (`market_id`, `tax_class_id`).",
+          "items": {
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "variants": {
+          "description": "Per combination (`options`, one value per dimension in order): `enabled`, `price`, `compare_at_price`, `cost_price`, `weight` and `inventory_group_id`. Combinations you leave out start enabled at `base_price`.",
+          "items": {
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "vendor_id": {
+          "description": "Vendor.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "weight": {
+          "description": "Product weight, in `weight_unit` (g, kg, lb or oz).",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "blueprint_id",
+        "name",
+        "product_type",
+        "base_price",
+        "mockups"
+      ],
+      "type": "object"
+    },
+    "name": "update_product_studio_blueprint",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "product-studio.blueprints.delete",
+    "api_method": "DELETE",
+    "api_path": "/api/2025-01/product-studio/blueprints/{blueprintId}",
+    "description": "Delete a blueprint. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/product-studio/blueprints/{blueprintId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "blueprint_id": {
+          "description": "Blueprint ID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "blueprint_id"
+      ],
+      "type": "object"
+    },
+    "name": "delete_product_studio_blueprint",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "product-studio.designs.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/product-studio/designs",
+    "description": "The store's print-ready designs, newest first. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-studio/designs. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "description": "Items per page, 1 to 100. Default 50.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Items to skip.",
+          "type": "integer"
+        },
+        "product_id": {
+          "description": "Only the designs this product was made from.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_product_studio_designs",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "product-studio.designs.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/product-studio/designs/{designId}",
+    "description": "One design. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-studio/designs/{designId}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "design_id": {
+          "description": "Design ID (the same as its print_file_id).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "design_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_product_studio_design",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "product-studio.designs.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/product-studio/designs",
+    "description": "Make designs from store files. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/product-studio/designs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "file_ids": {
+          "description": "Store files: product_studio_design uploads, or Media / Site assets PNG and JPEG images.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "file_ids"
+      ],
+      "type": "object"
+    },
+    "name": "add_product_studio_designs",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "product-studio.designs.delete",
+    "api_method": "DELETE",
+    "api_path": "/api/2025-01/product-studio/designs/{designId}",
+    "description": "Delete a design and its print master. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/product-studio/designs/{designId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "design_id": {
+          "description": "Design ID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "design_id"
+      ],
+      "type": "object"
+    },
+    "name": "delete_product_studio_design",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "product-studio.jobs.estimate",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/product-studio/jobs/estimate",
+    "description": "Count and price what a job would make. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/product-studio/jobs/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "description": "designs: one of the contract's `design_aspect_ratios`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "blueprint_id": {
+          "description": "products: the blueprint.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "description": "designs: variations of `prompt`, 1 to 24.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "csv": {
+          "description": "products: CSV text with a `prompt` or `design_id` column, up to 100 rows.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "design_ids": {
+          "description": "products: designs to make products from.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "`designs` (generate designs) or `products` (create products from a blueprint).",
+          "type": "string"
+        },
+        "mode": {
+          "description": "designs: `transparent` (RGBA PNG) or `full_bleed`. Products use the blueprint's `design_mode`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "designs: one description, made `count` times.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompts": {
+          "description": "designs: one design per prompt. products: each prompt becomes a new design and a product.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "quality": {
+          "description": "designs: `standard` or `hd`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "name": "estimate_product_studio_job",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "product-studio.jobs.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/product-studio/jobs",
+    "description": "Generate designs, or create products from a blueprint, in the background. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/product-studio/jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits (new designs, AI lifestyle photos and product text; template mockups are free). Call estimate_product_studio_job first, show the user the cost and get their approval; pass its credits as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase and do not retry. Then poll get_product_studio_job and report the products created and any failures.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "description": "designs: one of the contract's `design_aspect_ratios`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "blueprint_id": {
+          "description": "products: the blueprint.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "description": "designs: variations of `prompt`, 1 to 24.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "csv": {
+          "description": "products: CSV text with a `prompt` or `design_id` column, up to 100 rows.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "design_ids": {
+          "description": "products: designs to make products from.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "`designs` (generate designs) or `products` (create products from a blueprint).",
+          "type": "string"
+        },
+        "max_credits": {
+          "description": "The most AI credits the job may spend, from the estimate's `credits`.",
+          "type": "number"
+        },
+        "mode": {
+          "description": "designs: `transparent` (RGBA PNG) or `full_bleed`. Products use the blueprint's `design_mode`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "designs: one description, made `count` times.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompts": {
+          "description": "designs: one design per prompt. products: each prompt becomes a new design and a product.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "quality": {
+          "description": "designs: `standard` or `hd`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "max_credits"
+      ],
+      "type": "object"
+    },
+    "name": "create_product_studio_job",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "product-studio.jobs.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/product-studio/jobs",
+    "description": "The store's latest jobs. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-studio/jobs. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "list_product_studio_jobs",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "product-studio.jobs.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/product-studio/jobs/{jobId}",
+    "description": "A job's progress and items. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-studio/jobs/{jobId}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "job_id": {
+          "description": "Job ID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_product_studio_job",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "product-studio.jobs.cancel",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/product-studio/jobs/{jobId}/cancel",
+    "description": "Stop a queued or running job. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/product-studio/jobs/{jobId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "job_id": {
+          "description": "Job ID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "type": "object"
+    },
+    "name": "cancel_product_studio_job",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
     "api_key": "support.list_support_subjects",
     "api_method": "GET",
     "api_path": "/api/v1/support/subjects",

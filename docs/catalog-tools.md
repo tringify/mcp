@@ -1391,6 +1391,28 @@ SEO and product descriptions written by AI as background jobs: scan, estimate, w
 | `undo_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/undo` | store:ai.image_generation:write, store:products:write |
 | `cancel_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/cancel` | store:ai.image_generation:write, store:products:write |
 
+## Product Studio
+
+Turn artwork into products. A design is a private print-ready file (`print_file_id`): it has no public URL, and an app reads it with `get_file` for a short-lived download link. A blueprint is a reusable recipe: product type, options with prices, SKU pattern, stock, mockup templates, text style and print settings. A job generates designs, or turns designs, prompts or CSV rows into products with template mockups (free), optional AI lifestyle photos and text written from the mockup and the blueprint. Read `get_product_studio_contract` for every option, limit and price. Starting a job spends AI credits: estimate it, show the merchant the cost and pass it as `max_credits` with an idempotency key.
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
+| `get_product_studio_contract` | `GET /api/2025-01/product-studio/contract` | store:products:read |
+| `list_product_studio_blueprints` | `GET /api/2025-01/product-studio/blueprints` | store:products:read |
+| `get_product_studio_blueprint` | `GET /api/2025-01/product-studio/blueprints/{blueprintId}` | store:products:read |
+| `create_product_studio_blueprint` | `POST /api/2025-01/product-studio/blueprints` | store:products:write |
+| `update_product_studio_blueprint` | `PUT /api/2025-01/product-studio/blueprints/{blueprintId}` | store:products:write |
+| `delete_product_studio_blueprint` | `DELETE /api/2025-01/product-studio/blueprints/{blueprintId}` | store:products:write |
+| `list_product_studio_designs` | `GET /api/2025-01/product-studio/designs` | store:products:read |
+| `get_product_studio_design` | `GET /api/2025-01/product-studio/designs/{designId}` | store:products:read |
+| `add_product_studio_designs` | `POST /api/2025-01/product-studio/designs` | store:products:write |
+| `delete_product_studio_design` | `DELETE /api/2025-01/product-studio/designs/{designId}` | store:products:write |
+| `estimate_product_studio_job` | `POST /api/2025-01/product-studio/jobs/estimate` | store:products:read |
+| `create_product_studio_job` | `POST /api/2025-01/product-studio/jobs` | store:ai.image_generation:write, store:products:write |
+| `list_product_studio_jobs` | `GET /api/2025-01/product-studio/jobs` | store:products:read |
+| `get_product_studio_job` | `GET /api/2025-01/product-studio/jobs/{jobId}` | store:products:read |
+| `cancel_product_studio_job` | `POST /api/2025-01/product-studio/jobs/{jobId}/cancel` | store:products:write |
+
 ## Content Studio posts
 
 Plan and publish posts to the store's Instagram account and Facebook Page (`instagram`, `facebook_page`). A post takes a caption and up to 20 photos and videos from the Content Studio file library (`library: "content_assets"`); several make a carousel on Instagram and a multi-photo post on Facebook. `get_social_posts_limits` and `channels_social_posts` return each channel's rules and the channels a post can go to; `validate_social_posts` checks a post against them without saving it. `create_social_posts` saves a draft, schedules a post (`scheduled_at`) or publishes it now; `publish_social_posts` publishes a draft, scheduled or failed post straight away, and `cancel_social_posts` stops a scheduled one. Publishing posts publicly on the merchant's accounts: confirm the caption, media, channels and time with the merchant first.
