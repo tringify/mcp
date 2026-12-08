@@ -6126,6 +6126,10 @@
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "created_since": {
+          "description": "RFC 3339 timestamp with its offset. Only pages whose `created_at` is at or after it are listed. Composes with the other filters.",
+          "type": "string"
+        },
         "limit": {
           "description": "Page size.",
           "type": "integer"
@@ -6152,6 +6156,10 @@
         },
         "status": {
           "description": "Filter by status.",
+          "type": "string"
+        },
+        "updated_since": {
+          "description": "RFC 3339 timestamp with its offset. Only pages whose `updated_at` is at or after it are listed. Composes with the other filters.",
           "type": "string"
         }
       },
@@ -7328,6 +7336,10 @@
           "description": "Filter by assigned blog category id.",
           "type": "string"
         },
+        "created_since": {
+          "description": "RFC 3339 timestamp with its offset. Only blog posts whose `created_at` is at or after it are listed. Composes with the other filters.",
+          "type": "string"
+        },
         "cursor": {
           "description": "Use next_cursor from the previous page with unchanged filters and sorting. Cursor pages reuse the first page totals and avoid deep offsets. Invalid or stale cursors return INVALID_INPUT on cursor; restart from the first page.",
           "type": "string"
@@ -7370,6 +7382,10 @@
         },
         "tag_id": {
           "description": "Filter by assigned blog tag id.",
+          "type": "string"
+        },
+        "updated_since": {
+          "description": "RFC 3339 timestamp with its offset. Only blog posts whose `updated_at` is at or after it are listed. Composes with the other filters.",
           "type": "string"
         }
       },
@@ -38511,6 +38527,43 @@
       "type": "object"
     },
     "name": "get_metaobject",
+    "scopes": [
+      "store:metaobjects:read"
+    ]
+  },
+  {
+    "api_key": "metaobjects.get-by-handle",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/metaobject_definitions/{definitionId}/metaobjects/{handle}",
+    "description": "Read one entry by its type and handle. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/metaobject_definitions/{definitionId}/metaobjects/{handle}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "definition_id": {
+          "description": "Type id, its handle, or `$app:{handle}` for one of the calling app's own types.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "expand": {
+          "description": "`references` resolves metaobject reference fields, 3 levels deep.",
+          "enum": [
+            "references"
+          ],
+          "type": "string"
+        },
+        "handle": {
+          "description": "The entry's handle in the type; matched in lowercase.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "definition_id",
+        "handle"
+      ],
+      "type": "object"
+    },
+    "name": "get_metaobject_by_handle",
     "scopes": [
       "store:metaobjects:read"
     ]

@@ -238,6 +238,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `delete_metaobject_definition` | `DELETE /api/2025-01/metaobject_definitions/{definitionId}` | store:metaobjects:write |
 | `list_metaobjects` | `GET /api/2025-01/metaobjects` | store:metaobjects:read |
 | `get_metaobject` | `GET /api/2025-01/metaobjects/{metaobjectId}` | store:metaobjects:read |
+| `get_metaobject_by_handle` | `GET /api/2025-01/metaobject_definitions/{definitionId}/metaobjects/{handle}` | store:metaobjects:read |
 | `get_metaobject_usage` | `GET /api/2025-01/metaobjects/{metaobjectId}/used-on` | store:metaobjects:read |
 | `create_metaobject` | `POST /api/2025-01/metaobjects` | store:metaobjects:write |
 | `update_metaobject` | `PUT /api/2025-01/metaobjects/{metaobjectId}` | store:metaobjects:write |
