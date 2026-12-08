@@ -1,5 +1,12 @@
 # Changelog
 
+## Colour variants and Select product — 9 December 2026
+
+- `create_image_job` and `estimate_image_job` take `action` `color_variants`: one image (`file_ids` with one id) recoloured to each of `colors` (1 to `color_variants_max_colors`, each `{color: "#RRGGBB", name}`), one new JPEG per colour at the image's own size. Only the product changes colour, matched to the exact hex; the angle, light, shadows and backdrop stay as they are. Each colour is charged like an image edit once its image is saved; `max_credits` is required.
+- The product is found automatically, or marked by `mask_upload_id` (from `select_image_product` or `create_image_edit_mask_upload`) or `mask_file_id`. `select_image_product` finds the product in an image as a mask and returns its `mask_upload_id` and a short-lived link to read it; it is free. An image with no clear product returns `STORAGE_SUBJECT_NOT_FOUND`.
+- With `product_id`, each colour is matched to the product's variants whose colour option has that swatch hex or name: `colors[].variant_ids` in the estimate and `variant_ids` on each job item. With `assign_to_variants`, each finished image is added to the product and set as the image of those variants straight away (needs `store:products:write`); leave it out to review the images first.
+- `STORAGE_COLOR_VARIANTS_INVALID` when the job does not have exactly one image or has no valid colours.
+
 ## AI Studio: SEO and product descriptions — 9 December 2026
 
 - `scan_ai_studio_seo` counts missing and weak SEO titles, meta descriptions, list-page social sharing text and image alt text per resource type. `get_ai_studio_limits` gives the choices, sizes and price.
