@@ -349,6 +349,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `estimate_image_reframe` | `POST /api/2025-01/files/{id}/reframe/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `reframe_image` | `POST /api/2025-01/files/{id}/reframe` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `get_image_subject` | `GET /api/2025-01/files/{id}/subject` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
+| `select_image_product` | `POST /api/2025-01/files/{id}/subject-mask` | store:ai.image_generation:write, store:files:read |
 | `crop_image` | `POST /api/2025-01/files/{id}/crop` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `get_file_usage` | `GET /api/2025-01/files/{id}/usage` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `list_file_versions` | `GET /api/2025-01/files/{id}/versions` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
@@ -1370,6 +1371,25 @@ Read and answer the store's customer messages: email (including contact-form mes
 | `create_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations` | store:customers:write |
 | `get_inbox_bulk_operations` | `GET /api/2025-01/inbox/bulk-operations/{operation_id}` | store:customers:read |
 | `cancel_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations/{operation_id}/cancel` | store:customers:write |
+
+## AI Studio
+
+SEO and product descriptions written by AI as background jobs: scan, estimate, write a sample, write the rest, review old and new values, apply in batches and undo. Spending tools take `max_credits` and an idempotency key. A job covers only the resource types the connection may write: products (products, collections, categories, brands, vendors and list pages), pages, blog posts and files (image alt text).
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
+| `get_ai_studio_limits` | `GET /api/2025-01/ai-studio/limits` | store:ai.image_generation:write, store:products:read |
+| `scan_ai_studio_seo` | `GET /api/2025-01/ai-studio/seo/scan` | store:ai.image_generation:write, store:products:read |
+| `estimate_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/estimate` | store:ai.image_generation:write, store:products:write |
+| `create_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs` | store:ai.image_generation:write, store:products:write |
+| `list_ai_studio_jobs` | `GET /api/2025-01/ai-studio/jobs` | store:ai.image_generation:write, store:products:read |
+| `get_ai_studio_job` | `GET /api/2025-01/ai-studio/jobs/{id}` | store:ai.image_generation:write, store:products:read |
+| `list_ai_studio_job_items` | `GET /api/2025-01/ai-studio/jobs/{id}/items` | store:ai.image_generation:write, store:products:read |
+| `update_ai_studio_job_items` | `POST /api/2025-01/ai-studio/jobs/{id}/items` | store:ai.image_generation:write, store:products:write |
+| `generate_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/generate` | store:ai.image_generation:write, store:products:write |
+| `apply_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/apply` | store:ai.image_generation:write, store:products:write |
+| `undo_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/undo` | store:ai.image_generation:write, store:products:write |
+| `cancel_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/cancel` | store:ai.image_generation:write, store:products:write |
 
 ## Content Studio posts
 

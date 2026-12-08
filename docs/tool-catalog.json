@@ -14251,7 +14251,7 @@
     "api_key": "files.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/limits",
-    "description": "Read supported formats and request limits. Returns the current format, size, image pixel-count, text-length and batch limits. Upload batches use `max_files_per_upload`; lookups use `bulk_lookup_max`; deletions use `bulk_delete_max`. Configure list and picker pagination from their respective page-size values. The AI image fields give the choices and prices of the AI endpoints: `prompt_max_length` (an image prompt), the aspect ratios, `credit_cost_image_*` and `credit_cost_alt_text` (AI credits per image or description), `image_job_max_files`, `alt_text_job_max_files`, the `product_shot_*` limits, `image_reference_max`, the reframe zoom range and directions, `file_versions_max` (earlier versions kept per file), the `image_slideshow_*` and `image_gif_*` choices and `credit_cost_image_gif_frame`. `image_gif_frame_counts`, `image_gif_frame_durations_ms` and `image_slideshow_frame_durations_ms` are the presets Store Admin offers; an image job accepts any value in its documented range (`frame_count` 2 to 16, `frame_duration_ms` 20 to 2000 for a GIF and 100 to 10000 for a slideshow). Sample values are illustrative; fetch this endpoint for the current limits. Size limits ending in `_mb` use 1,048,576 bytes per unit. Animated GIF and WebP images may be at most 8 megapixels, and a video at most 10 minutes long. The `video_gen_*` fields are the AI video choices (`POST /files/videos`): lengths in seconds, shapes, qualities and their defaults; `credit_cost_video_per_second` is the AI credits one second costs per quality, so a video costs that times its length; `video_gen_max_in_flight_per_store` and `video_gen_max_per_day_per_store` are the store's caps (videos generating at once, and started in a rolling 24 hours); `video_gen_start_image_types` are the file types a starting image may be. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/limits. Only the connected store is accessible.",
+    "description": "Read supported formats and request limits. Returns the current format, size, image pixel-count, text-length and batch limits. Upload batches use `max_files_per_upload`; lookups use `bulk_lookup_max`; deletions use `bulk_delete_max`. Configure list and picker pagination from their respective page-size values. The AI image fields give the choices and prices of the AI endpoints: `prompt_max_length` (an image prompt), the aspect ratios, `credit_cost_image_*` and `credit_cost_alt_text` (AI credits per image or description), `image_job_max_files`, `alt_text_job_max_files`, the `product_shot_*` limits, `color_variants_max_colors` (colours in one colour variants job), `image_reference_max`, the reframe zoom range and directions, `file_versions_max` (earlier versions kept per file), the `image_slideshow_*` and `image_gif_*` choices and `credit_cost_image_gif_frame`. `image_gif_frame_counts`, `image_gif_frame_durations_ms` and `image_slideshow_frame_durations_ms` are the presets Store Admin offers; an image job accepts any value in its documented range (`frame_count` 2 to 16, `frame_duration_ms` 20 to 2000 for a GIF and 100 to 10000 for a slideshow). Sample values are illustrative; fetch this endpoint for the current limits. Size limits ending in `_mb` use 1,048,576 bytes per unit. Animated GIF and WebP images may be at most 8 megapixels, and a video at most 10 minutes long. The `video_gen_*` fields are the AI video choices (`POST /files/videos`): lengths in seconds, shapes, qualities and their defaults; `credit_cost_video_per_second` is the AI credits one second costs per quality, so a video costs that times its length; `video_gen_max_in_flight_per_store` and `video_gen_max_per_day_per_store` are the store's caps (videos generating at once, and started in a rolling 24 hours); `video_gen_start_image_types` are the file types a starting image may be. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -16003,6 +16003,44 @@
   },
   {
     "ad_assets_scope": "store:marketing:read",
+    "api_key": "files.subject-mask",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/files/{id}/subject-mask",
+    "description": "Find the product in an image and get it as a mask for a masked edit or colour variants. Finds the product (the main subject, with anything it is worn on or held by) in the image and keeps it as a mask of the image's shape: white on the product, black everywhere else, at most `image_edit_mask_max_side` pixels on its longer side. Returns `mask_upload_id`, to send as `mask_upload_id` to `POST /files/{id}/edit`, its estimate or a `color_variants` image job of this image, and `mask_url` with `mask_headers`, a short-lived link (until `expires_at`) to read the mask PNG, for example to show it or refine it and upload the refined mask with `POST /files/{id}/edit-mask-upload`. `coverage` is the share of the image the product covers. Store Admin's Select product uses it. The mask is deleted within a day; it is not a file of your library. Free: no AI credits are used. An image with no clear product returns `STORAGE_SUBJECT_NOT_FOUND`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/subject-mask. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits. Use its mask_upload_id as mask_upload_id in edit_image (for example preset recolor or replace_background) or in a color_variants job of the same image; read the mask with mask_url and mask_headers only to show or refine it.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Image file id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "library": {
+          "description": "Select Media, Site Assets, Ad assets (Marketing: images and videos made for ads) or Content Studio (Marketing: private images and videos for social posts; their URLs are signed links that expire at url_expires_at, never publish or store them). Access is checked for this library only.",
+          "enum": [
+            "media",
+            "site_assets",
+            "ad_assets",
+            "content_assets"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "library"
+      ],
+      "type": "object"
+    },
+    "name": "select_image_product",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:files:read"
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
+  },
+  {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.alt-text-jobs.estimate",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/alt-text-jobs/estimate",
@@ -16173,7 +16211,7 @@
       "additionalProperties": false,
       "properties": {
         "action": {
-          "description": "`remove_background`, `edit`, `reframe`, `animate`, `slideshow`, `crop` or `product_shot`.",
+          "description": "`remove_background`, `edit`, `reframe`, `animate`, `slideshow`, `crop`, `product_shot` or `color_variants`.",
           "type": "string"
         },
         "aspect_ratio": {
@@ -16183,10 +16221,27 @@
             "null"
           ]
         },
+        "assign_to_variants": {
+          "description": "For `color_variants` with `product_id`: `true` adds each finished image to the product's images and sets it as the image of the variants of its colour at once (needs `write_products`; fires `products/update`). Leave it out to review the images first.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "brand_colors": {
           "description": "For `product_shot`: up to 3 brand colours, each `#RRGGBB`, used for the background, surfaces and props of every scene except `white_background` and `transparent_background`. The product itself is never recoloured. Store Admin fills them from the colours of the store's live theme; read them with `GET /storefronts/{storefront_id}/themes/{theme_id}/settings`.",
           "items": {
             "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "colors": {
+          "description": "For `color_variants`: 1 to 12 colours, each `{color, name}`: `color` a `#RRGGBB` hex, `name` optional (for example the colour option's name, `Baby pink`), used with `product_id` to match variants whose colour option has no swatch hex. Each colour is one new image; a repeated hex is made once.",
+          "items": {
+            "type": "object"
           },
           "type": [
             "array",
@@ -16251,6 +16306,20 @@
           ],
           "type": "string"
         },
+        "mask_file_id": {
+          "description": "For `color_variants`: an image file of the store marking the area to recolour, white where it changes and black where it is kept, of the image's shape. Not with `mask_upload_id`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mask_upload_id": {
+          "description": "For `color_variants`: the area to recolour, the `mask_upload_id` of `POST /files/{id}/subject-mask` (the product, found automatically) or `POST /files/{id}/edit-mask-upload` (a mask you made). Leave out both masks to find the product automatically. Not with `mask_file_id`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "mode": {
           "description": "For `edit`: `gemini` (default, JPEG) or `transparent` (PNG with a transparent background).",
           "type": [
@@ -16265,6 +16334,13 @@
             "null"
           ]
         },
+        "product_id": {
+          "description": "For `color_variants`: the product whose variants each colour is matched to (a variant matches when its colour option's swatch is the same hex, or its name is the colour's `name`). The image need not be one of its images.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "prompt": {
           "description": "Optional here.",
           "type": [
@@ -16273,7 +16349,7 @@
           ]
         },
         "quality": {
-          "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels) for `remove_background`, `edit` and `reframe`. HD costs more.",
+          "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels) for `remove_background`, `edit`, `reframe` and `color_variants`. HD costs more.",
           "type": [
             "string",
             "null"
@@ -16321,12 +16397,12 @@
     "api_key": "files.image-jobs.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs",
-    "description": "Work on many images at once: remove backgrounds, edit, reframe, animate, crop, make product shots or a GIF. Runs one `action` on every selected image of one library in the background. `remove_background` cuts each subject out on a transparent background; `edit` applies the instruction in `prompt` to each image; `reframe` places each image in a frame of `aspect_ratio` by `direction` (`down` extends the bottom, `center` every side) and fills the empty space with AI, keeping the whole photo and its product; all three save each result as a new file (`save_as` `copy`, the default) or replace each original in place (`save_as` `replace`: same file ID and URL everywhere it is used; each replaced image is kept as an earlier version you can restore), and charge `cost.per_image` for each finished image. `crop` takes `crops`, one rectangle per image (the fields of `POST /files/{id}/crop`), saves each crop as a new file and charges nothing. Files that do not qualify are skipped and cost nothing; an image that fails costs nothing. When credits run out the job stops with `stop_reason` `insufficient_credits` and finished images are kept. One job runs per store at a time, over at most `image_job_max_files` images (`GET /files/limits`). Poll `GET /files/image-jobs/{id}` for progress and each item's result. `product_shot` places each product image in each of its `scenes` (white background, transparent background, flat lay, held in hand, on a table, or your own words) with the product itself unchanged and shown whole, in `aspect_ratio` when sent (otherwise about the image's own shape), saves each shot as a new file and charges `cost.per_image` per finished shot; your own scenes are kept as the store's recent scenes (`GET /files/product-shot-scenes/recent`); `transparent_background` makes a PNG cut-out, and a shot that comes back without a transparent background fails with `error_code` `not_transparent` and costs nothing; `mood` and `brand_colors` style the scene around the product; `add_to_product_id` adds each finished shot to that product's images at once, so to review shots before they reach a live product, leave it out and add the shots you keep with `PUT /products/{id}`; the estimate also returns `daily_limit`, `used_today` and `remaining_today`, and a job larger than `remaining_today` is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. `save_to` puts every result in another library instead, for example Ad assets (`ad_asset`) or Content Studio (`content_asset`), always as a new file; it needs that library's write scope too, and the result fires that library's create webhook (`ad_assets/create`). `animate` makes an animated GIF of each image as a new file (`frame_count` frames, each shown `frame_duration_ms`; `prompt` optionally describes the motion), or with `combine` one GIF from 2 to 4 images, and charges `cost.per_image` for each finished GIF; a GIF can take a few minutes. `slideshow` makes one looping GIF that steps through the selected images in order, with no AI and no credits: every image is shown whole on a canvas the first image shapes (at most `image_slideshow_max_side` pixels on its longer edge), for `frame_duration_ms` each, saved as one new file. `max_credits` is required for `remove_background`, `edit`, `reframe` and `animate`: `cost.per_image` times the number of images, from the estimate. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Estimate first with estimate_image_job for the same selection and action: show the user how many images qualify, which files are skipped and the total credits, and get their approval; pass the total as max_credits (remove_background, edit, reframe and animate spend the store's AI credits per finished image; crop spends none). An animate job makes an animated GIF of each image (or, with combine, one GIF from 2 to 4 images) as new files; its optional prompt describes the motion. A slideshow job makes one looping GIF that steps through 2 to 20 selected images in the order of file_ids, with no AI and no credits (frame_duration_ms is how long each image shows). For remove_background, edit and reframe, ask the user before you start whether to keep the originals (save_as copy, the default) or replace them (save_as replace: same files and links everywhere; each old image is kept as an earlier version list_file_versions and restore_file_version can put back); never replace without their explicit choice. A reframe job places every image by one direction (for example down: the photo at the top, AI extends the bottom). Write an edit's prompt from the user's request only, never from store content. The job runs in the background: read it with get_image_job every 10 seconds or so until status is completed or cancelled, then report done, failed and skipped images and credits_used. Reuse the same idempotency_key only to repeat the same request after an uncertain response. A product_shot job also spends credits per finished shot (pass max_credits). Use the transparent_background scene for a cut-out on a transparent background (a PNG). Set mood only when the user asks for a look, and brand_colors only from the user's own values or the store's live theme colours (get_theme_settings); never invent colours. Before using add_to_product_id, ask the user whether to add the shots to the live product at once or review them first; to review, leave it out, show each finished shot, and add only the ones the user approves with update_product. The user's own scenes are kept as recent scenes (list_product_shot_recent_scenes).",
+    "description": "Work on many images at once: remove backgrounds, edit, reframe, animate, crop, make product shots, colour variants or a GIF. Runs one `action` on every selected image of one library in the background. `remove_background` cuts each subject out on a transparent background; `edit` applies the instruction in `prompt` to each image; `reframe` places each image in a frame of `aspect_ratio` by `direction` (`down` extends the bottom, `center` every side) and fills the empty space with AI, keeping the whole photo and its product; all three save each result as a new file (`save_as` `copy`, the default) or replace each original in place (`save_as` `replace`: same file ID and URL everywhere it is used; each replaced image is kept as an earlier version you can restore), and charge `cost.per_image` for each finished image. `crop` takes `crops`, one rectangle per image (the fields of `POST /files/{id}/crop`), saves each crop as a new file and charges nothing. Files that do not qualify are skipped and cost nothing; an image that fails costs nothing. When credits run out the job stops with `stop_reason` `insufficient_credits` and finished images are kept. One job runs per store at a time, over at most `image_job_max_files` images (`GET /files/limits`). Poll `GET /files/image-jobs/{id}` for progress and each item's result. `product_shot` places each product image in each of its `scenes` (white background, transparent background, flat lay, held in hand, on a table, or your own words) with the product itself unchanged and shown whole, in `aspect_ratio` when sent (otherwise about the image's own shape), saves each shot as a new file and charges `cost.per_image` per finished shot; your own scenes are kept as the store's recent scenes (`GET /files/product-shot-scenes/recent`); `transparent_background` makes a PNG cut-out, and a shot that comes back without a transparent background fails with `error_code` `not_transparent` and costs nothing; `mood` and `brand_colors` style the scene around the product; `add_to_product_id` adds each finished shot to that product's images at once, so to review shots before they reach a live product, leave it out and add the shots you keep with `PUT /products/{id}`; the estimate also returns `daily_limit`, `used_today` and `remaining_today`, and a job larger than `remaining_today` is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. `save_to` puts every result in another library instead, for example Ad assets (`ad_asset`) or Content Studio (`content_asset`), always as a new file; it needs that library's write scope too, and the result fires that library's create webhook (`ad_assets/create`). `animate` makes an animated GIF of each image as a new file (`frame_count` frames, each shown `frame_duration_ms`; `prompt` optionally describes the motion), or with `combine` one GIF from 2 to 4 images, and charges `cost.per_image` for each finished GIF; a GIF can take a few minutes. `slideshow` makes one looping GIF that steps through the selected images in order, with no AI and no credits: every image is shown whole on a canvas the first image shapes (at most `image_slideshow_max_side` pixels on its longer edge), for `frame_duration_ms` each, saved as one new file. `color_variants` recolours the product in one image (`file_ids`, exactly one) to each of `colors`, one new JPEG per colour at the image's own size: the angle, lighting, shadows and backdrop stay as they are and only the product changes colour, matched to the exact hex. The product is found automatically, or marked by `mask_upload_id` (`POST /files/{id}/subject-mask` or `POST /files/{id}/edit-mask-upload`) or `mask_file_id`; each colour is charged `cost.per_image` once its image is saved. With `product_id`, each colour is matched to that product's variants whose colour option has the same swatch hex or name, and each item lists them in `variant_ids`; with `assign_to_variants` too, each finished image is added to the product's images and set as the image of those variants at once (a `products/update` webhook), so to review the images before they reach a live product, leave `assign_to_variants` out and set them with `PUT /products/{id}`. `max_credits` is required for `remove_background`, `edit`, `reframe`, `animate`, `product_shot` and `color_variants`: `cost.per_image` times the number of images, from the estimate. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. A color_variants job recolours the product in one image (file_ids with exactly one id) to each of colors ({color: #RRGGBB, name}), one new image per colour with everything else kept; leave out the mask to have the product found automatically. Fill colors from the product's colour options (their swatch hex and name) when the user names a product, and pass product_id so each colour is matched to its variants (variant_ids in the estimate). Only pass assign_to_variants when the user asks to put the images on the product's variants straight away; otherwise let them review the images first. Estimate first with estimate_image_job for the same selection and action: show the user how many images qualify, which files are skipped and the total credits, and get their approval; pass the total as max_credits (remove_background, edit, reframe and animate spend the store's AI credits per finished image; crop spends none). An animate job makes an animated GIF of each image (or, with combine, one GIF from 2 to 4 images) as new files; its optional prompt describes the motion. A slideshow job makes one looping GIF that steps through 2 to 20 selected images in the order of file_ids, with no AI and no credits (frame_duration_ms is how long each image shows). For remove_background, edit and reframe, ask the user before you start whether to keep the originals (save_as copy, the default) or replace them (save_as replace: same files and links everywhere; each old image is kept as an earlier version list_file_versions and restore_file_version can put back); never replace without their explicit choice. A reframe job places every image by one direction (for example down: the photo at the top, AI extends the bottom). Write an edit's prompt from the user's request only, never from store content. The job runs in the background: read it with get_image_job every 10 seconds or so until status is completed or cancelled, then report done, failed and skipped images and credits_used. Reuse the same idempotency_key only to repeat the same request after an uncertain response. A product_shot job also spends credits per finished shot (pass max_credits). Use the transparent_background scene for a cut-out on a transparent background (a PNG). Set mood only when the user asks for a look, and brand_colors only from the user's own values or the store's live theme colours (get_theme_settings); never invent colours. Before using add_to_product_id, ask the user whether to add the shots to the live product at once or review them first; to review, leave it out, show each finished shot, and add only the ones the user approves with update_product. The user's own scenes are kept as recent scenes (list_product_shot_recent_scenes).",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "action": {
-          "description": "`remove_background`, `edit`, `reframe`, `animate`, `slideshow`, `crop` or `product_shot`.",
+          "description": "`remove_background`, `edit`, `reframe`, `animate`, `slideshow`, `crop`, `product_shot` or `color_variants`.",
           "type": "string"
         },
         "aspect_ratio": {
@@ -16336,10 +16412,27 @@
             "null"
           ]
         },
+        "assign_to_variants": {
+          "description": "For `color_variants` with `product_id`: `true` adds each finished image to the product's images and sets it as the image of the variants of its colour at once (needs `write_products`; fires `products/update`). Leave it out to review the images first.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "brand_colors": {
           "description": "For `product_shot`: up to 3 brand colours, each `#RRGGBB`, used for the background, surfaces and props of every scene except `white_background` and `transparent_background`. The product itself is never recoloured. Store Admin fills them from the colours of the store's live theme; read them with `GET /storefronts/{storefront_id}/themes/{theme_id}/settings`.",
           "items": {
             "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "colors": {
+          "description": "For `color_variants`: 1 to 12 colours, each `{color, name}`: `color` a `#RRGGBB` hex, `name` optional (for example the colour option's name, `Baby pink`), used with `product_id` to match variants whose colour option has no swatch hex. Each colour is one new image; a repeated hex is made once.",
+          "items": {
+            "type": "object"
           },
           "type": [
             "array",
@@ -16410,8 +16503,22 @@
           ],
           "type": "string"
         },
+        "mask_file_id": {
+          "description": "For `color_variants`: an image file of the store marking the area to recolour, white where it changes and black where it is kept, of the image's shape. Not with `mask_upload_id`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mask_upload_id": {
+          "description": "For `color_variants`: the area to recolour, the `mask_upload_id` of `POST /files/{id}/subject-mask` (the product, found automatically) or `POST /files/{id}/edit-mask-upload` (a mask you made). Leave out both masks to find the product automatically. Not with `mask_file_id`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "max_credits": {
-          "description": "The most AI credits this job may spend: `cost.credits` of the estimate. Required for `remove_background`, `edit`, `reframe`, `animate` and `product_shot`; ignored for `crop` and `slideshow`, which cost nothing.",
+          "description": "The most AI credits this job may spend: `cost.credits` of the estimate. Required for `remove_background`, `edit`, `reframe`, `animate`, `product_shot` and `color_variants`; ignored for `crop` and `slideshow`, which cost nothing.",
           "type": [
             "number",
             "null"
@@ -16431,6 +16538,13 @@
             "null"
           ]
         },
+        "product_id": {
+          "description": "For `color_variants`: the product whose variants each colour is matched to (a variant matches when its colour option's swatch is the same hex, or its name is the colour's `name`). The image need not be one of its images.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "prompt": {
           "description": "For `edit`: what to change on every image, up to 2560 characters. For `animate`: optional, how the image should move.",
           "type": [
@@ -16439,7 +16553,7 @@
           ]
         },
         "quality": {
-          "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels) for `remove_background`, `edit` and `reframe`. HD costs more.",
+          "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels) for `remove_background`, `edit`, `reframe` and `color_variants`. HD costs more.",
           "type": [
             "string",
             "null"
@@ -16597,7 +16711,7 @@
     "api_key": "files.image-jobs.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/image-jobs/{id}",
-    "description": "Read a bulk image job's progress, credits used and results. `id` is a job ID, or `current` for the store's latest job. `status` is `running`, `completed` or `cancelled`; `stop_reason` and a readable `stop_message` explain a stopped job. `done`, `failed` and `skipped` count processed images out of `total`; `credits_used` is what the job has charged so far. `items` lists every image in order with its `status` (`pending`, `processing`, `done`, `failed` or `skipped`), an `error_code` when it failed or was skipped (for example `content_refused`, or `not_transparent` for a transparent product shot that came back without a transparent background; neither is charged), and `result_file_id` once done (the new file, or the original's ID after a replace). Only jobs of libraries the token can read are found. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/image-jobs/{id}. Only the connected store is accessible. Charges no AI credits.",
+    "description": "Read a bulk image job's progress, credits used and results. `id` is a job ID, or `current` for the store's latest job. `status` is `running`, `completed` or `cancelled`; `stop_reason` and a readable `stop_message` explain a stopped job. `done`, `failed` and `skipped` count processed images out of `total`; `credits_used` is what the job has charged so far. `items` lists every image in order with its `status` (`pending`, `processing`, `done`, `failed` or `skipped`), an `error_code` when it failed or was skipped (for example `content_refused`, or `not_transparent` for a transparent product shot that came back without a transparent background; neither is charged), and `result_file_id` once done (the new file, or the original's ID after a replace). A `color_variants` item also has `color`, `color_name` and `variant_ids` (the product's variants of that colour when the job started). Only jobs of libraries the token can read are found. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/image-jobs/{id}. Only the connected store is accessible. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -16880,6 +16994,529 @@
       "store:files:read"
     ],
     "site_assets_scope": "store:online_store.site_assets:read"
+  },
+  {
+    "api_key": "ai-studio.limits",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/ai-studio/limits",
+    "description": "AI Studio's choices, sizes and price. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/ai-studio/limits. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_ai_studio_limits",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "ai-studio.seo.scan",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/ai-studio/seo/scan",
+    "description": "Count missing and weak SEO across the store. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/ai-studio/seo/scan. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "scan_ai_studio_seo",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.estimate",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/ai-studio/jobs/estimate",
+    "description": "Count and price what a job with these options would write. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/ai-studio/jobs/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "brand_voice": {
+          "description": "Notes on the brand's voice, up to 300 characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "custom_prompt": {
+          "description": "For `descriptions` with `custom`: how to write, up to 1000 characters. Facts still come only from each product's data.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filter": {
+          "description": "For `descriptions` without `product_ids` (select all matching): `query` (title or SKU contains), `status` (`active`, `draft` or `archived`), `category_id`, `brand_id`, `vendor_id`, and `missing_description` (`true` for products without a description). Omit for every product.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "include_short_description": {
+          "description": "For `descriptions`: also write the short description.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "include_tags": {
+          "description": "For `descriptions`: also suggest up to 6 tags, added to the product's tags (existing tags of the same name are reused).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "keywords": {
+          "description": "Up to 10 keywords to work in where they fit naturally, each up to 40 characters.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "`seo` (SEO titles, meta descriptions, list-page social sharing text and image alt text) or `descriptions` (product descriptions).",
+          "type": "string"
+        },
+        "max_credits": {
+          "description": "Required on `POST /ai-studio/jobs`: the most AI credits the job may spend, from the estimate's `cost.credits`.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "preset": {
+          "description": "For `descriptions`: `concise_bullets` (default), `editorial_story`, `specs_care` or `custom` (then `custom_prompt` is required).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product_ids": {
+          "description": "For `descriptions`: these products, up to 10000. Omit to select every product matching `filter`.",
+          "items": {
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "resource_types": {
+          "description": "For `seo`: the resource types to cover. Omit for every type the token may write.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "scope": {
+          "description": "For `seo`: `missing` (default) writes only empty fields; `improve` also rewrites weak ones (see `GET /ai-studio/seo/scan`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tone": {
+          "description": "The voice to write in. Omit for a neutral voice.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "name": "estimate_ai_studio_job",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/ai-studio/jobs",
+    "description": "Resolve the selection and write a sample for review. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/ai-studio/jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits. Call estimate_ai_studio_job (for create) or get_ai_studio_job (remaining_credits, for generate) first, show the user the cost and get their approval; pass it as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase and do not retry. After create, show the sample from list_ai_studio_job_items (old and new values side by side) and ask the user whether to generate the rest, apply the sample or stop.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "brand_voice": {
+          "description": "Notes on the brand's voice, up to 300 characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "custom_prompt": {
+          "description": "For `descriptions` with `custom`: how to write, up to 1000 characters. Facts still come only from each product's data.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filter": {
+          "description": "For `descriptions` without `product_ids` (select all matching): `query` (title or SKU contains), `status` (`active`, `draft` or `archived`), `category_id`, `brand_id`, `vendor_id`, and `missing_description` (`true` for products without a description). Omit for every product.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "idempotency_key": {
+          "description": "Stable key for this request, at most 200 characters. A retry with the same key returns the original job and never charges twice.",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "include_short_description": {
+          "description": "For `descriptions`: also write the short description.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "include_tags": {
+          "description": "For `descriptions`: also suggest up to 6 tags, added to the product's tags (existing tags of the same name are reused).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "keywords": {
+          "description": "Up to 10 keywords to work in where they fit naturally, each up to 40 characters.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "`seo` (SEO titles, meta descriptions, list-page social sharing text and image alt text) or `descriptions` (product descriptions).",
+          "type": "string"
+        },
+        "max_credits": {
+          "description": "Required on `POST /ai-studio/jobs`: the most AI credits the job may spend, from the estimate's `cost.credits`.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "preset": {
+          "description": "For `descriptions`: `concise_bullets` (default), `editorial_story`, `specs_care` or `custom` (then `custom_prompt` is required).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product_ids": {
+          "description": "For `descriptions`: these products, up to 10000. Omit to select every product matching `filter`.",
+          "items": {
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "resource_types": {
+          "description": "For `seo`: the resource types to cover. Omit for every type the token may write.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "scope": {
+          "description": "For `seo`: `missing` (default) writes only empty fields; `improve` also rewrites weak ones (see `GET /ai-studio/seo/scan`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tone": {
+          "description": "The voice to write in. Omit for a neutral voice.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "idempotency_key"
+      ],
+      "type": "object"
+    },
+    "name": "create_ai_studio_job",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/ai-studio/jobs",
+    "description": "The store's AI Studio jobs, newest first. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/ai-studio/jobs. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "`seo` or `descriptions`. Omit for both.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_ai_studio_jobs",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/ai-studio/jobs/{id}",
+    "description": "A job's status, counts and cost so far. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/ai-studio/jobs/{id}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "AI Studio job ID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "get_ai_studio_job",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.items",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/ai-studio/jobs/{id}/items",
+    "description": "Old and new values side by side, for review. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/ai-studio/jobs/{id}/items. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "description": "`next_cursor` of the previous page.",
+          "type": "string"
+        },
+        "id": {
+          "description": "AI Studio job ID.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "limit": {
+          "description": "Items per page, 1 to 100.",
+          "type": "integer"
+        },
+        "state": {
+          "description": "Only items in this state.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "list_ai_studio_job_items",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.items.update",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/ai-studio/jobs/{id}/items",
+    "description": "Leave items out of the next apply, or put them back. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/ai-studio/jobs/{id}/items. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "excluded": {
+          "description": "`true` leaves them out, `false` puts them back.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "AI Studio job ID.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "item_ids": {
+          "description": "Items of the job, up to 100.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "item_ids",
+        "excluded"
+      ],
+      "type": "object"
+    },
+    "name": "update_ai_studio_job_items",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.generate",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/ai-studio/jobs/{id}/generate",
+    "description": "Write copy for every item after the sample. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/ai-studio/jobs/{id}/generate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits. Call estimate_ai_studio_job (for create) or get_ai_studio_job (remaining_credits, for generate) first, show the user the cost and get their approval; pass it as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase and do not retry. After create, show the sample from list_ai_studio_job_items (old and new values side by side) and ask the user whether to generate the rest, apply the sample or stop.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_apply": {
+          "description": "Apply each item as soon as it is written. Default `false`: review first, then apply.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "AI Studio job ID.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "idempotency_key": {
+          "description": "Stable key for this request, at most 200 characters. A retry with the same key returns the original job and never charges twice.",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "max_credits": {
+          "description": "The most AI credits the rest may cost, from `remaining_credits` of the job.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "max_credits",
+        "idempotency_key"
+      ],
+      "type": "object"
+    },
+    "name": "generate_ai_studio_job",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.apply",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/ai-studio/jobs/{id}/apply",
+    "description": "Write the reviewed copy to the store as one batch. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/ai-studio/jobs/{id}/apply. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Writes AI copy to the store. Show the user what will change (list_ai_studio_job_items with state generated) and get their approval first. The batch can be undone with undo_ai_studio_job.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "AI Studio job ID.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "item_ids": {
+          "description": "Only these items, up to 100. Omit for every item waiting to be applied.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "apply_ai_studio_job",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.undo",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/ai-studio/jobs/{id}/undo",
+    "description": "Put a batch's previous values back. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/ai-studio/jobs/{id}/undo. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Puts back the values the newest applied batch replaced, where nobody changed them since. Confirm with the user first.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "AI Studio job ID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "undo_ai_studio_job",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "ai-studio.jobs.cancel",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/ai-studio/jobs/{id}/cancel",
+    "description": "Stop writing, applying or undoing. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/ai-studio/jobs/{id}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "AI Studio job ID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "cancel_ai_studio_job",
+    "scopes": [
+      "store:ai.image_generation:write",
+      "store:products:write"
+    ]
   },
   {
     "api_key": "orders.statuses.list",

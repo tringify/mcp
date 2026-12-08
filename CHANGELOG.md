@@ -1,5 +1,12 @@
 # Changelog
 
+## AI Studio: SEO and product descriptions — 9 December 2026
+
+- `scan_ai_studio_seo` counts missing and weak SEO titles, meta descriptions, list-page social sharing text and image alt text per resource type. `get_ai_studio_limits` gives the choices, sizes and price.
+- `estimate_ai_studio_job` counts and prices a job; `create_ai_studio_job` writes a sample of 3 for review; `list_ai_studio_job_items` shows each field's current value beside the AI copy; `generate_ai_studio_job` writes the rest; `update_ai_studio_job_items` leaves items out; `apply_ai_studio_job` writes them to the store as a batch and `undo_ai_studio_job` puts the newest batch back. `get_ai_studio_job`, `list_ai_studio_jobs` and `cancel_ai_studio_job` follow and stop jobs.
+- Each written item costs 0.1 AI credits; failed items and applying or undoing cost nothing. Spending tools take `max_credits` and need `store:ai.image_generation:write`.
+- `select_image_product` is listed with the image tools.
+
 ## Delete every matching blog category, author, menu or custom content type — 9 December 2026
 
 - Blog categories, blog authors, menus and custom content types get background bulk operations, like pages and blog tags: `create_blog_category_bulk_operation`, `create_blog_author_bulk_operation`, `create_menu_bulk_operation` and `create_metaobject_definition_bulk_operation`, each with `get_`, `cancel_` and `acknowledge_` tools. The only action is `delete`.
