@@ -1,5 +1,10 @@
 # Changelog
 
+## Delete every matching brand, vendor, tag, category or attribute — 9 December 2026
+
+- `create_brand_bulk_operation`, `create_vendor_bulk_operation`, `create_tag_bulk_operation`, `create_category_bulk_operation` and `create_attribute_bulk_operation` delete every item matching a list filter in the background, with `action` `delete`: `search` for brands, vendors and tags; `search`, `parent_id`, `ancestor_id`, `has_children` and `has_images` for categories; `search`, `sub_type` and `in_use` for attributes. The first request asks for one confirmation covering the whole selection when anything else changes (products, collection rules, cash on delivery rules, subcategories, discounts, menu links, theme places); attributes need none. Each step deletes as the list's bulk delete does.
+- `get_*_bulk_operation` (an operation id or `current`), `cancel_*_bulk_operation` and `acknowledge_*_bulk_operation` follow, stop and dismiss it, like the content lists' bulk operations. Failed items carry integer ids. All use `store:products:write`.
+
 ## Policy version history and comment sorting — 9 December 2026
 
 - `list_policy_revisions` lists a policy's saved versions, newest first: every save that changes its title or content, including a restore, with `author_name`, `created_at` in the store's time zone, `content_hash` and `matches_current`. The newest 100 are kept. `get_policy_revision` reads one with its `content`; to restore it, call `update_policy` with its `title` and `content` and the current `expected_revision`. Both use `store:pages:read`.

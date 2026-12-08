@@ -79,6 +79,10 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `update_category` | `PUT /api/2025-01/categories/{id}` | store:products:write |
 | `delete_category` | `DELETE /api/2025-01/categories/{id}` | store:products:write |
 | `bulk_delete_categories` | `POST /api/2025-01/categories/bulk-delete` | store:products:write |
+| `create_category_bulk_operation` | `POST /api/2025-01/categories/bulk-operations` | store:products:write |
+| `get_category_bulk_operation` | `GET /api/2025-01/categories/bulk-operations/{operationId}` | store:products:write |
+| `cancel_category_bulk_operation` | `POST /api/2025-01/categories/bulk-operations/{operationId}/cancel` | store:products:write |
+| `acknowledge_category_bulk_operation` | `POST /api/2025-01/categories/bulk-operations/{operationId}/acknowledge` | store:products:write |
 | `get_category_translation` | `GET /api/2025-01/categories/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
 | `set_category_translation` | `PUT /api/2025-01/categories/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
 | `get_category_translations` | `GET /api/2025-01/categories/translations/{locale}` | store:products:read, store:settings.languages:read |
@@ -91,6 +95,10 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `update_attribute` | `PUT /api/2025-01/attributes/{id}` | store:products:write |
 | `delete_attribute` | `DELETE /api/2025-01/attributes/{id}` | store:products:write |
 | `bulk_delete_attributes` | `POST /api/2025-01/attributes/bulk-delete` | store:products:write |
+| `create_attribute_bulk_operation` | `POST /api/2025-01/attributes/bulk-operations` | store:products:write |
+| `get_attribute_bulk_operation` | `GET /api/2025-01/attributes/bulk-operations/{operationId}` | store:products:write |
+| `cancel_attribute_bulk_operation` | `POST /api/2025-01/attributes/bulk-operations/{operationId}/cancel` | store:products:write |
+| `acknowledge_attribute_bulk_operation` | `POST /api/2025-01/attributes/bulk-operations/{operationId}/acknowledge` | store:products:write |
 | `reorder_attributes` | `POST /api/2025-01/attributes/reorder` | store:products:write |
 | `reorder_attribute_options` | `POST /api/2025-01/attributes/{id}/options/reorder` | store:products:write |
 | `get_attribute_translation` | `GET /api/2025-01/attributes/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
@@ -261,6 +269,10 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `update_tag` | `PUT /api/2025-01/tags/{id}` | store:products:write |
 | `delete_tag` | `DELETE /api/2025-01/tags/{id}` | store:products:write |
 | `bulk_delete_tags` | `POST /api/2025-01/tags/bulk-delete` | store:products:write |
+| `create_tag_bulk_operation` | `POST /api/2025-01/tags/bulk-operations` | store:products:write |
+| `get_tag_bulk_operation` | `GET /api/2025-01/tags/bulk-operations/{operationId}` | store:products:write |
+| `cancel_tag_bulk_operation` | `POST /api/2025-01/tags/bulk-operations/{operationId}/cancel` | store:products:write |
+| `acknowledge_tag_bulk_operation` | `POST /api/2025-01/tags/bulk-operations/{operationId}/acknowledge` | store:products:write |
 | `get_tag_translation` | `GET /api/2025-01/tags/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
 | `set_tag_translation` | `PUT /api/2025-01/tags/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
 | `get_tag_translations` | `GET /api/2025-01/tags/translations/{locale}` | store:products:read, store:settings.languages:read |
@@ -1035,8 +1047,16 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `get_product_variant_metafields` | `GET /api/2025-01/products/variants/metafields` | store:products:read |
 | `bulk_create_brands` | `POST /api/2025-01/brands/bulk-create` | store:products:write |
 | `bulk_delete_brands` | `POST /api/2025-01/brands/bulk-delete` | store:products:write |
+| `create_brand_bulk_operation` | `POST /api/2025-01/brands/bulk-operations` | store:products:write |
+| `get_brand_bulk_operation` | `GET /api/2025-01/brands/bulk-operations/{operationId}` | store:products:write |
+| `cancel_brand_bulk_operation` | `POST /api/2025-01/brands/bulk-operations/{operationId}/cancel` | store:products:write |
+| `acknowledge_brand_bulk_operation` | `POST /api/2025-01/brands/bulk-operations/{operationId}/acknowledge` | store:products:write |
 | `bulk_create_vendors` | `POST /api/2025-01/vendors/bulk-create` | store:products:write |
 | `bulk_delete_vendors` | `POST /api/2025-01/vendors/bulk-delete` | store:products:write |
+| `create_vendor_bulk_operation` | `POST /api/2025-01/vendors/bulk-operations` | store:products:write |
+| `get_vendor_bulk_operation` | `GET /api/2025-01/vendors/bulk-operations/{operationId}` | store:products:write |
+| `cancel_vendor_bulk_operation` | `POST /api/2025-01/vendors/bulk-operations/{operationId}/cancel` | store:products:write |
+| `acknowledge_vendor_bulk_operation` | `POST /api/2025-01/vendors/bulk-operations/{operationId}/acknowledge` | store:products:write |
 | `bulk_info_file` | `POST /api/2025-01/files/bulk-info` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `get_file_translation` | `GET /api/2025-01/files/{id}/translations/{locale}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `set_file_translation` | `PUT /api/2025-01/files/{id}/translations/{locale}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
