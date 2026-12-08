@@ -1,5 +1,12 @@
 # Changelog
 
+## Delete every matching blog category, author, menu or custom content type — 9 December 2026
+
+- Blog categories, blog authors, menus and custom content types get background bulk operations, like pages and blog tags: `create_blog_category_bulk_operation`, `create_blog_author_bulk_operation`, `create_menu_bulk_operation` and `create_metaobject_definition_bulk_operation`, each with `get_`, `cancel_` and `acknowledge_` tools. The only action is `delete`.
+- Categories take `params.reassign_to_category_id` or `params.remove_from_posts`; a category with posts and neither choice is reported in `failures` with `BLOG_CATEGORY_HAS_POSTS` while the others are deleted. Authors take `params.reassign_to_author_id`, required when any selected author has posts (`BLOG_AUTHOR_BULK_REASSIGN_REQUIRED`).
+- Menus and custom content types filter by `search` or by `ids` (at most 100). A custom content type that still has entries, belongs to an app, or that a field points to is reported in `failures` with its reason.
+- Each failure's `reason` now reads in full, with its count or name.
+
 ## Tap or brush to edit: masked image edits — 9 December 2026
 
 - `edit_image` and `estimate_image_edit` take a mask to change only part of an image: `mask_file_id` (an image file of the store, the image's shape, white where it changes and black where it is kept) or `mask_upload_id`. Everything outside the marked area is kept from the original; the result is a JPEG at the original's size.

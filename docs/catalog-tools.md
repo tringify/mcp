@@ -218,6 +218,10 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `update_menu_item` | `PUT /api/2025-01/menus/{menuId}/items/{itemId}` | store:menus:write |
 | `delete_menu_item` | `DELETE /api/2025-01/menus/{menuId}/items/{itemId}` | store:menus:write |
 | `delete_menu` | `DELETE /api/2025-01/menus/{menuId}` | store:menus:write |
+| `create_menu_bulk_operation` | `POST /api/2025-01/menus/bulk-operations` | store:menus:write |
+| `get_menu_bulk_operation` | `GET /api/2025-01/menus/bulk-operations/{operationId}` | store:menus:write |
+| `cancel_menu_bulk_operation` | `POST /api/2025-01/menus/bulk-operations/{operationId}/cancel` | store:menus:write |
+| `acknowledge_menu_bulk_operation` | `POST /api/2025-01/menus/bulk-operations/{operationId}/acknowledge` | store:menus:write |
 | `get_menu_item_translation` | `GET /api/2025-01/menus/items/{itemId}/translations/{locale}` | store:menus:read, store:settings.languages:read |
 | `set_menu_item_translation` | `PUT /api/2025-01/menus/items/{itemId}/translations/{locale}` | store:menus:write, store:settings.languages:write |
 | `get_menu_item_translations` | `GET /api/2025-01/menus/items/translations/{locale}` | store:menus:read, store:settings.languages:read |
@@ -236,6 +240,14 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_blog_tag_bulk_operation` | `GET /api/2025-01/blog/tags/bulk-operations/{operationId}` | store:blog:write |
 | `cancel_blog_tag_bulk_operation` | `POST /api/2025-01/blog/tags/bulk-operations/{operationId}/cancel` | store:blog:write |
 | `acknowledge_blog_tag_bulk_operation` | `POST /api/2025-01/blog/tags/bulk-operations/{operationId}/acknowledge` | store:blog:write |
+| `create_blog_category_bulk_operation` | `POST /api/2025-01/blog/categories/bulk-operations` | store:blog:write |
+| `get_blog_category_bulk_operation` | `GET /api/2025-01/blog/categories/bulk-operations/{operationId}` | store:blog:write |
+| `cancel_blog_category_bulk_operation` | `POST /api/2025-01/blog/categories/bulk-operations/{operationId}/cancel` | store:blog:write |
+| `acknowledge_blog_category_bulk_operation` | `POST /api/2025-01/blog/categories/bulk-operations/{operationId}/acknowledge` | store:blog:write |
+| `create_blog_author_bulk_operation` | `POST /api/2025-01/blog/authors/bulk-operations` | store:blog:write |
+| `get_blog_author_bulk_operation` | `GET /api/2025-01/blog/authors/bulk-operations/{operationId}` | store:blog:write |
+| `cancel_blog_author_bulk_operation` | `POST /api/2025-01/blog/authors/bulk-operations/{operationId}/cancel` | store:blog:write |
+| `acknowledge_blog_author_bulk_operation` | `POST /api/2025-01/blog/authors/bulk-operations/{operationId}/acknowledge` | store:blog:write |
 | `create_blog_comment_bulk_operation` | `POST /api/2025-01/blog/comments/bulk-operations` | store:blog:write |
 | `get_blog_comment_bulk_operation` | `GET /api/2025-01/blog/comments/bulk-operations/{operationId}` | store:blog:write |
 | `cancel_blog_comment_bulk_operation` | `POST /api/2025-01/blog/comments/bulk-operations/{operationId}/cancel` | store:blog:write |
@@ -260,6 +272,10 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_metaobject_bulk_operation` | `GET /api/2025-01/metaobjects/bulk-operations/{operationId}` | store:metaobjects:write |
 | `cancel_metaobject_bulk_operation` | `POST /api/2025-01/metaobjects/bulk-operations/{operationId}/cancel` | store:metaobjects:write |
 | `acknowledge_metaobject_bulk_operation` | `POST /api/2025-01/metaobjects/bulk-operations/{operationId}/acknowledge` | store:metaobjects:write |
+| `create_metaobject_definition_bulk_operation` | `POST /api/2025-01/metaobject_definitions/bulk-operations` | store:metaobjects:write |
+| `get_metaobject_definition_bulk_operation` | `GET /api/2025-01/metaobject_definitions/bulk-operations/{operationId}` | store:metaobjects:write |
+| `cancel_metaobject_definition_bulk_operation` | `POST /api/2025-01/metaobject_definitions/bulk-operations/{operationId}/cancel` | store:metaobjects:write |
+| `acknowledge_metaobject_definition_bulk_operation` | `POST /api/2025-01/metaobject_definitions/bulk-operations/{operationId}/acknowledge` | store:metaobjects:write |
 | `get_tag_limits` | `GET /api/2025-01/tags/limits` | store:products:read |
 | `list_tags` | `GET /api/2025-01/tags` | store:products:read |
 | `search_tags` | `GET /api/2025-01/tags/search` | store:products:read |
