@@ -324,6 +324,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `generate_image` | `POST /api/2025-01/files/generate` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `estimate_image_edit` | `POST /api/2025-01/files/{id}/edit/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `edit_image` | `POST /api/2025-01/files/{id}/edit` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
+| `create_image_edit_mask_upload` | `POST /api/2025-01/files/{id}/edit-mask-upload` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `estimate_background_removal` | `POST /api/2025-01/files/{id}/remove-background/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `remove_background` | `POST /api/2025-01/files/{id}/remove-background` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `product_shot_scenes_file` | `POST /api/2025-01/files/{id}/product-shot-scenes` | store:ai.image_generation:write, store:files:read |

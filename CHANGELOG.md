@@ -1,5 +1,11 @@
 # Changelog
 
+## Tap or brush to edit: masked image edits — 9 December 2026
+
+- `edit_image` and `estimate_image_edit` take a mask to change only part of an image: `mask_file_id` (an image file of the store, the image's shape, white where it changes and black where it is kept) or `mask_upload_id`. Everything outside the marked area is kept from the original; the result is a JPEG at the original's size.
+- `preset` names a quick action: `remove_object`, `recolor` (with `color`, a `#RRGGBB` hex), `replace_background` (mark the background; `prompt` optionally describes the new one) or `fix_blemish`. Without a preset, `prompt` says what to do in the marked area. A masked edit costs the same as any edit.
+- `create_image_edit_mask_upload` returns a short-lived upload for a mask PNG (`upload_url`, `upload_headers`, `width` and `height`); upload the PNG there, then pass `mask_upload_id`. It charges nothing. A mask that is missing, of another shape or marks nothing returns `STORAGE_IMAGE_MASK_INVALID` and charges nothing.
+
 ## Delete every matching brand, vendor, tag, category or attribute — 9 December 2026
 
 - `create_brand_bulk_operation`, `create_vendor_bulk_operation`, `create_tag_bulk_operation`, `create_category_bulk_operation` and `create_attribute_bulk_operation` delete every item matching a list filter in the background, with `action` `delete`: `search` for brands, vendors and tags; `search`, `parent_id`, `ancestor_id`, `has_children` and `has_images` for categories; `search`, `sub_type` and `in_use` for attributes. The first request asks for one confirmation covering the whole selection when anything else changes (products, collection rules, cash on delivery rules, subcategories, discounts, menu links, theme places); attributes need none. Each step deletes as the list's bulk delete does.
