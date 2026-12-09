@@ -37204,7 +37204,7 @@
     "api_key": "email_history.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/email/history",
-    "description": "List the store's sent email, newest first. Use has_more and next_cursor; never derive navigation from totals. History is retained for 90 days. Times are RFC 3339 in the store's timezone, with its offset. Each send has submission_state (not_admitted, submitting, ready, accepted, rejected, unknown or no_provider_record) and submission_label, the backend text to show for it; no_provider_record is an email handled before Tringify recorded sending results, with no result left to derive it from. Unknown submissions must not be automatically resent. Each send also carries type_display and status_display, its type and status worded by the API; type_options and status_options list the filter values as value with a label. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/history. Only the connected store is accessible.",
+    "description": "List the store's sent email, newest first. Use has_more and next_cursor; never derive navigation from totals. History is retained for 90 days. Times are RFC 3339 in the store's timezone, with its offset. Each send has submission_state (not_admitted, submitting, ready, accepted, rejected, unknown or no_provider_record) and submission_label, the backend text to show for it; no_provider_record is an email handled before Tringify recorded sending results, with no result left to derive it from. Unknown submissions must not be automatically resent. Each send also carries type_display and status_display, its type and status worded by the API; type_options and status_options list the filter values as value with a label. Each page also carries total (the sends every filter matches), status_counts (sends per status for the other filters), page_size_options (the page sizes accepted) and search_max_length. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/history. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -37223,6 +37223,10 @@
         "limit": {
           "description": "History page size; at most the returned service limit.",
           "type": "integer"
+        },
+        "search": {
+          "description": "Part of the recipient address or the subject, any case; at most search_max_length characters.",
+          "type": "string"
         },
         "status": {
           "description": "A value from status_options returned with history.",
@@ -37244,7 +37248,7 @@
     "api_key": "email_statistics.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/email/statistics",
-    "description": "Get delivery totals for the filtered history. Uses the same type/status/date filters as history. Sent means sent+bounced+complained; delivered means recipient server acceptance; delivery_rate=delivered/sent*100. as_of is when the totals were counted (RFC 3339, store timezone); they may be up to a minute old. Failed statistics must be displayed as unavailable. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/statistics. Only the connected store is accessible.",
+    "description": "Get delivery totals for the filtered history. Uses the same type/status/search/date filters as history. Sent means sent+bounced+complained; delivered means recipient server acceptance; delivery_rate=delivered/sent*100. as_of is when the totals were counted (RFC 3339, store timezone); they may be up to a minute old. Failed statistics must be displayed as unavailable. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/statistics. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -37254,6 +37258,10 @@
         },
         "date_to": {
           "description": "Store-local calendar date YYYY-MM-DD; the whole day is included.",
+          "type": "string"
+        },
+        "search": {
+          "description": "Part of the recipient address or the subject, as in history.",
           "type": "string"
         },
         "status": {

@@ -1,5 +1,10 @@
 # Changelog
 
+## Email history search — 9 December 2026
+
+- `list_email_history` and `get_email_statistics` take `search`: part of the recipient address or the subject, any case.
+- Each `list_email_history` page also carries `total` (the sends every filter matches), `status_counts` (sends per status for the other filters), `page_size_options` and `search_max_length`.
+
 ## Product shots straight to a product; banner translation keys; Stop — 9 December 2026
 
 - `create_image_job` and `estimate_image_job` take `add_to_product_id` for a `product_shot` job: each finished shot is added to that product's images at once. Leave it out to review the shots first and add the ones you keep with `update_product`.
