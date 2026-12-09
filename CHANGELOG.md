@@ -1,5 +1,12 @@
 # Changelog
 
+## Layered banners — 9 December 2026
+
+- `generate_image` with `mode` `layered_banner` makes a promotional banner, sale badge or hero card as an SVG with live text: AI artwork made with no text, and up to four text slots (`headline`, `subtext`, `offer`, `cta`) laid out in the store's brand colours. `banner_text` gives any slots in your own words (AI writes the rest in the store's default language and never invents prices), and `brand_colors` sets up to three colours. It costs the same as an image of that `quality`.
+- `update_banner_text` saves a banner with new text, `translate_banner` makes a copy in each of the store's other languages (only the text is translated) and `export_banner` renders it as a PNG or JPEG. Each saves a new file in the banner's library and uses no AI credits.
+- `get_file` shows a banner's `banner`: its `language`, text `slots`, `source_file_id` and `translations`.
+- Every banner keeps only safe SVG parts (shapes, text, gradients and inline PNG artwork); scripts, links and outside resources are removed before it is stored.
+
 ## Split into layers runs as an image job — 9 December 2026
 
 - A split takes up to about two minutes, longer than one request may wait, so it is now the `layers` action of `create_image_job` (one image in `file_ids`, `quality` `standard` or `hd`): estimate it with `estimate_image_job`, pass its cost as `max_credits`, then read the job with `get_image_job` until it is `completed`. The done item lists `layers` (each `role` and `file_id`, in stacking order) and its `result_file_id` is the background. A split that finds no product fails with `error_code` `subject_not_found` and costs nothing.
