@@ -1,5 +1,12 @@
 # Changelog
 
+## Split into layers — 9 December 2026
+
+- `split_image_layers` splits an image into layers, each a new file in the image's own library: `cutout` (the product on a transparent background, with the image's own pixels), `background` (the scene with the product, its shadow and any text taken away and filled in) and, only when the image has text that is not on the product, `text` (the text alone on a transparent background). Every layer is a PNG of the image's size, so the layers line up when stacked; the response lists them in stacking order (background, cutout, text). The original is never changed.
+- One price for the whole split (`credit_cost_image_layers`, or `credit_cost_image_layers_hd` with `quality` `hd`), charged once and only when every layer is saved; if any layer fails, nothing is charged and no layer is kept. `estimate_image_layers` gives the price; `max_credits` and an idempotency key are required.
+- `get_file` shows a layer's `layer_of` (the image it was split from and its role) and an image's `layers`.
+- An image with no clear product returns `STORAGE_SUBJECT_NOT_FOUND`.
+
 ## Product Studio: designs, blueprints and product jobs — 9 December 2026
 
 - Fifteen Product Studio tools: `get_product_studio_contract` (every option, limit and price), blueprint list, get, create, update and delete, design list, get, add (from uploads with type `product_studio_design`, or PNG and JPEG images from Media and Site assets) and delete, and job estimate, create, list, get and cancel.
