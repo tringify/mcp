@@ -1,9 +1,10 @@
 # Changelog
 
-## Product shots straight to a product; banner translation keys — 9 December 2026
+## Product shots straight to a product; banner translation keys; Stop — 9 December 2026
 
 - `create_image_job` and `estimate_image_job` take `add_to_product_id` for a `product_shot` job: each finished shot is added to that product's images at once. Leave it out to review the shots first and add the ones you keep with `update_product`.
 - `translate_banner` takes the same `idempotency_key` as the other banner tools (at most 200 characters).
+- `cancel_image_job` stops a job at once: images already finished are kept, and an image still being made is skipped with `error_code` `cancelled`, saved nowhere and not charged (a `layers` split keeps no layer).
 
 ## Layered banners — 9 December 2026
 
