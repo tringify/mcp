@@ -351,6 +351,9 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_image_subject` | `GET /api/2025-01/files/{id}/subject` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `select_image_product` | `POST /api/2025-01/files/{id}/subject-mask` | store:ai.image_generation:write, store:files:read |
 | `crop_image` | `POST /api/2025-01/files/{id}/crop` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
+| `update_banner_text` | `POST /api/2025-01/files/{id}/banner-text` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
+| `translate_banner` | `POST /api/2025-01/files/{id}/banner-translations` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
+| `export_banner` | `POST /api/2025-01/files/{id}/banner-export` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `get_file_usage` | `GET /api/2025-01/files/{id}/usage` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `list_file_versions` | `GET /api/2025-01/files/{id}/versions` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `restore_file_version` | `POST /api/2025-01/files/{id}/versions/{version_id}/restore` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
