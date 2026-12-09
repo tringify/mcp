@@ -15437,7 +15437,9 @@
           "type": "string"
         },
         "idempotency_key": {
-          "description": "Optional stable key for this translation write. Reuse only for the exact same intended request.",
+          "description": "Stable key for this request, at most 200 characters. A retry with the same key returns the original image or job and never charges twice.",
+          "maxLength": 200,
+          "minLength": 1,
           "type": "string"
         },
         "languages": {
@@ -16323,6 +16325,13 @@
           "description": "`remove_background`, `edit`, `reframe`, `animate`, `slideshow`, `crop`, `product_shot`, `color_variants` or `layers`.",
           "type": "string"
         },
+        "add_to_product_id": {
+          "description": "For `product_shot`: adds each finished shot to this product's images at once (a `products/update` webhook). Leave it out to review the shots first and add the ones you keep with `PUT /products/{id}`.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "aspect_ratio": {
           "description": "For `reframe`: the frame every image is placed in. For `product_shot`: the shape of every shot; leave it out to keep about each image's own shape. The product is always shown whole.",
           "type": [
@@ -16511,6 +16520,13 @@
         "action": {
           "description": "`remove_background`, `edit`, `reframe`, `animate`, `slideshow`, `crop`, `product_shot`, `color_variants` or `layers`.",
           "type": "string"
+        },
+        "add_to_product_id": {
+          "description": "For `product_shot`: adds each finished shot to this product's images at once (a `products/update` webhook). Leave it out to review the shots first and add the ones you keep with `PUT /products/{id}`.",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "aspect_ratio": {
           "description": "For `reframe`: the frame every image is placed in. For `product_shot`: the shape of every shot; leave it out to keep about each image's own shape. The product is always shown whole.",

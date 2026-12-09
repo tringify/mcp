@@ -1,5 +1,10 @@
 # Changelog
 
+## Product shots straight to a product; banner translation keys — 9 December 2026
+
+- `create_image_job` and `estimate_image_job` take `add_to_product_id` for a `product_shot` job: each finished shot is added to that product's images at once. Leave it out to review the shots first and add the ones you keep with `update_product`.
+- `translate_banner` takes the same `idempotency_key` as the other banner tools (at most 200 characters).
+
 ## Layered banners — 9 December 2026
 
 - `generate_image` with `mode` `layered_banner` makes a promotional banner, sale badge or hero card as an SVG with live text: AI artwork made with no text, and up to four text slots (`headline`, `subtext`, `offer`, `cta`) laid out in the store's brand colours. `banner_text` gives any slots in your own words (AI writes the rest in the store's default language and never invents prices), and `brand_colors` sets up to three colours. It costs the same as an image of that `quality`.
