@@ -1,5 +1,10 @@
 # Changelog
 
+## Split into layers runs as an image job — 9 December 2026
+
+- A split takes up to about two minutes, longer than one request may wait, so it is now the `layers` action of `create_image_job` (one image in `file_ids`, `quality` `standard` or `hd`): estimate it with `estimate_image_job`, pass its cost as `max_credits`, then read the job with `get_image_job` until it is `completed`. The done item lists `layers` (each `role` and `file_id`, in stacking order) and its `result_file_id` is the background. A split that finds no product fails with `error_code` `subject_not_found` and costs nothing.
+- `split_image_layers` and `estimate_image_layers` are removed.
+
 ## Split into layers — 9 December 2026
 
 - `split_image_layers` splits an image into layers, each a new file in the image's own library: `cutout` (the product on a transparent background, with the image's own pixels), `background` (the scene with the product, its shadow and any text taken away and filled in) and, only when the image has text that is not on the product, `text` (the text alone on a transparent background). Every layer is a PNG of the image's size, so the layers line up when stacked; the response lists them in stacking order (background, cutout, text). The original is never changed.
