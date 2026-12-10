@@ -939,6 +939,9 @@ Pixel tools manage a storefront's custom pixels and the merchant's switch for ea
 | `get_age_gate_limits` | `GET /api/2025-01/preferences/age-gate/limits` | store:settings.compliance:read |
 | `get_age_gate` | `GET /api/2025-01/preferences/age-gate` | store:settings.compliance:read |
 | `update_age_gate` | `PUT /api/2025-01/preferences/age-gate` | store:settings.compliance:write |
+| `get_consent_banner_limits` | `GET /api/2025-01/preferences/consent-banner/limits` | store:settings.compliance:read |
+| `get_consent_banner` | `GET /api/2025-01/preferences/consent-banner` | store:settings.compliance:read |
+| `update_consent_banner` | `PUT /api/2025-01/preferences/consent-banner` | store:settings.compliance:write |
 | `get_express_checkout` | `GET /api/2025-01/preferences/express-checkout` | store:online_store.preferences:read |
 | `update_express_checkout` | `PUT /api/2025-01/preferences/express-checkout` | store:online_store.preferences:write |
 | `get_redirect_limits` | `GET /api/2025-01/redirects/limits` | store:online_store.redirects:read |
@@ -1342,6 +1345,9 @@ Verification tags prove ownership of the store's domains to services such as sea
 | `get_blog_author_lifecycle_job` | `GET /api/2025-01/blog/authors/lifecycle-jobs/{job_id}` | store:blog:read |
 | `get_blog_list_seo_limits` | `GET /api/2025-01/blog/list-seo/limits` | store:blog:read |
 | `get_list_page_seo_limits` | `GET /api/2025-01/list-page-seo/limits` | store:products:read |
+| `get_general_settings_limits` | `GET /api/2025-01/settings/general/limits` | store:settings.general:read |
+| `get_general_settings` | `GET /api/2025-01/settings/general` | store:settings.general:read |
+| `update_general_settings` | `PUT /api/2025-01/settings/general` | store:settings.general:write |
 
 ## Inbox
 

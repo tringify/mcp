@@ -448,8 +448,7 @@
     },
     "name": "get_product_filter_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -488,8 +487,7 @@
     },
     "name": "set_product_filter_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -518,8 +516,7 @@
     },
     "name": "get_product_filter_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -569,8 +566,7 @@
     },
     "name": "set_product_filter_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -2235,7 +2231,7 @@
           "type": "integer"
         },
         "title": {
-          "description": "Optional title for the copy. Defaults to `Copy of <source title>`.",
+          "description": "Optional title for the copy. Defaults to `Copy of \u003csource title\u003e`.",
           "type": [
             "string",
             "null"
@@ -3183,7 +3179,6 @@
     },
     "name": "get_product_translation",
     "scopes": [
-      "store:products:read",
       "store:products:read"
     ]
   },
@@ -3223,7 +3218,6 @@
     },
     "name": "set_product_translation",
     "scopes": [
-      "store:products:write",
       "store:products:write"
     ]
   },
@@ -3253,7 +3247,6 @@
     },
     "name": "get_product_translations",
     "scopes": [
-      "store:products:read",
       "store:products:read"
     ]
   },
@@ -3304,7 +3297,6 @@
     },
     "name": "set_product_translations",
     "scopes": [
-      "store:products:write",
       "store:products:write"
     ]
   },
@@ -3341,7 +3333,6 @@
     },
     "name": "get_product_variant_translation",
     "scopes": [
-      "store:products:read",
       "store:products:read"
     ]
   },
@@ -3387,7 +3378,6 @@
     },
     "name": "set_product_variant_translation",
     "scopes": [
-      "store:products:write",
       "store:products:write"
     ]
   },
@@ -3687,7 +3677,7 @@
           "type": "string"
         },
         "namespace": {
-          "description": "Metafield definition namespace. URL-encode reserved path characters; for example `app:<app-id>` is sent as `app%3A<app-id>`.",
+          "description": "Metafield definition namespace. URL-encode reserved path characters; for example `app:\u003capp-id\u003e` is sent as `app%3A\u003capp-id\u003e`.",
           "minLength": 1,
           "type": "string"
         }
@@ -3734,7 +3724,7 @@
           "type": "string"
         },
         "namespace": {
-          "description": "Metafield definition namespace. URL-encode reserved path characters; for example `app:<app-id>` is sent as `app%3A<app-id>`.",
+          "description": "Metafield definition namespace. URL-encode reserved path characters; for example `app:\u003capp-id\u003e` is sent as `app%3A\u003capp-id\u003e`.",
           "minLength": 1,
           "type": "string"
         },
@@ -4451,8 +4441,7 @@
     },
     "name": "get_collection_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -4491,8 +4480,7 @@
     },
     "name": "set_collection_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -4521,8 +4509,7 @@
     },
     "name": "get_collection_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -4572,8 +4559,7 @@
     },
     "name": "set_collection_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -5246,7 +5232,7 @@
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -5336,8 +5322,7 @@
     },
     "name": "get_category_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -5376,8 +5361,7 @@
     },
     "name": "set_category_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -5406,8 +5390,7 @@
     },
     "name": "get_category_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -5457,8 +5440,7 @@
     },
     "name": "set_category_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -5906,7 +5888,7 @@
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -6054,8 +6036,7 @@
     },
     "name": "get_attribute_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -6094,8 +6075,7 @@
     },
     "name": "set_attribute_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -6124,8 +6104,7 @@
     },
     "name": "get_attribute_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -6175,8 +6154,7 @@
     },
     "name": "set_attribute_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -6206,8 +6184,7 @@
     },
     "name": "get_attribute_option_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -6246,8 +6223,7 @@
     },
     "name": "set_attribute_option_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -6276,8 +6252,7 @@
     },
     "name": "get_attribute_option_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -6327,8 +6302,7 @@
     },
     "name": "set_attribute_option_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -6636,7 +6610,7 @@
     "api_key": "pages.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/pages",
-    "description": "Create a page. Creates a Page. `title` is required. Omitted `status` defaults to `draft`. `slug` is optional on create; when omitted or empty, the backend generates it from the title. Optional SEO, content, social image and template fields follow the Page resource contract; an omitted, null or empty optional field is stored as null, and `content` with no text and no image or other media (for example `<p> </p>`) counts as empty. A non-empty `social_image_id` must reference an uploaded image in this store and also requires `read_files`. Unknown or wrongly typed body properties are refused. Send a UUID Idempotency-Key header. Exact retries replay the original response, including `data.content_warnings`, for seven days without creating another page; reusing a key with different content returns 409. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Create a page. Creates a Page. `title` is required. Omitted `status` defaults to `draft`. `slug` is optional on create; when omitted or empty, the backend generates it from the title. Optional SEO, content, social image and template fields follow the Page resource contract; an omitted, null or empty optional field is stored as null, and `content` with no text and no image or other media (for example `\u003cp\u003e \u003c/p\u003e`) counts as empty. A non-empty `social_image_id` must reference an uploaded image in this store and also requires `read_files`. Unknown or wrongly typed body properties are refused. Send a UUID Idempotency-Key header. Exact retries replay the original response, including `data.content_warnings`, for seven days without creating another page; reusing a key with different content returns 409. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6722,7 +6696,7 @@
     "api_key": "pages.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/pages/{id}",
-    "description": "Update a page. Updates provided Page fields. Supply `expected_revision` from the latest Get response; a missing or stale revision returns `CONTENT_REVISION_CONFLICT` (409), even when the request would change nothing. Omitted fields are left unchanged. Send null or an empty string to clear `content`, `seo_title`, `seo_description` or `social_image_id`; `content` with no text and no image or other media (for example `<p> </p>`) also clears it, and a cleared field is stored as null. A source field that has translations cannot be cleared (`TRANSLATION_SOURCE_FIELD_HAS_TRANSLATIONS`). `title`, `slug`, `status`, `robots`, `template_handle` and `create_redirect` cannot be null. When `slug` is supplied it must be non-empty and valid. Slugs are generated from the title only during create. A successful change increments `revision`. Unknown or wrongly typed body properties are refused. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/pages/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update a page. Updates provided Page fields. Supply `expected_revision` from the latest Get response; a missing or stale revision returns `CONTENT_REVISION_CONFLICT` (409), even when the request would change nothing. Omitted fields are left unchanged. Send null or an empty string to clear `content`, `seo_title`, `seo_description` or `social_image_id`; `content` with no text and no image or other media (for example `\u003cp\u003e \u003c/p\u003e`) also clears it, and a cleared field is stored as null. A source field that has translations cannot be cleared (`TRANSLATION_SOURCE_FIELD_HAS_TRANSLATIONS`). `title`, `slug`, `status`, `robots`, `template_handle` and `create_redirect` cannot be null. When `slug` is supplied it must be non-empty and valid. Slugs are generated from the title only during create. A successful change increments `revision`. Unknown or wrongly typed body properties are refused. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/pages/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6821,7 +6795,7 @@
     "api_key": "pages.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/pages/{id}",
-    "description": "Delete a page. Deletes a Page, its custom-data values, all related translations and the redirects Tringify created when its URL changed (in every language) atomically; each removed redirect sends `redirects/delete`. Value and translation deletion webhooks are queued before the Page deletion event. If menus link to the Page or theme sections use it, the first request returns `CONFIRMATION_REQUIRED`, listing the menu links and the storefront places that go empty; repeat it with the returned token to delete the Page and durably queue removal of those menu links. Redirects you created yourself are kept. Custom data values on other items that point to the page (a page reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the page from them in the same transaction: a list keeps its other items, a value that named only this page is removed, and each changed value sends its owner's metafield webhook (`<owner>_metafields/update` when a list keeps items, `<owner>_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/pages/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete a page. Deletes a Page, its custom-data values, all related translations and the redirects Tringify created when its URL changed (in every language) atomically; each removed redirect sends `redirects/delete`. Value and translation deletion webhooks are queued before the Page deletion event. If menus link to the Page or theme sections use it, the first request returns `CONFIRMATION_REQUIRED`, listing the menu links and the storefront places that go empty; repeat it with the returned token to delete the Page and durably queue removal of those menu links. Redirects you created yourself are kept. Custom data values on other items that point to the page (a page reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the page from them in the same transaction: a list keeps its other items, a value that named only this page is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/pages/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6859,7 +6833,7 @@
     "api_key": "pages.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/pages/bulk-delete",
-    "description": "Delete multiple pages. Deletes the existing requested Pages in one transaction, with their translations, custom-data values and the redirects Tringify created when their URLs changed, and reports each id it did not delete in `failed` (`id`, `code`, `reason`, and `title` when known). If menus link to any requested Page or theme sections use one, the first request returns `CONFIRMATION_REQUIRED`, listing the menu links and the storefront places that go empty; repeat it with the returned token to continue and durably queue removal of those menu links. The request is capped by the Page bulk contract (`bulk_max`). Custom data values on other items that point to any requested page (a page reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted pages from them in the same transaction: a list keeps its other items, a value that named only deleted pages is removed, and each changed value sends its owner's metafield webhook (`<owner>_metafields/update` when a list keeps items, `<owner>_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete multiple pages. Deletes the existing requested Pages in one transaction, with their translations, custom-data values and the redirects Tringify created when their URLs changed, and reports each id it did not delete in `failed` (`id`, `code`, `reason`, and `title` when known). If menus link to any requested Page or theme sections use one, the first request returns `CONFIRMATION_REQUIRED`, listing the menu links and the storefront places that go empty; repeat it with the returned token to continue and durably queue removal of those menu links. The request is capped by the Page bulk contract (`bulk_max`). Custom data values on other items that point to any requested page (a page reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted pages from them in the same transaction: a list keeps its other items, a value that named only deleted pages is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6979,12 +6953,12 @@
     "api_key": "pages.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/pages/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the pages it selected; `succeeded` and `failed` split it (pages the action leaves as they were count as succeeded). `failures` lists each page the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/pages/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the pages it selected; `succeeded` and `failed` split it (pages the action leaves as they were count as succeeded). `failures` lists each page the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/pages/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -7027,7 +7001,7 @@
     "api_key": "pages.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/pages/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -7074,8 +7048,7 @@
     },
     "name": "get_page_translation",
     "scopes": [
-      "store:pages:read",
-      "store:settings.languages:read"
+      "store:pages:read"
     ]
   },
   {
@@ -7114,8 +7087,7 @@
     },
     "name": "set_page_translation",
     "scopes": [
-      "store:pages:write",
-      "store:settings.languages:write"
+      "store:pages:write"
     ]
   },
   {
@@ -7144,8 +7116,7 @@
     },
     "name": "get_page_translations",
     "scopes": [
-      "store:pages:read",
-      "store:settings.languages:read"
+      "store:pages:read"
     ]
   },
   {
@@ -7195,8 +7166,7 @@
     },
     "name": "set_page_translations",
     "scopes": [
-      "store:pages:write",
-      "store:settings.languages:write"
+      "store:pages:write"
     ]
   },
   {
@@ -7293,7 +7263,7 @@
     "api_key": "policies.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/policies/{type}",
-    "description": "Update one policy by type. Updates provided fields on the existing fixed Policy row. Supply `expected_revision` from the latest Get response; a missing or stale revision returns `CONTENT_REVISION_CONFLICT` (409), even when the request would change nothing. Omitted fields are left unchanged. Send null or an empty string to clear `content`, `seo_title`, `seo_description` or `social_image_id`; `content` with no text and no image or other media (for example `<p> </p>`) also clears it, and a cleared field is stored as null. A source field that has translations cannot be cleared (`TRANSLATION_SOURCE_FIELD_HAS_TRANSLATIONS`). `title`, `slug`, `status`, `robots` and `create_redirect` cannot be null. A non-empty `social_image_id` must reference an uploaded image in this store and also requires `read_files`. An empty `slug` resets to the default slug for the policy type. When `slug` changes, `create_redirect` controls whether the old policy URL redirects to the new one and defaults to true; with `false`, redirects Tringify created earlier toward the old URL are moved to the new URL, so none ends on a missing page. A policy that the consent banner or the checkout footer shows must stay published with readable text; content that is only an image or other media is refused there (`POLICY_LOCKED_BY_CONSENT_BANNER`, `POLICY_LOCKED_BY_CHECKOUT`). A successful change increments `revision`. Unknown or wrongly typed body properties are refused. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/policies/{type}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update one policy by type. Updates provided fields on the existing fixed Policy row. Supply `expected_revision` from the latest Get response; a missing or stale revision returns `CONTENT_REVISION_CONFLICT` (409), even when the request would change nothing. Omitted fields are left unchanged. Send null or an empty string to clear `content`, `seo_title`, `seo_description` or `social_image_id`; `content` with no text and no image or other media (for example `\u003cp\u003e \u003c/p\u003e`) also clears it, and a cleared field is stored as null. A source field that has translations cannot be cleared (`TRANSLATION_SOURCE_FIELD_HAS_TRANSLATIONS`). `title`, `slug`, `status`, `robots` and `create_redirect` cannot be null. A non-empty `social_image_id` must reference an uploaded image in this store and also requires `read_files`. An empty `slug` resets to the default slug for the policy type. When `slug` changes, `create_redirect` controls whether the old policy URL redirects to the new one and defaults to true; with `false`, redirects Tringify created earlier toward the old URL are moved to the new URL, so none ends on a missing page. A policy that the consent banner or the checkout footer shows must stay published with readable text; content that is only an image or other media is refused there (`POLICY_LOCKED_BY_CONSENT_BANNER`, `POLICY_LOCKED_BY_CHECKOUT`). A successful change increments `revision`. Unknown or wrongly typed body properties are refused. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/policies/{type}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -7462,8 +7432,7 @@
     },
     "name": "get_policy_translation",
     "scopes": [
-      "store:pages:read",
-      "store:settings.languages:read"
+      "store:pages:read"
     ]
   },
   {
@@ -7502,8 +7471,7 @@
     },
     "name": "set_policy_translation",
     "scopes": [
-      "store:pages:write",
-      "store:settings.languages:write"
+      "store:pages:write"
     ]
   },
   {
@@ -7532,8 +7500,7 @@
     },
     "name": "get_policy_translations",
     "scopes": [
-      "store:pages:read",
-      "store:settings.languages:read"
+      "store:pages:read"
     ]
   },
   {
@@ -7583,8 +7550,7 @@
     },
     "name": "set_policy_translations",
     "scopes": [
-      "store:pages:write",
-      "store:settings.languages:write"
+      "store:pages:write"
     ]
   },
   {
@@ -8223,7 +8189,7 @@
     "api_key": "blog_posts.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/blog/posts/{id}",
-    "description": "Delete a blog post. Deletes a Blog Post together with its category/tag assignments, comments, and translations. Each cascaded comment emits `blog_comments/delete`. Menu references require confirmation and are removed after the confirmed delete. A post with more than 100 comments is archived at once (sending `blog_posts/update` with `changed_fields: [\"status\"]` unless it was already archived) and a background job removes its comments, 100 at a time, then the post: the response code is then `BLOG_POST_DELETION_QUEUED` and `data.lifecycle` holds the job (`id`, `kind`, `status`, `processed`, `total`, `message`). Custom data values on other items that point to the blog post (a blog post reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the blog post from them in the same transaction: a list keeps its other items, a value that named only this blog post is removed, and each changed value sends its owner's metafield webhook (`<owner>_metafields/update` when a list keeps items, `<owner>_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/blog/posts/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete a blog post. Deletes a Blog Post together with its category/tag assignments, comments, and translations. Each cascaded comment emits `blog_comments/delete`. Menu references require confirmation and are removed after the confirmed delete. A post with more than 100 comments is archived at once (sending `blog_posts/update` with `changed_fields: [\"status\"]` unless it was already archived) and a background job removes its comments, 100 at a time, then the post: the response code is then `BLOG_POST_DELETION_QUEUED` and `data.lifecycle` holds the job (`id`, `kind`, `status`, `processed`, `total`, `message`). Custom data values on other items that point to the blog post (a blog post reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the blog post from them in the same transaction: a list keeps its other items, a value that named only this blog post is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/blog/posts/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -8261,7 +8227,7 @@
     "api_key": "blog_posts.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/posts/bulk-delete",
-    "description": "Delete multiple blog posts. Deletes multiple Blog Posts in one request together with their assignments, comments, and translations. Each cascaded comment emits `blog_comments/delete`. Menu references require confirmation and are removed after the confirmed delete. The request is capped by the Blog Post bulk contract. When the selected posts hold more than 100 comments together, every selected post is archived at once (sending `blog_posts/update` with `changed_fields: [\"status\"]` for each one not already archived) and deleted by a background job, one per post: the response code is then `BLOG_POSTS_DELETION_QUEUED`, `data.deleted` is 0, `data.queued` counts the posts, and `data.lifecycle` lists the jobs. Custom data values on other items that point to any requested blog post (a blog post reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted blog posts from them in the same transaction: a list keeps its other items, a value that named only deleted blog posts is removed, and each changed value sends its owner's metafield webhook (`<owner>_metafields/update` when a list keeps items, `<owner>_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete multiple blog posts. Deletes multiple Blog Posts in one request together with their assignments, comments, and translations. Each cascaded comment emits `blog_comments/delete`. Menu references require confirmation and are removed after the confirmed delete. The request is capped by the Blog Post bulk contract. When the selected posts hold more than 100 comments together, every selected post is archived at once (sending `blog_posts/update` with `changed_fields: [\"status\"]` for each one not already archived) and deleted by a background job, one per post: the response code is then `BLOG_POSTS_DELETION_QUEUED`, `data.deleted` is 0, `data.queued` counts the posts, and `data.lifecycle` lists the jobs. Custom data values on other items that point to any requested blog post (a blog post reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted blog posts from them in the same transaction: a list keeps its other items, a value that named only deleted blog posts is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -8524,12 +8490,12 @@
     "api_key": "blog_posts.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/blog/posts/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog posts it selected; `succeeded` and `failed` split it (blog posts the action leaves as they were count as succeeded). `failures` lists each blog post the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/posts/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog posts it selected; `succeeded` and `failed` split it (blog posts the action leaves as they were count as succeeded). `failures` lists each blog post the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/posts/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -8572,7 +8538,7 @@
     "api_key": "blog_posts.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/posts/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -8619,8 +8585,7 @@
     },
     "name": "get_blog_post_translation",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -8659,8 +8624,7 @@
     },
     "name": "set_blog_post_translation",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -8689,8 +8653,7 @@
     },
     "name": "get_blog_post_translations",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -8740,8 +8703,7 @@
     },
     "name": "set_blog_post_translations",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -9372,12 +9334,12 @@
     "api_key": "blog_categories.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/blog/categories/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog categories it selected; `succeeded` and `failed` split it (blog categories the action leaves as they were count as succeeded). `failures` lists each blog category the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/categories/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog categories it selected; `succeeded` and `failed` split it (blog categories the action leaves as they were count as succeeded). `failures` lists each blog category the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/categories/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -9420,7 +9382,7 @@
     "api_key": "blog_categories.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/categories/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/categories/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/categories/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -9467,8 +9429,7 @@
     },
     "name": "get_blog_category_translation",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -9507,8 +9468,7 @@
     },
     "name": "set_blog_category_translation",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -9537,8 +9497,7 @@
     },
     "name": "get_blog_category_translations",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -9588,8 +9547,7 @@
     },
     "name": "set_blog_category_translations",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -9937,12 +9895,12 @@
     "api_key": "blog_tags.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/blog/tags/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog tags it selected; `succeeded` and `failed` split it (blog tags the action leaves as they were count as succeeded). `failures` lists each blog tag the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/tags/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog tags it selected; `succeeded` and `failed` split it (blog tags the action leaves as they were count as succeeded). `failures` lists each blog tag the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/tags/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -9985,7 +9943,7 @@
     "api_key": "blog_tags.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/tags/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/tags/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/tags/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -10032,8 +9990,7 @@
     },
     "name": "get_blog_tag_translation",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -10072,8 +10029,7 @@
     },
     "name": "set_blog_tag_translation",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -10102,8 +10058,7 @@
     },
     "name": "get_blog_tag_translations",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -10153,8 +10108,7 @@
     },
     "name": "set_blog_tag_translations",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -10515,12 +10469,12 @@
     "api_key": "blog_authors.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/blog/authors/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog authors it selected; `succeeded` and `failed` split it (blog authors the action leaves as they were count as succeeded). `failures` lists each blog author the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/authors/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog authors it selected; `succeeded` and `failed` split it (blog authors the action leaves as they were count as succeeded). `failures` lists each blog author the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/authors/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -10563,7 +10517,7 @@
     "api_key": "blog_authors.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/authors/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/authors/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/authors/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -10610,8 +10564,7 @@
     },
     "name": "get_blog_author_translation",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -10650,8 +10603,7 @@
     },
     "name": "set_blog_author_translation",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -10680,8 +10632,7 @@
     },
     "name": "get_blog_author_translations",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -10731,8 +10682,7 @@
     },
     "name": "set_blog_author_translations",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -11015,12 +10965,12 @@
     "api_key": "blog_comments.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/blog/comments/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog comments it selected; `succeeded` and `failed` split it (blog comments the action leaves as they were count as succeeded). `failures` lists each blog comment the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/comments/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the blog comments it selected; `succeeded` and `failed` split it (blog comments the action leaves as they were count as succeeded). `failures` lists each blog comment the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/blog/comments/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -11063,7 +11013,7 @@
     "api_key": "blog_comments.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/comments/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/comments/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/comments/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -11769,7 +11719,7 @@
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -11859,8 +11809,7 @@
     },
     "name": "get_menu_item_translation",
     "scopes": [
-      "store:menus:read",
-      "store:settings.languages:read"
+      "store:menus:read"
     ]
   },
   {
@@ -11899,8 +11848,7 @@
     },
     "name": "set_menu_item_translation",
     "scopes": [
-      "store:menus:write",
-      "store:settings.languages:write"
+      "store:menus:write"
     ]
   },
   {
@@ -11929,8 +11877,7 @@
     },
     "name": "get_menu_item_translations",
     "scopes": [
-      "store:menus:read",
-      "store:settings.languages:read"
+      "store:menus:read"
     ]
   },
   {
@@ -11980,8 +11927,7 @@
     },
     "name": "set_menu_item_translations",
     "scopes": [
-      "store:menus:write",
-      "store:settings.languages:write"
+      "store:menus:write"
     ]
   },
   {
@@ -12324,12 +12270,12 @@
     "api_key": "tags.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/tags/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the tags it selected; `succeeded` and `failed` split it (tags the action leaves as they were count as succeeded). `failures` lists each tag the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/tags/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the tags it selected; `succeeded` and `failed` split it (tags the action leaves as they were count as succeeded). `failures` lists each tag the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/tags/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -12372,7 +12318,7 @@
     "api_key": "tags.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/tags/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/tags/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/tags/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -12419,8 +12365,7 @@
     },
     "name": "get_tag_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -12459,8 +12404,7 @@
     },
     "name": "set_tag_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -12489,8 +12433,7 @@
     },
     "name": "get_tag_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -12540,8 +12483,7 @@
     },
     "name": "set_tag_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -13139,12 +13081,12 @@
     "api_key": "brands.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/brands/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the brands it selected; `succeeded` and `failed` split it (brands the action leaves as they were count as succeeded). `failures` lists each brand the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/brands/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the brands it selected; `succeeded` and `failed` split it (brands the action leaves as they were count as succeeded). `failures` lists each brand the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/brands/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -13187,7 +13129,7 @@
     "api_key": "brands.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/brands/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/brands/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/brands/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -13234,8 +13176,7 @@
     },
     "name": "get_brand_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -13274,8 +13215,7 @@
     },
     "name": "set_brand_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -13304,8 +13244,7 @@
     },
     "name": "get_brand_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -13355,8 +13294,7 @@
     },
     "name": "set_brand_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -13990,12 +13928,12 @@
     "api_key": "vendors.bulk-operation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/vendors/bulk-operations/{operationId}",
-    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current` for the store's running operation (or, when none runs, its newest finished one not yet acknowledged). `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the vendors it selected; `succeeded` and `failed` split it (vendors the action leaves as they were count as succeeded). `failures` lists each vendor the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/vendors/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the vendors it selected; `succeeded` and `failed` split it (vendors the action leaves as they were count as succeeded). `failures` lists each vendor the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/vendors/bulk-operations/{operationId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -14038,7 +13976,7 @@
     "api_key": "vendors.bulk-operation.acknowledge",
     "api_method": "POST",
     "api_path": "/api/2025-01/vendors/bulk-operations/{operationId}/acknowledge",
-    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/vendors/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/vendors/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -14085,8 +14023,7 @@
     },
     "name": "get_vendor_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -14125,8 +14062,7 @@
     },
     "name": "set_vendor_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -14155,8 +14091,7 @@
     },
     "name": "get_vendor_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -14206,8 +14141,7 @@
     },
     "name": "set_vendor_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -14247,6 +14181,7 @@
     ]
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/limits",
@@ -14273,9 +14208,11 @@
     "name": "get_file_limits",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.quota",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/quota",
@@ -14302,9 +14239,11 @@
     "name": "get_storage_quota",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/files",
@@ -14368,9 +14307,11 @@
     "name": "list_files",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.upload-intents.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/upload-intents",
@@ -14429,9 +14370,11 @@
     "name": "create_file_uploads",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.upload-intents.finalize",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/upload-intents/finalize",
@@ -14466,9 +14409,11 @@
     "name": "finalize_file_uploads",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.upload-intents.status",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/upload-intents/status",
@@ -14503,9 +14448,11 @@
     "name": "get_file_upload_status",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.remote-uploads.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/remote-uploads",
@@ -14562,9 +14509,11 @@
     "name": "create_file_remote_uploads",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.bulk-info",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/bulk-info",
@@ -14599,9 +14548,11 @@
     "name": "bulk_info_file",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}",
@@ -14634,9 +14585,11 @@
     "name": "get_file",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.preview.request",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/preview",
@@ -14669,9 +14622,11 @@
     "name": "request_file_preview",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.crop",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/crop",
@@ -14766,9 +14721,11 @@
     "name": "crop_image",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.usage.bulk",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/usage",
@@ -14803,9 +14760,11 @@
     "name": "bulk_file_usage",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.usage",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}/usage",
@@ -14838,9 +14797,11 @@
     "name": "get_file_usage",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.versions.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}/versions",
@@ -14873,9 +14834,11 @@
     "name": "list_file_versions",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.versions.restore",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/versions/{version_id}/restore",
@@ -14914,9 +14877,11 @@
     "name": "restore_file_version",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.versions.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/files/{id}/versions/{version_id}",
@@ -14955,9 +14920,11 @@
     "name": "delete_file_version",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/files/{id}",
@@ -15004,9 +14971,11 @@
     "name": "update_file",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/files/{id}",
@@ -15053,9 +15022,11 @@
     "name": "delete_file",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.translation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}/translations/{locale}",
@@ -15094,9 +15065,11 @@
     "name": "get_file_translation",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.translation.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/files/{id}/translations/{locale}",
@@ -15144,9 +15117,11 @@
     "name": "set_file_translation",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/bulk-delete",
@@ -15195,7 +15170,8 @@
     "name": "bulk_delete_files",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
     "api_key": "files.generate.estimate",
@@ -15282,6 +15258,7 @@
     ]
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.generate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/generate",
@@ -15374,9 +15351,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.banner.text",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/banner-text",
@@ -15421,9 +15400,11 @@
     "name": "update_banner_text",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.banner.translations",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/banner-translations",
@@ -15473,9 +15454,11 @@
     "name": "translate_banner",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.banner.export",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/banner-export",
@@ -15522,9 +15505,11 @@
     "name": "export_banner",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.edit.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/edit/estimate",
@@ -15621,9 +15606,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.edit",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/edit",
@@ -15732,9 +15719,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.remove-background.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/remove-background/estimate",
@@ -15789,9 +15778,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.remove-background",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/remove-background",
@@ -15858,9 +15849,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.reframe.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/reframe/estimate",
@@ -15948,9 +15941,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.reframe",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/reframe",
@@ -16050,9 +16045,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.subject",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}/subject",
@@ -16085,9 +16082,11 @@
     "name": "get_image_subject",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.edit-mask-upload",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/edit-mask-upload",
@@ -16121,9 +16120,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.subject-mask",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/subject-mask",
@@ -16157,9 +16158,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.alt-text-jobs.estimate",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/alt-text-jobs/estimate",
@@ -16187,9 +16190,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.alt-text-jobs.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/alt-text-jobs",
@@ -16239,9 +16244,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.alt-text-jobs.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/alt-text-jobs/{id}",
@@ -16275,9 +16282,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.alt-text-jobs.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/alt-text-jobs/{id}/cancel",
@@ -16311,9 +16320,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.image-jobs.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs/estimate",
@@ -16507,9 +16518,11 @@
     "name": "estimate_image_job",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.image-jobs.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs",
@@ -16718,9 +16731,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.product-shot-scenes",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/product-shot-scenes",
@@ -16761,7 +16776,8 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
     "api_key": "files.product-shot-scenes.recent",
@@ -16827,6 +16843,7 @@
     ]
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.image-jobs.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/image-jobs/{id}",
@@ -16859,9 +16876,11 @@
     "name": "get_image_job",
     "scopes": [
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.image-jobs.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs/{id}/cancel",
@@ -16894,7 +16913,8 @@
     "name": "cancel_image_job",
     "scopes": [
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
     "api_key": "files.videos.estimate",
@@ -16961,6 +16981,7 @@
     ]
   },
   {
+    "ad_assets_scope": "store:marketing:write",
     "api_key": "files.videos.generate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/videos",
@@ -17033,9 +17054,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:write"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:write"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.videos.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/videos",
@@ -17067,9 +17090,11 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
+    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.videos.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/videos/{id}",
@@ -17103,7 +17128,8 @@
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
-    ]
+    ],
+    "site_assets_scope": "store:online_store.site_assets:read"
   },
   {
     "api_key": "ai-studio.limits",
@@ -17731,6 +17757,10 @@
           "description": "Search order ID, order number, external order ID, customer first/last name, full name, email or phone; at most 200 characters. Literal substring matching; SQL wildcard characters are treated literally. A search of at least 6 characters without spaces also finds the order whose payment reference equals it exactly, ignoring case: the payment provider's payment or transaction ID, the payment attempt's reference, or a refund ID.",
           "type": "string"
         },
+        "show_in_customer_account": {
+          "description": "Set true to return orders shown in the customer's storefront account, or false to return orders hidden from customer accounts (such as marketplace orders imported for fulfillment).",
+          "type": "boolean"
+        },
         "sort_by": {
           "description": "Sort by created_at, updated_at, order_number, grand_total, status, customer, total_items, financial_status, payment_status, or fulfillment_status.",
           "enum": [
@@ -18054,6 +18084,13 @@
         },
         "shipping_override": {
           "description": "Set true when the connected sales channel supplies the final shipping charge instead of selecting a store shipping option.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show_in_customer_account": {
+          "description": "Whether this order appears in the customer's storefront account (order history, tracking, delivery issues and returns). Defaults to false for marketplace sales channels and true for all other channels and manual orders. Pass true or false explicitly to override the default.",
           "type": [
             "boolean",
             "null"
@@ -18778,7 +18815,7 @@
                 "type": "string"
               },
               "source": {
-                "description": "The payment, as `original_payment:<payment id>` or `gift_card:<tender id>`.",
+                "description": "The payment, as `original_payment:\u003cpayment id\u003e` or `gift_card:\u003ctender id\u003e`.",
                 "type": "string"
               }
             },
@@ -19389,7 +19426,7 @@
     "api_key": "orders.fulfillments.events.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/events",
-    "description": "Append an idempotent carrier tracking event. Records one event on an existing fulfillment timeline. source_event_id is unique per app and fulfillment, so retrying the same provider callback does not duplicate history. Derive that id from every field of the event that can change: repeating an identical event is acknowledged as a duplicate, but reusing an id whose recorded content differs is refused with 409 CONFLICT. A caller that varies its payload under a stable id blocks its own shipment rather than being silently accepted, so hash the whole event. Treat refusals you cannot fix by retrying as terminal: invalid input, a fulfillment that no longer exists or belongs to another app, and a cancelled order all fail the same way every time. Only transport failures, rate limits, and 5xx responses are retryable. The authenticated app is recorded as the source; callers cannot impersonate another source. Acceptance records the event durably; shipment projection is asynchronous. Older scans remain in history without regressing current state. Informational or invalid-transition scans do not block an older applicable scan. A first delivered scan may advance Pending directly to Delivered after inventory processing. A shipment that previously moved cannot be cancelled by changing it to Failed first. Returned and cancelled shipments cannot be changed to Delivered. Post-delivery customer returns use the separate return workflow. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/events. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. For a pickup order, send event_type ready_for_pickup when it is ready to collect and customer_picked_up when the customer has collected it, with source_event_id \"<event_type>:<fulfillment_id>\" and happened_at the current time. Delivery events such as in_transit and delivered apply only to delivery orders.",
+    "description": "Append an idempotent carrier tracking event. Records one event on an existing fulfillment timeline. source_event_id is unique per app and fulfillment, so retrying the same provider callback does not duplicate history. Derive that id from every field of the event that can change: repeating an identical event is acknowledged as a duplicate, but reusing an id whose recorded content differs is refused with 409 CONFLICT. A caller that varies its payload under a stable id blocks its own shipment rather than being silently accepted, so hash the whole event. Treat refusals you cannot fix by retrying as terminal: invalid input, a fulfillment that no longer exists or belongs to another app, and a cancelled order all fail the same way every time. Only transport failures, rate limits, and 5xx responses are retryable. The authenticated app is recorded as the source; callers cannot impersonate another source. Acceptance records the event durably; shipment projection is asynchronous. Older scans remain in history without regressing current state. Informational or invalid-transition scans do not block an older applicable scan. A first delivered scan may advance Pending directly to Delivered after inventory processing. A shipment that previously moved cannot be cancelled by changing it to Failed first. Returned and cancelled shipments cannot be changed to Delivered. Post-delivery customer returns use the separate return workflow. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/events. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. For a pickup order, send event_type ready_for_pickup when it is ready to collect and customer_picked_up when the customer has collected it, with source_event_id \"\u003cevent_type\u003e:\u003cfulfillment_id\u003e\" and happened_at the current time. Delivery events such as in_transit and delivered apply only to delivery orders.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -19627,8 +19664,7 @@
     },
     "name": "get_order_status_translations",
     "scopes": [
-      "store:orders:read",
-      "store:settings.languages:read"
+      "store:orders:read"
     ]
   },
   {
@@ -19678,8 +19714,7 @@
     },
     "name": "set_order_status_translations",
     "scopes": [
-      "store:orders:write",
-      "store:settings.languages:write"
+      "store:orders:write"
     ]
   },
   {
@@ -19709,8 +19744,7 @@
     },
     "name": "get_order_status_translation",
     "scopes": [
-      "store:orders:read",
-      "store:settings.languages:read"
+      "store:orders:read"
     ]
   },
   {
@@ -19749,8 +19783,7 @@
     },
     "name": "set_order_status_translation",
     "scopes": [
-      "store:orders:write",
-      "store:settings.languages:write"
+      "store:orders:write"
     ]
   },
   {
@@ -22670,7 +22703,7 @@
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -24703,7 +24736,7 @@
           "type": "string"
         },
         "currency_code": {
-          "description": "ISO 4217 currency code: the store's base currency or another currency enabled in Settings > Currencies.",
+          "description": "ISO 4217 currency code: the store's base currency or another currency enabled in Settings \u003e Currencies.",
           "type": "string"
         },
         "delivery_method": {
@@ -24795,7 +24828,7 @@
     "api_key": "gift-cards.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/gift-cards/{id}",
-    "description": "Read one Gift Card. Redeeming a gift card is payment for goods, reported as gift_card; neither gift cards nor store credit can pay for gift card products. Gift Cards are bearer cards: anyone with the code can redeem an active card at checkout when Gift Cards are enabled. Checkout does not check whether the shopper matches the recipient email or linked customer. Recipient details control delivery; they do not restrict who can redeem the card. Anyone with the code can use it. Returns the store-scoped card with a masked code, current balance, recipient, delivery schedule and lifecycle dates. Recipient fields (recipient_name, recipient_email and recipient_phone) describe delivery, not ownership or exclusive redemption rights; recipient_customer_id on issue associates the delivery recipient with a customer without restricting redemption. `status_display` and `source_display` word the card's status and source. `locale` is the language the card is delivered in (one of the store's languages when it was set: the buying order's for a purchased card, the one chosen when it was issued) and `locale_display` the store's label for it (the language's name once the store no longer offers it); every delivery and resend uses it. Times are RFC 3339 in the store's timezone, with its offset; `expires_at_iso` and `delivery_scheduled_at_iso` repeat the expiry and delivery schedule when set. Detail responses include the first page of `events`, `deliveries` and `movements`, newest first, with `events_next_cursor`, `deliveries_next_cursor` and `movements_next_cursor` present only while that section has older entries. Read further pages from `/gift-cards/{id}/history`. An event has `id`, `kind`, `kind_display`, `actor_name` and `created_at`; `actor_name` is the staff member or app that resent the card, showed its code or adjusted its balance (`resent`, `code_revealed`, `balance_adjusted`), and null for automatic events. A delivery has `id`, `channel` (`email` or `sms`), `destination`, `status`, `status_display`, `attempts`, `created_at` and `updated_at`. A delivery's `status` is `pending` (waiting to send), `sent` (handed off: the email was submitted to the email provider, or the text was handed to the messaging app), `not_sent` (the platform could not hand it off) or `cancelled` (stopped before it was sent). Tringify records only the hand-off, never what a provider or carrier does afterwards, so `sent` is not a receipt. A `not_sent` delivery, or a `cancelled` delivery stopped for a delivery failure, also has `last_error_code` (`template_unavailable`, `sender_unavailable`, `recipient_invalid`, `card_inactive`, `card_cancelled`, `card_expired`, `delivery_expired` or `send_failed`) and `last_error_message`, localized by the API: display it directly. To send a card again, use Resend a Gift Card. Movement fields are `id`, `kind`, `kind_display`, `amount`, `formatted_amount` and `created_at`; `kind` is `grant` (issued), `redeem`, `redemption_reversal`, `refund_credit`, `revoke` (cancelled balance) or `adjustment`, and `amount` is signed (negative when balance left the card). An `adjustment` movement also has `reason`, the merchant's reason. `can_edit_delivery` controls recipient name/email/phone, message, language and Schedule delivery. `edit_delivery_reason` is empty when editable, otherwise `sent`, `already_used`, `expired`, `depleted`, `cancelled`, `disabled` or `refund_pending`; display `edit_delivery_reason_display` directly. `can_edit_expiry` independently controls expiry editing. `can_resend` and `resend_reason`/`resend_reason_display` control Resend; additional reasons are `scheduled`, `no_recipient` and `code_unavailable`. These capabilities appear on list and write responses too. Do not infer permissions from balance or the latest history page. Delivery configuration and hourly resend limits are validated when sending. `can_adjust_balance` says whether Adjust a Gift Card balance accepts the card now. `kind_display` words an event or movement kind, and `status_display` a delivery status. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/gift-cards/{id}. Only the connected store is accessible.",
+    "description": "Read one Gift Card. Redeeming a gift card is payment for goods, reported as gift_card; neither gift cards nor store credit can pay for gift card products. Gift Cards are bearer cards: anyone with the code can redeem an active card at checkout when Gift Cards are enabled. Checkout does not check whether the shopper matches the recipient email or linked customer. Recipient details control delivery; they do not restrict who can redeem the card. Anyone with the code can use it. Returns the store-scoped card with a masked code, current balance, recipient, delivery schedule and lifecycle dates. Recipient fields (recipient_name, recipient_email and recipient_phone) describe delivery, not ownership or exclusive redemption rights; recipient_customer_id on issue associates the delivery recipient with a customer without restricting redemption. `status_display` and `source_display` word the card's status and source. `locale` is the language the card is delivered in (one of the store's languages when it was set: the buying order's for a purchased card, the one chosen when it was issued) and `locale_display` the store's label for it (the language's name once the store no longer offers it); every delivery and resend uses it. Times are RFC 3339 in the store's timezone, with its offset; Detail responses include the first page of `events`, `deliveries` and `movements`, newest first, with `events_next_cursor`, `deliveries_next_cursor` and `movements_next_cursor` present only while that section has older entries. Read further pages from `/gift-cards/{id}/history`. An event has `id`, `kind`, `kind_display`, `actor_name` and `created_at`; `actor_name` is the staff member or app that resent the card, showed its code or adjusted its balance (`resent`, `code_revealed`, `balance_adjusted`), and null for automatic events. A delivery has `id`, `channel` (`email` or `sms`), `destination`, `status`, `status_display`, `attempts`, `created_at` and `updated_at`. A delivery's `status` is `pending` (waiting to send), `sent` (handed off: the email was submitted to the email provider, or the text was handed to the messaging app), `not_sent` (the platform could not hand it off) or `cancelled` (stopped before it was sent). Tringify records only the hand-off, never what a provider or carrier does afterwards, so `sent` is not a receipt. A `not_sent` delivery, or a `cancelled` delivery stopped for a delivery failure, also has `last_error_code` (`template_unavailable`, `sender_unavailable`, `recipient_invalid`, `card_inactive`, `card_cancelled`, `card_expired`, `delivery_expired` or `send_failed`) and `last_error_message`, localized by the API: display it directly. To send a card again, use Resend a Gift Card. Movement fields are `id`, `kind`, `kind_display`, `amount`, `formatted_amount` and `created_at`; `kind` is `grant` (issued), `redeem`, `redemption_reversal`, `refund_credit`, `revoke` (cancelled balance) or `adjustment`, and `amount` is signed (negative when balance left the card). An `adjustment` movement also has `reason`, the merchant's reason. `can_edit_delivery` controls recipient name/email/phone, message, language and Schedule delivery. `edit_delivery_reason` is empty when editable, otherwise `sent`, `already_used`, `expired`, `depleted`, `cancelled`, `disabled` or `refund_pending`; display `edit_delivery_reason_display` directly. `can_edit_expiry` independently controls expiry editing. `can_resend` and `resend_reason`/`resend_reason_display` control Resend; additional reasons are `scheduled`, `no_recipient` and `code_unavailable`. These capabilities appear on list and write responses too. Do not infer permissions from balance or the latest history page. Delivery configuration and hourly resend limits are validated when sending. `can_adjust_balance` says whether Adjust a Gift Card balance accepts the card now. `kind_display` words an event or movement kind, and `status_display` a delivery status. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/gift-cards/{id}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -27975,8 +28008,7 @@
     },
     "name": "get_blog_list_seo_translation",
     "scopes": [
-      "store:blog:read",
-      "store:settings.languages:read"
+      "store:blog:read"
     ]
   },
   {
@@ -28009,8 +28041,7 @@
     },
     "name": "set_blog_list_seo_translation",
     "scopes": [
-      "store:blog:write",
-      "store:settings.languages:write"
+      "store:blog:write"
     ]
   },
   {
@@ -28407,8 +28438,7 @@
     },
     "name": "get_list_page_seo_translation",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -28453,8 +28483,7 @@
     },
     "name": "set_list_page_seo_translation",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -28482,8 +28511,7 @@
     },
     "name": "get_list_page_seo_translations",
     "scopes": [
-      "store:products:read",
-      "store:settings.languages:read"
+      "store:products:read"
     ]
   },
   {
@@ -28533,8 +28561,7 @@
     },
     "name": "set_list_page_seo_translations",
     "scopes": [
-      "store:products:write",
-      "store:settings.languages:write"
+      "store:products:write"
     ]
   },
   {
@@ -29645,7 +29672,8 @@
     "scopes": [
       "store:markets:read",
       "store:orders:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "markets.list",
@@ -30368,8 +30396,7 @@
     },
     "name": "get_market_payment_provider_translation",
     "scopes": [
-      "store:markets:read",
-      "store:settings.languages:read"
+      "store:markets:read"
     ]
   },
   {
@@ -30414,8 +30441,7 @@
     },
     "name": "set_market_payment_provider_translation",
     "scopes": [
-      "store:markets:write",
-      "store:settings.languages:write"
+      "store:markets:write"
     ]
   },
   {
@@ -30695,8 +30721,7 @@
     },
     "name": "get_market_payment_adjustment_translation",
     "scopes": [
-      "store:markets:read",
-      "store:settings.languages:read"
+      "store:markets:read"
     ]
   },
   {
@@ -30747,8 +30772,7 @@
     },
     "name": "set_market_payment_adjustment_translation",
     "scopes": [
-      "store:markets:write",
-      "store:settings.languages:write"
+      "store:markets:write"
     ]
   },
   {
@@ -32329,7 +32353,7 @@
     "api_key": "discounts.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/markets/{marketId}/discounts/{discountId}",
-    "description": "Read one discount and its targeting choices. The response includes the complete discount definition and the ids it targets. Product-facing labels (products, variants, collections, categories, Buy X Get Y, together and gift items) are included when your token has `read_products`; customer names and group labels are included with `read_customers`. The ids remain available without those additional scopes, and `can_view_products` and `can_view_customers` tell you whether labels were included. Each Buy X Get Y, together and gift item read back also carries its own `id` (the saved entry) and `label` (the target's name, empty without `read_products`); a together `variant` item adds `parent_id`, its product. Writes take neither, and webhooks leave them out. `product_page_preview` shows how the offer reads to shoppers, worded in the store's base currency: `title` (the `offer_label`), `savings_text`, `condition_text`, `apply_text`, `code` (coupons only), `auto_applied`, `currency_code` and `card_text`, the line product cards show; it is null when the offer cannot be worded. The returned status reflects the discount's current schedule. `usage_count` includes uses held by unpaid checkouts; `usage_held_count` says how many of them are held, and `usage_summary` words both. Every discount counts its uses, with or without a limit. Deleting an order does not lower `usage_count`; a fully refunded order (every item the discount reduced, or the whole order) gives its use back, and so does a cancelled order or an expired checkout. `starts_at`, `ends_at`, `created_at` and `updated_at` are RFC 3339 in the store's time zone, with its offset; `starts_at_iso` and `ends_at_iso` give the start and end as local store time in the `YYYY-MM-DDTHH:mm:ss` form that create and update accept. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/markets/{marketId}/discounts/{discountId}. Only the connected store is accessible.",
+    "description": "Read one discount and its targeting choices. The response includes the complete discount definition and the ids it targets. Product-facing labels (products, variants, collections, categories, Buy X Get Y, together and gift items) are included when your token has `read_products`; customer names and group labels are included with `read_customers`. The ids remain available without those additional scopes, and `can_view_products` and `can_view_customers` tell you whether labels were included. Each Buy X Get Y, together and gift item read back also carries its own `id` (the saved entry) and `label` (the target's name, empty without `read_products`); a together `variant` item adds `parent_id`, its product. Writes take neither, and webhooks leave them out. `product_page_preview` shows how the offer reads to shoppers, worded in the store's base currency: `title` (the `offer_label`), `savings_text`, `condition_text`, `apply_text`, `code` (coupons only), `auto_applied`, `currency_code` and `card_text`, the line product cards show; it is null when the offer cannot be worded. The returned status reflects the discount's current schedule. `usage_count` includes uses held by unpaid checkouts; `usage_held_count` says how many of them are held, and `usage_summary` words both. Every discount counts its uses, with or without a limit. Deleting an order does not lower `usage_count`; a fully refunded order (every item the discount reduced, or the whole order) gives its use back, and so does a cancelled order or an expired checkout. `starts_at`, `ends_at`, `created_at` and `updated_at` are RFC 3339 in the store's time zone, with its offset. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/markets/{marketId}/discounts/{discountId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -32388,8 +32412,7 @@
     },
     "name": "get_market_discount_translation",
     "scopes": [
-      "store:markets:read",
-      "store:settings.languages:read"
+      "store:markets:read"
     ]
   },
   {
@@ -32434,8 +32457,7 @@
     },
     "name": "set_market_discount_translation",
     "scopes": [
-      "store:markets:write",
-      "store:settings.languages:write"
+      "store:markets:write"
     ]
   },
   {
@@ -33830,8 +33852,7 @@
     },
     "name": "get_market_shipping_method_translation",
     "scopes": [
-      "store:markets:read",
-      "store:settings.languages:read"
+      "store:markets:read"
     ]
   },
   {
@@ -33882,8 +33903,7 @@
     },
     "name": "set_market_shipping_method_translation",
     "scopes": [
-      "store:markets:write",
-      "store:settings.languages:write"
+      "store:markets:write"
     ]
   },
   {
@@ -35662,8 +35682,7 @@
     },
     "name": "get_market_checkout_fee_translation",
     "scopes": [
-      "store:markets:read",
-      "store:settings.languages:read"
+      "store:markets:read"
     ]
   },
   {
@@ -35708,8 +35727,7 @@
     },
     "name": "set_market_checkout_fee_translation",
     "scopes": [
-      "store:markets:write",
-      "store:settings.languages:write"
+      "store:markets:write"
     ]
   },
   {
@@ -36808,7 +36826,7 @@
           ]
         },
         "tag": {
-          "description": "The whole <meta> tag the service shows, instead of provider and token.",
+          "description": "The whole \u003cmeta\u003e tag the service shows, instead of provider and token.",
           "type": [
             "string",
             "null"
@@ -37331,7 +37349,7 @@
     "api_key": "email_domains.mail_from",
     "api_method": "PUT",
     "api_path": "/api/2025-01/email/domains/{domainId}/mail-from",
-    "description": "Choose the subdomain bounces return to (MAIL FROM). Every sending domain has one, `bounce.<domain>` by default. Use an unused subdomain of the sending domain; its MX and SPF records then appear in setup.records (Tringify writes them in DNS it hosts). Never replace the root MX/SPF. Missing bounce records never stop sending. An empty mail_from_domain restores `bounce.<domain>`. Needs a verification code: request it with request_verification_code (POST /api/2025-01/verification-codes) using action `email_mail_from`, target_type `email_identity` and target_id storeId|domainId|mail_from_domain: the store id, the sending domain id and the MAIL FROM subdomain trimmed, lowercased and without a trailing dot (empty when restoring the default), joined with |. Tringify emails the code to the token's member; ask them for it and send it as otp_code. A code works once, only for this action and target, until it expires. A missing or rejected code returns an error whose `details.next_action` is this exact request_verification_code call (`details.verification` holds the binding). Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/email/domains/{domainId}/mail-from. Only the connected store is accessible. Show the returned message and the sending domain's setup steps, records (host and value to copy, and what public DNS shows), next_action and issue text as given, then follow next_action (its tool and arguments). Do not call verify_email_domain in a loop: Tringify keeps checking in the background and notifies the merchant; look again with get_email_domain after next_action.after. Never name the sending provider to the merchant.",
+    "description": "Choose the subdomain bounces return to (MAIL FROM). Every sending domain has one, `bounce.\u003cdomain\u003e` by default. Use an unused subdomain of the sending domain; its MX and SPF records then appear in setup.records (Tringify writes them in DNS it hosts). Never replace the root MX/SPF. Missing bounce records never stop sending. An empty mail_from_domain restores `bounce.\u003cdomain\u003e`. Needs a verification code: request it with request_verification_code (POST /api/2025-01/verification-codes) using action `email_mail_from`, target_type `email_identity` and target_id storeId|domainId|mail_from_domain: the store id, the sending domain id and the MAIL FROM subdomain trimmed, lowercased and without a trailing dot (empty when restoring the default), joined with |. Tringify emails the code to the token's member; ask them for it and send it as otp_code. A code works once, only for this action and target, until it expires. A missing or rejected code returns an error whose `details.next_action` is this exact request_verification_code call (`details.verification` holds the binding). Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/email/domains/{domainId}/mail-from. Only the connected store is accessible. Show the returned message and the sending domain's setup steps, records (host and value to copy, and what public DNS shows), next_action and issue text as given, then follow next_action (its tool and arguments). Do not call verify_email_domain in a loop: Tringify keeps checking in the background and notifies the merchant; look again with get_email_domain after next_action.after. Never name the sending provider to the merchant.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -37341,7 +37359,7 @@
           "type": "string"
         },
         "mail_from_domain": {
-          "description": "Dedicated unused subdomain, or empty for `bounce.<domain>`.",
+          "description": "Dedicated unused subdomain, or empty for `bounce.\u003cdomain\u003e`.",
           "type": "string"
         },
         "otp_code": {
@@ -37480,6 +37498,81 @@
     "scopes": [
       "store:settings.email:write",
       "store:settings.domains:write"
+    ],
+    "scopes_any_of": true
+  },
+  {
+    "api_key": "settings.general.limits",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/settings/general/limits",
+    "description": "Get the live limits for General settings. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/settings/general/limits. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_general_settings_limits",
+    "scopes": [
+      "store:settings.general:read"
+    ]
+  },
+  {
+    "api_key": "settings.general.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/settings/general",
+    "description": "Get the store's name, public contact email and timezone. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/settings/general. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_general_settings",
+    "scopes": [
+      "store:settings.general:read"
+    ]
+  },
+  {
+    "api_key": "settings.general.update",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/settings/general",
+    "description": "Change the store's name, public contact email or timezone. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/settings/general. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "description": "The value you read for each setting you send, keyed by setting name. Optional.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Store name, within `name_min_length`–`name_max_length` characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_contact_email": {
+          "description": "Public contact email, or an empty string to remove it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone": {
+          "description": "IANA timezone name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "update_general_settings",
+    "scopes": [
+      "store:settings.general:write"
     ]
   },
   {
@@ -37632,6 +37725,66 @@
       "type": "object"
     },
     "name": "update_age_gate",
+    "scopes": [
+      "store:settings.compliance:write"
+    ]
+  },
+  {
+    "api_key": "preferences.consent-banner.limits",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/preferences/consent-banner/limits",
+    "description": "Get the allowed consent banner values. Returns the country limit, the `show_to` options and the country groups Store Admin offers as shortcuts (EU, EEA, EEA and UK). The banner's text, layout and its Cookie preferences control come from the store's theme; the categories it offers are the platform's consent categories. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/preferences/consent-banner/limits. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_consent_banner_limits",
+    "scopes": [
+      "store:settings.compliance:read"
+    ]
+  },
+  {
+    "api_key": "preferences.consent-banner.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/preferences/consent-banner",
+    "description": "Get the store-wide consent banner and whether its policies are ready. The banner asks visitors which optional cookie categories they allow, on every storefront in the store: to all visitors, or to visitors from `countries` or browsing one of those countries' addresses (a visitor whose country is unknown is asked too). Where the banner does not apply, optional categories are allowed unless the visitor chose otherwise. `policies` gives the privacy and cookie policies' status and whether they have readable content: both must be published with content before the banner can be turned on. `revision` changes on every saved change. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/preferences/consent-banner. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_consent_banner",
+    "scopes": [
+      "store:settings.compliance:read"
+    ]
+  },
+  {
+    "api_key": "preferences.consent-banner.update",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/preferences/consent-banner",
+    "description": "Replace the store-wide consent banner. Send every field of `consent_banner`; unknown fields are rejected. Country codes are ISO 3166-1 alpha-2, upper-cased and deduplicated; they are cleared when `show_to` is `all`. Turning the banner on needs the privacy and cookie policies published with content. Send `expected_revision` to refuse the change when someone saved in between. Storefront pages show the change within seconds. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/preferences/consent-banner. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "consent_banner": {
+          "description": "The complete banner: `enabled`, `show_to` (`all` or `selected_countries`) and `countries`, as returned by Get consent banner without `revision`.",
+          "type": "object"
+        },
+        "expected_revision": {
+          "description": "`revision` from Get consent banner. A concurrent change returns `CONFLICT`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "consent_banner"
+      ],
+      "type": "object"
+    },
+    "name": "update_consent_banner",
     "scopes": [
       "store:settings.compliance:write"
     ]
@@ -38613,12 +38766,12 @@
     "api_key": "custom_pixels.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/custom-pixels",
-    "description": "Add a custom pixel to a storefront. Every field is required. `name` is 1 to `name_max_length` characters (80) and `code` at most `code_max_length` characters (65536), both counted in Unicode code points after leading and trailing spaces are removed. The code is JavaScript only: it runs in a hidden sandboxed frame without access to the store page, its cookies or storage, where `tringify.pixel.subscribe(callback)` delivers the events the visitor's consent allows and `tringify.pixel.context()` returns the page context. Code containing a `<script>` tag (an HTML install snippet) is refused with `CUSTOM_PIXEL_CODE_INVALID`; paste the JavaScript inside it instead. Vendor scripts that need the store's cookies or page do not work there. `consent_category` decides which visitors run the pixel. A storefront has at most `custom_pixels.max_per_storefront` custom pixels (Storefront limits), disabled ones included; one more is refused with `CUSTOM_PIXEL_LIMIT_REACHED`. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/storefronts/{storefrontId}/custom-pixels. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Use only code the merchant supplied or approved; never write tracking code on your own. Show the merchant the code and the consent category before saving.",
+    "description": "Add a custom pixel to a storefront. Every field is required. `name` is 1 to `name_max_length` characters (80) and `code` at most `code_max_length` characters (65536), both counted in Unicode code points after leading and trailing spaces are removed. The code is JavaScript only: it runs in a hidden sandboxed frame without access to the store page, its cookies or storage, where `tringify.pixel.subscribe(callback)` delivers the events the visitor's consent allows and `tringify.pixel.context()` returns the page context. Code containing a `\u003cscript\u003e` tag (an HTML install snippet) is refused with `CUSTOM_PIXEL_CODE_INVALID`; paste the JavaScript inside it instead. Vendor scripts that need the store's cookies or page do not work there. `consent_category` decides which visitors run the pixel. A storefront has at most `custom_pixels.max_per_storefront` custom pixels (Storefront limits), disabled ones included; one more is refused with `CUSTOM_PIXEL_LIMIT_REACHED`. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/storefronts/{storefrontId}/custom-pixels. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Use only code the merchant supplied or approved; never write tracking code on your own. Show the merchant the code and the consent category before saving.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "code": {
-          "description": "The pixel's JavaScript, at most `code_max_length` characters (65536). JavaScript only: no `<script>` tags and no HTML snippets.",
+          "description": "The pixel's JavaScript, at most `code_max_length` characters (65536). JavaScript only: no `\u003cscript\u003e` tags and no HTML snippets.",
           "type": "string"
         },
         "consent_category": {
@@ -38630,7 +38783,7 @@
           "type": "boolean"
         },
         "name": {
-          "description": "Name shown in Online Store > Pixels, 1 to `name_max_length` characters (80).",
+          "description": "Name shown in Online Store \u003e Pixels, 1 to `name_max_length` characters (80).",
           "type": "string"
         },
         "storefront_id": {
@@ -38657,12 +38810,12 @@
     "api_key": "custom_pixels.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/custom-pixels/{pixelId}",
-    "description": "Replace a custom pixel's name, code, consent category and enabled state. Send every field: the pixel is replaced as sent. `name` is 1 to `name_max_length` characters (80) and `code` at most `code_max_length` characters (65536), both counted in Unicode code points after leading and trailing spaces are removed. The code is JavaScript only: it runs in a hidden sandboxed frame without access to the store page, its cookies or storage, where `tringify.pixel.subscribe(callback)` delivers the events the visitor's consent allows and `tringify.pixel.context()` returns the page context. Code containing a `<script>` tag (an HTML install snippet) is refused with `CUSTOM_PIXEL_CODE_INVALID`; paste the JavaScript inside it instead. Vendor scripts that need the store's cookies or page do not work there. `consent_category` decides which visitors run the pixel. Disabling keeps the code; pages already open in a browser keep running the pixel until they are reloaded. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefronts/{storefrontId}/custom-pixels/{pixelId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Use only code the merchant supplied or approved; never write tracking code on your own. Show the merchant the code and the consent category before saving.",
+    "description": "Replace a custom pixel's name, code, consent category and enabled state. Send every field: the pixel is replaced as sent. `name` is 1 to `name_max_length` characters (80) and `code` at most `code_max_length` characters (65536), both counted in Unicode code points after leading and trailing spaces are removed. The code is JavaScript only: it runs in a hidden sandboxed frame without access to the store page, its cookies or storage, where `tringify.pixel.subscribe(callback)` delivers the events the visitor's consent allows and `tringify.pixel.context()` returns the page context. Code containing a `\u003cscript\u003e` tag (an HTML install snippet) is refused with `CUSTOM_PIXEL_CODE_INVALID`; paste the JavaScript inside it instead. Vendor scripts that need the store's cookies or page do not work there. `consent_category` decides which visitors run the pixel. Disabling keeps the code; pages already open in a browser keep running the pixel until they are reloaded. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefronts/{storefrontId}/custom-pixels/{pixelId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Use only code the merchant supplied or approved; never write tracking code on your own. Show the merchant the code and the consent category before saving.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "code": {
-          "description": "The pixel's JavaScript, at most `code_max_length` characters (65536). JavaScript only: no `<script>` tags and no HTML snippets.",
+          "description": "The pixel's JavaScript, at most `code_max_length` characters (65536). JavaScript only: no `\u003cscript\u003e` tags and no HTML snippets.",
           "type": "string"
         },
         "consent_category": {
@@ -38674,7 +38827,7 @@
           "type": "boolean"
         },
         "name": {
-          "description": "Name shown in Online Store > Pixels, 1 to `name_max_length` characters (80).",
+          "description": "Name shown in Online Store \u003e Pixels, 1 to `name_max_length` characters (80).",
           "type": "string"
         },
         "pixel_id": {
@@ -38809,7 +38962,7 @@
     "api_key": "fonts.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/fonts",
-    "description": "List the store's own fonts, the limits and the licence statement. Returns every font family the store uploaded, oldest first, each with its faces (weight, style and stored size in bytes). `handle` is the value a theme's `font_picker` setting and the checkout font take (`store:<id>`); the library fonts keep their own handles. `limits` are store-wide: at most `max_families` families, `max_faces` faces per family and `max_file_bytes` per uploaded file. `licence` is the statement the merchant confirms on every upload, in English, with its `version`. Each font also carries `preview_url`, the root-relative path of Get a font preview for it, and `used_in`, where the font is selected (`kind` `theme` with the theme's name, or `checkout`; empty when nowhere, so the font can be deleted). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/fonts. Only the connected store is accessible.",
+    "description": "List the store's own fonts, the limits and the licence statement. Returns every font family the store uploaded, oldest first, each with its faces (weight, style and stored size in bytes). `handle` is the value a theme's `font_picker` setting and the checkout font take (`store:\u003cid\u003e`); the library fonts keep their own handles. `limits` are store-wide: at most `max_families` families, `max_faces` faces per family and `max_file_bytes` per uploaded file. `licence` is the statement the merchant confirms on every upload, in English, with its `version`. Each font also carries `preview_url`, the root-relative path of Get a font preview for it, and `used_in`, where the font is selected (`kind` `theme` with the theme's name, or `checkout`; empty when nowhere, so the font can be deleted). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/fonts. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -38894,7 +39047,7 @@
     "api_key": "fonts.update",
     "api_method": "PATCH",
     "api_path": "/api/2025-01/fonts/{fontId}",
-    "description": "Change the name a font shows in pickers. Only `display_name` changes. The storefront's CSS names the font by its id (`tf-<id>`), never by either name, so pages look the same; theme and checkout pickers show the new name right away. Uses the documented Store API fields, validation and permissions for PATCH /api/2025-01/fonts/{fontId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Change the name a font shows in pickers. Only `display_name` changes. The storefront's CSS names the font by its id (`tf-\u003cid\u003e`), never by either name, so pages look the same; theme and checkout pickers show the new name right away. Uses the documented Store API fields, validation and permissions for PATCH /api/2025-01/fonts/{fontId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -39282,8 +39435,7 @@
     },
     "name": "get_storefront_page_seo_translation",
     "scopes": [
-      "store:online_store.storefronts:read",
-      "store:settings.languages:read"
+      "store:online_store.storefronts:read"
     ]
   },
   {
@@ -39333,8 +39485,7 @@
     },
     "name": "set_storefront_page_seo_translation",
     "scopes": [
-      "store:online_store.storefronts:write",
-      "store:settings.languages:write"
+      "store:online_store.storefronts:write"
     ]
   },
   {
@@ -39368,8 +39519,7 @@
     },
     "name": "get_storefront_page_seo_translations",
     "scopes": [
-      "store:online_store.storefronts:read",
-      "store:settings.languages:read"
+      "store:online_store.storefronts:read"
     ]
   },
   {
@@ -39425,8 +39575,7 @@
     },
     "name": "set_storefront_page_seo_translations",
     "scopes": [
-      "store:online_store.storefronts:write",
-      "store:settings.languages:write"
+      "store:online_store.storefronts:write"
     ]
   },
   {
@@ -39899,8 +40048,29 @@
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "has_web_pages": {
+          "description": "`true`: only types whose entries have storefront web pages; `false`: only types without.",
+          "type": "boolean"
+        },
+        "owner": {
+          "description": "Only types added by the merchant (`merchant`, including types an uninstalled app handed over), by a theme (`theme`) or by an installed app (`app`).",
+          "enum": [
+            "merchant",
+            "theme",
+            "app"
+          ],
+          "type": "string"
+        },
         "search": {
           "description": "Matches name and handle.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Only active or only draft types.",
+          "enum": [
+            "active",
+            "draft"
+          ],
           "type": "string"
         }
       },
@@ -40367,7 +40537,7 @@
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -40891,8 +41061,7 @@
     },
     "name": "get_metaobject_translation",
     "scopes": [
-      "store:metaobjects:read",
-      "store:settings.languages:read"
+      "store:metaobjects:read"
     ]
   },
   {
@@ -40931,8 +41100,7 @@
     },
     "name": "set_metaobject_translation",
     "scopes": [
-      "store:metaobjects:write",
-      "store:settings.languages:write"
+      "store:metaobjects:write"
     ]
   },
   {
@@ -41046,7 +41214,7 @@
       "additionalProperties": false,
       "properties": {
         "operation_id": {
-          "description": "Operation UUID, or `current`.",
+          "description": "Operation UUID, or `current` for the store's running operation.",
           "minLength": 1,
           "type": "string"
         }
@@ -44447,7 +44615,7 @@
           "type": "string"
         },
         "stock_action": {
-          "description": "What to do with stock still on hand: `{\"mode\": \"move\", \"target_location_id\": \"<id>\"}` moves every unit to another active merchant location; `{\"mode\": \"clear\"}` sets it to zero. It is checked whenever it is sent, even when there is no stock (`LOCATION_STOCK_ACTION_INVALID`, `LOCATION_STOCK_TARGET_INVALID`). Send the same value on the confirmation retry. The stock is moved or cleared by a background job (`202`, `data.deletion`).",
+          "description": "What to do with stock still on hand: `{\"mode\": \"move\", \"target_location_id\": \"\u003cid\u003e\"}` moves every unit to another active merchant location; `{\"mode\": \"clear\"}` sets it to zero. It is checked whenever it is sent, even when there is no stock (`LOCATION_STOCK_ACTION_INVALID`, `LOCATION_STOCK_TARGET_INVALID`). Send the same value on the confirmation retry. The stock is moved or cleared by a background job (`202`, `data.deletion`).",
           "type": [
             "object",
             "null"
@@ -44491,8 +44659,7 @@
     },
     "name": "get_location_translation",
     "scopes": [
-      "store:locations:read",
-      "store:settings.languages:read"
+      "store:locations:read"
     ]
   },
   {
@@ -44531,8 +44698,7 @@
     },
     "name": "set_location_translation",
     "scopes": [
-      "store:locations:write",
-      "store:settings.languages:write"
+      "store:locations:write"
     ]
   },
   {
@@ -44561,8 +44727,7 @@
     },
     "name": "get_location_translations",
     "scopes": [
-      "store:locations:read",
-      "store:settings.languages:read"
+      "store:locations:read"
     ]
   },
   {
@@ -44612,8 +44777,7 @@
     },
     "name": "set_location_translations",
     "scopes": [
-      "store:locations:write",
-      "store:settings.languages:write"
+      "store:locations:write"
     ]
   },
   {
@@ -44830,7 +44994,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.upload_intents.create",
@@ -44904,7 +45069,8 @@
       "store:reviews:write",
       "store:online_store.storefronts:write",
       "store:settings.languages:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.upload_intents.finalize",
@@ -44951,7 +45117,8 @@
       "store:reviews:write",
       "store:online_store.storefronts:write",
       "store:settings.languages:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.upload_intents.status",
@@ -44998,7 +45165,8 @@
       "store:reviews:write",
       "store:online_store.storefronts:write",
       "store:settings.languages:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.create",
@@ -45062,7 +45230,8 @@
       "store:reviews:write",
       "store:online_store.storefronts:write",
       "store:settings.languages:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.list",
@@ -45106,7 +45275,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.get",
@@ -45146,7 +45316,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.errors.list",
@@ -45194,7 +45365,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.confirm",
@@ -45241,7 +45413,8 @@
       "store:reviews:write",
       "store:online_store.storefronts:write",
       "store:settings.languages:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.discard",
@@ -45281,7 +45454,8 @@
       "store:reviews:write",
       "store:online_store.storefronts:write",
       "store:settings.languages:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.cancel",
@@ -45321,7 +45495,8 @@
       "store:reviews:write",
       "store:online_store.storefronts:write",
       "store:settings.languages:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "imports.undo",
@@ -45375,7 +45550,8 @@
       "store:reviews:write",
       "store:online_store.storefronts:write",
       "store:settings.languages:write"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "exports.types.list",
@@ -45406,7 +45582,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "exports.create",
@@ -45458,7 +45635,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "exports.list",
@@ -45502,7 +45680,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "exports.get",
@@ -45542,7 +45721,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "exports.cancel",
@@ -45582,7 +45762,8 @@
       "store:reviews:read",
       "store:online_store.storefronts:read",
       "store:settings.languages:read"
-    ]
+    ],
+    "scopes_any_of": true
   },
   {
     "api_key": "catalog.metafield-definitions.list",
@@ -45780,7 +45961,7 @@
           "type": "string"
         },
         "namespace": {
-          "description": "Metafield definition namespace. URL-encode `:` in app namespaces such as `app:<slug>`.",
+          "description": "Metafield definition namespace. URL-encode `:` in app namespaces such as `app:\u003cslug\u003e`.",
           "minLength": 1,
           "type": "string"
         }
@@ -45821,7 +46002,7 @@
           "type": "string"
         },
         "namespace": {
-          "description": "Metafield definition namespace. URL-encode `:` in app namespaces such as `app:<slug>`.",
+          "description": "Metafield definition namespace. URL-encode `:` in app namespaces such as `app:\u003cslug\u003e`.",
           "minLength": 1,
           "type": "string"
         },
@@ -45932,7 +46113,7 @@
     "api_key": "emails.render",
     "api_method": "POST",
     "api_path": "/api/2025-01/emails/render",
-    "description": "Render unsaved email code with sample data. Renders the code exactly as a send would, without saving or sending, with the sample data of `email_type`; no customer or order records are read. `sample_variant` picks one of the type's `sample_variants` (email-types.list), for example `minimal` (only the values every send has, to check empty fields), `cod`, `pickup` or `many_items`; omitted uses `full`. `locale` renders the email's translation in that language. Returns the rendered `subject` and `html`, the `issues` (severity `error` stops a save and a send; `warning` does not) and `compat`, the email-client compatibility warnings. Problems are returned as issues with whatever could be rendered, never as a failed request. Subjects and code are Vascula, the template language of themes: `{{ order.number }}` prints a value, `{{ order.totals.total | money }}` filters it, `{% if order.note %}…{% endif %}` decides; an email reads only the values in its type's `data_schema` (email-types.list) and `brand`, and a value that may be empty takes `| default: \"…\"`. A save is checked like a send: code that does not compile or reads an unknown value is refused with MARKETING_TEMPLATE_INVALID and its `issues`, each with its `code`, `line`, `col` and `message`; warnings come back in the saved email's `issues`. Preview with emails.render before saving. Code can also name the store's files, products and collections with a quoted value: `{{ '<file id>' | media_url }}` (a Media file's or Site Asset's address), `{% assign p = 'leg-warmers' | product %}`, `{% assign c = 'new-arrivals' | collection %}` and `{% assign items = 'new-arrivals' | collection_products: 4 %}` (cards, as marketing-campaigns.create describes); one the store does not have renders as nothing and is a warning `unknown_reference` with its line. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/emails/render. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Render unsaved email code with sample data. Renders the code exactly as a send would, without saving or sending, with the sample data of `email_type`; no customer or order records are read. `sample_variant` picks one of the type's `sample_variants` (email-types.list), for example `minimal` (only the values every send has, to check empty fields), `cod`, `pickup` or `many_items`; omitted uses `full`. `locale` renders the email's translation in that language. Returns the rendered `subject` and `html`, the `issues` (severity `error` stops a save and a send; `warning` does not) and `compat`, the email-client compatibility warnings. Problems are returned as issues with whatever could be rendered, never as a failed request. Subjects and code are Vascula, the template language of themes: `{{ order.number }}` prints a value, `{{ order.totals.total | money }}` filters it, `{% if order.note %}…{% endif %}` decides; an email reads only the values in its type's `data_schema` (email-types.list) and `brand`, and a value that may be empty takes `| default: \"…\"`. A save is checked like a send: code that does not compile or reads an unknown value is refused with MARKETING_TEMPLATE_INVALID and its `issues`, each with its `code`, `line`, `col` and `message`; warnings come back in the saved email's `issues`. Preview with emails.render before saving. Code can also name the store's files, products and collections with a quoted value: `{{ '\u003cfile id\u003e' | media_url }}` (a Media file's or Site Asset's address), `{% assign p = 'leg-warmers' | product %}`, `{% assign c = 'new-arrivals' | collection %}` and `{% assign items = 'new-arrivals' | collection_products: 4 %}` (cards, as marketing-campaigns.create describes); one the store does not have renders as nothing and is a warning `unknown_reference` with its line. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/emails/render. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -46022,7 +46203,7 @@
     "api_key": "emails.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/emails/{type}",
-    "description": "Replace an email's subject, preview text and code. Send the complete `subject` and `code` (and `preview_text`, empty for none). The code is Vascula HTML: a whole email document, written like a web page, with the `brand` values (the store's logo, accent colour and typography from email-design.get) for its styles. `{% render 'header' %}`, `{% render 'items' %}`, `{% render 'order_details' %}`, `{% render 'tax_details' %}`, `{% render 'progress', stage: 'shipped' %}`, `{% render 'shipment' %}`, `{% render 'access_code' %}`, `{% render 'gift_card' %}`, `{% render 'product', item: product %}`, `{% render 'button', label: 'View your order', url: order.status_url %}` and `{% render 'footer' %}` add the library's parts; email-design.get lists each snippet with its `params`. Nothing is added to the code for you: what it prints is what is sent. A promotional email (`type_info.category` `promotional`) must print `{{ email.unsubscribe_url }}` (an `unsubscribe_missing` issue otherwise), and the newsletter confirmation must print `{{ newsletter.confirmation_url }}`. A text keeps its translations while its wording is unchanged. Subjects and code are Vascula, the template language of themes: `{{ order.number }}` prints a value, `{{ order.totals.total | money }}` filters it, `{% if order.note %}…{% endif %}` decides; an email reads only the values in its type's `data_schema` (email-types.list) and `brand`, and a value that may be empty takes `| default: \"…\"`. A save is checked like a send: code that does not compile or reads an unknown value is refused with MARKETING_TEMPLATE_INVALID and its `issues`, each with its `code`, `line`, `col` and `message`; warnings come back in the saved email's `issues`. Preview with emails.render before saving. Code can also name the store's files, products and collections with a quoted value: `{{ '<file id>' | media_url }}` (a Media file's or Site Asset's address), `{% assign p = 'leg-warmers' | product %}`, `{% assign c = 'new-arrivals' | collection %}` and `{% assign items = 'new-arrivals' | collection_products: 4 %}` (cards, as marketing-campaigns.create describes); one the store does not have renders as nothing and is a warning `unknown_reference` with its line. Your save never reaches customers directly: it is your pending change of the email, returned with `review` (`id`, `status` `awaiting_review`, `url` and `message`), and customers keep receiving the live email until the merchant publishes it. `review.url` opens Store Admin's Canvas view of the change next to the live email, where the merchant publishes or discards it: give the merchant that link when the change is ready. Saving again replaces your pending change; another tool's change of the same email waits on its own. When the merchant publishes, your change replaces the live email as it is then, so read the email again before a new change. To return to the platform's default, send the code of the type's starter (email-starters.list). Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/emails/{type}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Replace an email's subject, preview text and code. Send the complete `subject` and `code` (and `preview_text`, empty for none). The code is Vascula HTML: a whole email document, written like a web page, with the `brand` values (the store's logo, accent colour and typography from email-design.get) for its styles. `{% render 'header' %}`, `{% render 'items' %}`, `{% render 'order_details' %}`, `{% render 'tax_details' %}`, `{% render 'progress', stage: 'shipped' %}`, `{% render 'shipment' %}`, `{% render 'access_code' %}`, `{% render 'gift_card' %}`, `{% render 'product', item: product %}`, `{% render 'button', label: 'View your order', url: order.status_url %}` and `{% render 'footer' %}` add the library's parts; email-design.get lists each snippet with its `params`. Nothing is added to the code for you: what it prints is what is sent. A promotional email (`type_info.category` `promotional`) must print `{{ email.unsubscribe_url }}` (an `unsubscribe_missing` issue otherwise), and the newsletter confirmation must print `{{ newsletter.confirmation_url }}`. A text keeps its translations while its wording is unchanged. Subjects and code are Vascula, the template language of themes: `{{ order.number }}` prints a value, `{{ order.totals.total | money }}` filters it, `{% if order.note %}…{% endif %}` decides; an email reads only the values in its type's `data_schema` (email-types.list) and `brand`, and a value that may be empty takes `| default: \"…\"`. A save is checked like a send: code that does not compile or reads an unknown value is refused with MARKETING_TEMPLATE_INVALID and its `issues`, each with its `code`, `line`, `col` and `message`; warnings come back in the saved email's `issues`. Preview with emails.render before saving. Code can also name the store's files, products and collections with a quoted value: `{{ '\u003cfile id\u003e' | media_url }}` (a Media file's or Site Asset's address), `{% assign p = 'leg-warmers' | product %}`, `{% assign c = 'new-arrivals' | collection %}` and `{% assign items = 'new-arrivals' | collection_products: 4 %}` (cards, as marketing-campaigns.create describes); one the store does not have renders as nothing and is a warning `unknown_reference` with its line. Your save never reaches customers directly: it is your pending change of the email, returned with `review` (`id`, `status` `awaiting_review`, `url` and `message`), and customers keep receiving the live email until the merchant publishes it. `review.url` opens Store Admin's Canvas view of the change next to the live email, where the merchant publishes or discards it: give the merchant that link when the change is ready. Saving again replaces your pending change; another tool's change of the same email waits on its own. When the merchant publishes, your change replaces the live email as it is then, so read the email again before a new change. To return to the platform's default, send the code of the type's starter (email-starters.list). Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/emails/{type}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -46210,15 +46391,14 @@
     },
     "name": "get_email_translation_coverage",
     "scopes": [
-      "store:marketing:read",
-      "store:settings.languages:read"
+      "store:marketing:read"
     ]
   },
   {
     "api_key": "emails.translation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/emails/{type}/translations/{locale}",
-    "description": "Read every text of an email in one language. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.<fingerprint>`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Returns `fields`: one per text, with its `key`, `kind`, the `source` text, the translated `value` (empty when untranslated), its `status` (`translated`, `outdated` or `missing`), the `variables` the translation must keep, `max_length` and whether it is `multiline`. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible.",
+    "description": "Read every text of an email in one language. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.\u003cfingerprint\u003e`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Returns `fields`: one per text, with its `key`, `kind`, the `source` text, the translated `value` (empty when untranslated), its `status` (`translated`, `outdated` or `missing`), the `variables` the translation must keep, `max_length` and whether it is `multiline`. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -46241,15 +46421,14 @@
     },
     "name": "get_email_translation",
     "scopes": [
-      "store:marketing:read",
-      "store:settings.languages:read"
+      "store:marketing:read"
     ]
   },
   {
     "api_key": "emails.translation.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/emails/{type}/translations/{locale}",
-    "description": "Save translated texts of an email by key. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.<fingerprint>`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Send `values`, an object of text key to translated text, with the keys emails.translation.get returns; texts not sent keep their current translation. A translation must keep every value in the text's `variables` (`{{ order.number }}`) and stay within `max_length`. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Save translated texts of an email by key. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.\u003cfingerprint\u003e`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Send `values`, an object of text key to translated text, with the keys emails.translation.get returns; texts not sent keep their current translation. A translation must keep every value in the text's `variables` (`{{ order.number }}`) and stay within `max_length`. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -46281,15 +46460,14 @@
     },
     "name": "set_email_translation",
     "scopes": [
-      "store:marketing:write",
-      "store:settings.languages:write"
+      "store:marketing:write"
     ]
   },
   {
     "api_key": "emails.translation.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/emails/{type}/translations/{locale}",
-    "description": "Remove an email's translation in one language. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.<fingerprint>`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Afterwards the email goes out in the store's default language to customers who use this one. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Remove an email's translation in one language. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.\u003cfingerprint\u003e`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Afterwards the email goes out in the store's default language to customers who use this one. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -46316,8 +46494,7 @@
     },
     "name": "delete_email_translation",
     "scopes": [
-      "store:marketing:write",
-      "store:settings.languages:write"
+      "store:marketing:write"
     ]
   },
   {
@@ -46496,8 +46673,7 @@
     },
     "name": "get_message_template_translations",
     "scopes": [
-      "store:marketing:read",
-      "store:settings.languages:read"
+      "store:marketing:read"
     ]
   },
   {
@@ -46547,8 +46723,7 @@
     },
     "name": "set_message_template_translations",
     "scopes": [
-      "store:marketing:write",
-      "store:settings.languages:write"
+      "store:marketing:write"
     ]
   },
   {
@@ -46578,8 +46753,7 @@
     },
     "name": "get_message_template_translation",
     "scopes": [
-      "store:marketing:read",
-      "store:settings.languages:read"
+      "store:marketing:read"
     ]
   },
   {
@@ -46618,8 +46792,7 @@
     },
     "name": "set_message_template_translation",
     "scopes": [
-      "store:marketing:write",
-      "store:settings.languages:write"
+      "store:marketing:write"
     ]
   },
   {
@@ -47438,6 +47611,7 @@
     "api_key": "support.list_support_subjects",
     "api_method": "GET",
     "api_path": "/api/v1/support/subjects",
+    "connector": "store",
     "description": "List the apps (kind app) or themes (kind theme) installed on the store that the merchant can open a support case about, each with its developer, whether it can take a case (routable), how fast the developer usually replies, whether the developer takes cases from AI assistants (allow_mcp) and how many cases about it are open. `general` describes the Tringify topic for questions about apps or themes in general. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
@@ -47464,6 +47638,7 @@
     "api_key": "support.preview_support_case",
     "api_method": "POST",
     "api_path": "/api/v1/support/preview",
+    "connector": "store",
     "description": "Show exactly what a case about an installed app or theme shares with its developer: store name, plan, region and language, the app or theme version and install date, and (unless share_errors is false) its errors of the last 7 days. Show this to the merchant before create_support_case and pass its snapshot_hash there. Never includes customer data or email addresses. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
@@ -47499,6 +47674,7 @@
     "api_key": "support.create_support_case",
     "api_method": "POST",
     "api_path": "/api/v1/support/tickets",
+    "connector": "store",
     "description": "Open a support request about the store for the merchant. With about_kind and about_id it is a case for that app's or theme's developer (topic apps or themes is set for you); preview it first with preview_support_case, show the merchant what is shared and send only after they agree, passing snapshot_hash. Without about it goes to Tringify Support and needs a category (billing, account_access, store_setup, orders_payments, domains_email, apps, themes, bug_report or other). Refused with SUPPORT_FORBIDDEN (details.reason mcp_disabled) when the developer does not take cases from AI assistants: tell the merchant to open it in the Help Center instead. SUPPORT_CONFLICT too_many_open lists the open cases to follow up instead.",
     "input_schema": {
       "additionalProperties": false,
@@ -47551,7 +47727,8 @@
     "api_key": "support.list_support_cases",
     "api_method": "GET",
     "api_path": "/api/v1/support/tickets",
-    "description": "List the store's support requests the merchant can see (their own, and the team's when they hold Support): cases with app and theme developers (C-<n>) and requests to Tringify (T-<n>), each with display_status. Makes no changes.",
+    "connector": "store",
+    "description": "List the store's support requests the merchant can see (their own, and the team's when they hold Support): cases with app and theme developers (C-\u003cn\u003e) and requests to Tringify (T-\u003cn\u003e), each with display_status. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -47587,6 +47764,7 @@
     "api_key": "support.get_support_case",
     "api_method": "GET",
     "api_path": "/api/v1/support/tickets/{ticketId}",
+    "connector": "store",
     "description": "Read one support request or case with its replies, what was shared, whether the merchant can ask Tringify to step in (escalation.can_escalate) and whether it can be rated. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
@@ -47610,6 +47788,7 @@
     "api_key": "support.reply_support_case",
     "api_method": "POST",
     "api_path": "/api/v1/support/tickets/{ticketId}/messages",
+    "connector": "store",
     "description": "Add the merchant's reply to a support request or case (it reopens a waiting or recently solved one). Send only text the merchant approved. A closed case can't take replies (SUPPORT_READ_ONLY, reason closed): open a new case instead.",
     "input_schema": {
       "additionalProperties": false,
@@ -47640,6 +47819,7 @@
     "api_key": "support.solve_support_case",
     "api_method": "POST",
     "api_path": "/api/v1/support/tickets/{ticketId}/solve",
+    "connector": "store",
     "description": "Mark a support request or case solved when the merchant says it is resolved.",
     "input_schema": {
       "additionalProperties": false,
@@ -47663,6 +47843,7 @@
     "api_key": "support.escalate_support_case",
     "api_method": "POST",
     "api_path": "/api/v1/support/tickets/{ticketId}/escalate",
+    "connector": "store",
     "description": "Ask Tringify Support to step in on a case the developer has not answered for 3 business days. Once per case; only when get_support_case shows escalation.can_escalate (else SUPPORT_CONFLICT, reason not_available with available_at, or already_escalated). Ask the merchant first.",
     "input_schema": {
       "additionalProperties": false,
@@ -47691,6 +47872,7 @@
     "api_key": "support.rate_support_case",
     "api_method": "POST",
     "api_path": "/api/v1/support/tickets/{ticketId}/rate",
+    "connector": "store",
     "description": "Record the merchant's rating of the answer to a solved case: good or bad, with an optional comment the developer sees. Once per solve, within 30 days. Use only the merchant's own rating.",
     "input_schema": {
       "additionalProperties": false,
@@ -47726,7 +47908,8 @@
     "api_key": "support.list_dev_support_cases",
     "api_method": "GET",
     "api_path": "/api/v1/support/cases",
-    "description": "List the support cases merchants opened about the organization's apps and themes, newest change first, with counts of cases needing a reply, waiting for the merchant and with Tringify. Filter by status (needs_reply, waiting_for_merchant, with_tringify, solved, closed, active, all), about_kind/about_id, assignee (an account id, me or unassigned), store_id, search (subject, store name or C-<n>) or updated_since. Makes no changes.",
+    "connector": "developer",
+    "description": "List the support cases merchants opened about the organization's apps and themes, newest change first, with counts of cases needing a reply, waiting for the merchant and with Tringify. Filter by status (needs_reply, waiting_for_merchant, with_tringify, solved, closed, active, all), about_kind/about_id, assignee (an account id, me or unassigned), store_id, search (subject, store name or C-\u003cn\u003e) or updated_since. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -47790,6 +47973,7 @@
     "api_key": "support.get_dev_support_case",
     "api_method": "GET",
     "api_path": "/api/v1/support/cases/{caseId}",
+    "connector": "developer",
     "description": "Read one case: the merchant's messages (merchant by first name only), the organization's replies and internal notes, what the merchant shared (store, plan, region, version, recent errors), its status, assignee, the newest AI draft (ai_draft) and other cases from the same store. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
@@ -47813,7 +47997,8 @@
     "api_key": "support.reply_dev_support_case",
     "api_method": "POST",
     "api_path": "/api/v1/support/cases/{caseId}/messages",
-    "description": "Reply to the merchant on a case as the connected member (signed \"<member> · <organization>\"; emailed to the merchant). Set status_after solved to mark it solved with the reply. Send only text a person on the team approved.",
+    "connector": "developer",
+    "description": "Reply to the merchant on a case as the connected member (signed \"\u003cmember\u003e · \u003corganization\u003e\"; emailed to the merchant). Set status_after solved to mark it solved with the reply. Send only text a person on the team approved.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -47853,6 +48038,7 @@
     "api_key": "support.add_dev_support_note",
     "api_method": "POST",
     "api_path": "/api/v1/support/cases/{caseId}/notes",
+    "connector": "developer",
     "description": "Add an internal note to a case. Only the organization's team and Tringify Support see notes; the merchant never does.",
     "input_schema": {
       "additionalProperties": false,
@@ -47883,6 +48069,7 @@
     "api_key": "support.set_dev_support_case_status",
     "api_method": "POST",
     "api_path": "/api/v1/support/cases/{caseId}/status",
+    "connector": "developer",
     "description": "Mark a case solved, or reopen (open) one solved in the last 7 days. A closed case stays closed.",
     "input_schema": {
       "additionalProperties": false,
@@ -47914,6 +48101,7 @@
     "api_key": "support.assign_dev_support_case",
     "api_method": "POST",
     "api_path": "/api/v1/support/cases/{caseId}/assign",
+    "connector": "developer",
     "description": "Assign a case to a member of the organization who can see Support (account_id, or me for the connected member), or unassign it with account_id null. The assignee is notified.",
     "input_schema": {
       "additionalProperties": false,
@@ -47945,6 +48133,7 @@
     "api_key": "support.draft_dev_support_reply",
     "api_method": "POST",
     "api_path": "/api/v1/support/cases/{caseId}/ai-draft",
+    "connector": "developer",
     "description": "Ask for an AI draft of a reply to the case, written from the thread, what was shared, the organization's saved replies and the listing. It is never sent by itself: read it from get_dev_support_case (ai_draft, poll until status is ready), let a person edit it and send it with reply_dev_support_case and its ai_draft_id. Limited per case and per day.",
     "input_schema": {
       "additionalProperties": false,

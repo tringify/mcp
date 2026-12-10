@@ -1,5 +1,10 @@
 # Changelog
 
+## Consent banner and general settings tools — 10 December 2026
+
+- Added `get_consent_banner`, `get_consent_banner_limits` and `update_consent_banner` (`store:settings.compliance:read` / `write`): read and replace the store-wide consent banner, whether it is on, `show_to` (`all` or `selected_countries`) and `countries`. `get_consent_banner` also reports whether the privacy and cookie policies are published with content, which turning the banner on requires. Send `expected_revision` to refuse a change made in between.
+- Listed `get_general_settings`, `get_general_settings_limits` and `update_general_settings` (`store:settings.general:read` / `write`) in the tool inventory.
+
 ## Email history search — 9 December 2026
 
 - `list_email_history` and `get_email_statistics` take `search`: part of the recipient address or the subject, any case.
