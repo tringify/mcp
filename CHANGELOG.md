@@ -1,17 +1,15 @@
 # Changelog
 
-<<<<<<< Updated upstream
+## AI Studio and Product Studio removed — 11 December 2026
+
+- Removed the 12 AI Studio tools (`get_ai_studio_limits`, `scan_ai_studio_seo` and the `*_ai_studio_job*` tools) and the 15 Product Studio tools (`get_product_studio_contract` and the `*_product_studio_*` blueprint, design and job tools). Both features are gone; the other AI tools (image generation and edits, product shots, alt text, translations) are unchanged.
+- File type `product_studio_design` no longer exists.
+
 ## Headless storefront tools — 11 December 2026
 
 - Added `list_headless_storefronts`, `get_headless_storefront`, `create_headless_storefront`, `update_headless_storefront` and `delete_headless_storefront` (`store:online_store.storefronts:read` / `write`): the store's headless storefronts, each its own sales channel, with their allowed origins and keys.
 - Added `create_headless_key` and `revoke_headless_key`: a storefront key (`kind: public`, `tfpk_`) for browser and app code, or a server key (`kind: private`, `tfsk_`), whose token is returned only once. A revoked key is refused within about 10 seconds.
 - Added `get_headless_key_usage`: each key's requests per day over 7, 30 or 90 days, on the store's calendar days.
-=======
-## AI Studio and Product Studio removed — 11 December 2026
-
-- Removed the 12 AI Studio tools (`get_ai_studio_limits`, `scan_ai_studio_seo` and the `*_ai_studio_job*` tools) and the 15 Product Studio tools (`get_product_studio_contract` and the `*_product_studio_*` blueprint, design and job tools). Both features are gone; the other AI tools (image generation and edits, product shots, alt text, translations) are unchanged.
-- File type `product_studio_design` no longer exists.
->>>>>>> Stashed changes
 
 ## Consent banner and general settings tools — 10 December 2026
 
