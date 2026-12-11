@@ -1396,20 +1396,6 @@ Read and answer the store's customer messages: email (including contact-form mes
 | `get_inbox_bulk_operations` | `GET /api/2025-01/inbox/bulk-operations/{operation_id}` | store:customers:read |
 | `cancel_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations/{operation_id}/cancel` | store:customers:write |
 
-## AI Studio
-
-SEO and product descriptions written by AI as background jobs: scan, estimate, write a sample, write the rest, review old and new values, apply in batches and undo. Spending tools take `max_credits` and an idempotency key. A job covers only the resource types the connection may write: products (products, collections, categories, brands, vendors and list pages), pages, blog posts and files (image alt text).
-
-| Tool | Store API operation | Required access |
-| --- | --- | --- |
-
-## Product Studio
-
-Turn artwork into products. A design is a private print-ready file (`print_file_id`): it has no public URL, and an app reads it with `get_file` for a short-lived download link. A blueprint is a reusable recipe: product type, options with prices, SKU pattern, stock, mockup templates, text style and print settings. A job generates designs, or turns designs, prompts or CSV rows into products with template mockups (free), optional AI lifestyle photos and text written from the mockup and the blueprint. Read `get_product_studio_contract` for every option, limit and price. Starting a job spends AI credits: estimate it, show the merchant the cost and pass it as `max_credits` with an idempotency key.
-
-| Tool | Store API operation | Required access |
-| --- | --- | --- |
-
 ## Content Studio posts
 
 Plan and publish posts to the store's Instagram account and Facebook Page (`instagram`, `facebook_page`). A post takes a caption and up to 20 photos and videos from the Content Studio file library (`library: "content_assets"`); several make a carousel on Instagram and a multi-photo post on Facebook. `get_social_posts_limits` and `channels_social_posts` return each channel's rules and the channels a post can go to; `validate_social_posts` checks a post against them without saving it. `create_social_posts` saves a draft, schedules a post (`scheduled_at`) or publishes it now; `publish_social_posts` publishes a draft, scheduled or failed post straight away, and `cancel_social_posts` stops a scheduled one. Publishing posts publicly on the merchant's accounts: confirm the caption, media, channels and time with the merchant first.
