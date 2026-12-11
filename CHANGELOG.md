@@ -1,5 +1,11 @@
 # Changelog
 
+## Headless storefront tools — 11 December 2026
+
+- Added `list_headless_storefronts`, `get_headless_storefront`, `create_headless_storefront`, `update_headless_storefront` and `delete_headless_storefront` (`store:online_store.storefronts:read` / `write`): the store's headless storefronts, each its own sales channel, with their allowed origins and keys.
+- Added `create_headless_key` and `revoke_headless_key`: a storefront key (`kind: public`, `tfpk_`) for browser and app code, or a server key (`kind: private`, `tfsk_`), whose token is returned only once. A revoked key is refused within about 10 seconds.
+- Added `get_headless_key_usage`: each key's requests per day over 7, 30 or 90 days, on the store's calendar days.
+
 ## Consent banner and general settings tools — 10 December 2026
 
 - Added `get_consent_banner`, `get_consent_banner_limits` and `update_consent_banner` (`store:settings.compliance:read` / `write`): read and replace the store-wide consent banner, whether it is on, `show_to` (`all` or `selected_countries`) and `countries`. `get_consent_banner` also reports whether the privacy and cookie policies are published with content, which turning the banner on requires. Send `expected_revision` to refuse a change made in between.

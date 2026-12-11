@@ -927,6 +927,21 @@ Pixel tools manage a storefront's custom pixels and the merchant's switch for ea
 | `update_store_font` | `PATCH /api/2025-01/fonts/{fontId}` | store:online_store.storefronts:write |
 | `delete_store_font` | `DELETE /api/2025-01/fonts/{fontId}` | store:online_store.storefronts:write |
 
+## Online Store: headless storefronts
+
+Headless tools manage the store's headless storefronts (each its own sales channel) and their shopper API keys, with the storefront permissions. `create_headless_key` with `kind: private` returns a server key once: give it to the merchant then; lists show a storefront key's token and never a server key's. Revoking a key, or deleting its storefront, refuses it within about 10 seconds. Deleting a headless storefront revokes all its keys and removes its sales channel at once and can't be undone: confirm with the merchant first. Usage is per key, on the store's calendar days, over 7, 30 or 90 days.
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
+| `list_headless_storefronts` | `GET /api/2025-01/headless-storefronts` | store:online_store.storefronts:read |
+| `get_headless_storefront` | `GET /api/2025-01/headless-storefronts/{headlessId}` | store:online_store.storefronts:read |
+| `create_headless_storefront` | `POST /api/2025-01/headless-storefronts` | store:online_store.storefronts:write |
+| `update_headless_storefront` | `PATCH /api/2025-01/headless-storefronts/{headlessId}` | store:online_store.storefronts:write |
+| `delete_headless_storefront` | `DELETE /api/2025-01/headless-storefronts/{headlessId}` | store:online_store.storefronts:write |
+| `create_headless_key` | `POST /api/2025-01/headless-storefronts/{headlessId}/keys` | store:online_store.storefronts:write |
+| `revoke_headless_key` | `POST /api/2025-01/headless-storefronts/{headlessId}/keys/{keyId}/revoke` | store:online_store.storefronts:write |
+| `get_headless_key_usage` | `GET /api/2025-01/headless-storefronts/{headlessId}/usage` | store:online_store.storefronts:read |
+
 ## Online Store: preferences, redirects, search, recommendations and messages
 
 | Tool | Store API operation | Required access |
