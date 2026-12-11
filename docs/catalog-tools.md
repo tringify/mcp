@@ -1402,18 +1402,6 @@ SEO and product descriptions written by AI as background jobs: scan, estimate, w
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
-| `get_ai_studio_limits` | `GET /api/2025-01/ai-studio/limits` | store:ai.image_generation:write, store:products:read |
-| `scan_ai_studio_seo` | `GET /api/2025-01/ai-studio/seo/scan` | store:ai.image_generation:write, store:products:read |
-| `estimate_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/estimate` | store:ai.image_generation:write, store:products:write |
-| `create_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs` | store:ai.image_generation:write, store:products:write |
-| `list_ai_studio_jobs` | `GET /api/2025-01/ai-studio/jobs` | store:ai.image_generation:write, store:products:read |
-| `get_ai_studio_job` | `GET /api/2025-01/ai-studio/jobs/{id}` | store:ai.image_generation:write, store:products:read |
-| `list_ai_studio_job_items` | `GET /api/2025-01/ai-studio/jobs/{id}/items` | store:ai.image_generation:write, store:products:read |
-| `update_ai_studio_job_items` | `POST /api/2025-01/ai-studio/jobs/{id}/items` | store:ai.image_generation:write, store:products:write |
-| `generate_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/generate` | store:ai.image_generation:write, store:products:write |
-| `apply_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/apply` | store:ai.image_generation:write, store:products:write |
-| `undo_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/undo` | store:ai.image_generation:write, store:products:write |
-| `cancel_ai_studio_job` | `POST /api/2025-01/ai-studio/jobs/{id}/cancel` | store:ai.image_generation:write, store:products:write |
 
 ## Product Studio
 
@@ -1421,21 +1409,6 @@ Turn artwork into products. A design is a private print-ready file (`print_file_
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
-| `get_product_studio_contract` | `GET /api/2025-01/product-studio/contract` | store:products:read |
-| `list_product_studio_blueprints` | `GET /api/2025-01/product-studio/blueprints` | store:products:read |
-| `get_product_studio_blueprint` | `GET /api/2025-01/product-studio/blueprints/{blueprintId}` | store:products:read |
-| `create_product_studio_blueprint` | `POST /api/2025-01/product-studio/blueprints` | store:products:write |
-| `update_product_studio_blueprint` | `PUT /api/2025-01/product-studio/blueprints/{blueprintId}` | store:products:write |
-| `delete_product_studio_blueprint` | `DELETE /api/2025-01/product-studio/blueprints/{blueprintId}` | store:products:write |
-| `list_product_studio_designs` | `GET /api/2025-01/product-studio/designs` | store:products:read |
-| `get_product_studio_design` | `GET /api/2025-01/product-studio/designs/{designId}` | store:products:read |
-| `add_product_studio_designs` | `POST /api/2025-01/product-studio/designs` | store:products:write |
-| `delete_product_studio_design` | `DELETE /api/2025-01/product-studio/designs/{designId}` | store:products:write |
-| `estimate_product_studio_job` | `POST /api/2025-01/product-studio/jobs/estimate` | store:products:read |
-| `create_product_studio_job` | `POST /api/2025-01/product-studio/jobs` | store:ai.image_generation:write, store:products:write |
-| `list_product_studio_jobs` | `GET /api/2025-01/product-studio/jobs` | store:products:read |
-| `get_product_studio_job` | `GET /api/2025-01/product-studio/jobs/{jobId}` | store:products:read |
-| `cancel_product_studio_job` | `POST /api/2025-01/product-studio/jobs/{jobId}/cancel` | store:products:write |
 
 ## Content Studio posts
 
