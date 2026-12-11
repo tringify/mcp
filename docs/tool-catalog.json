@@ -17230,6 +17230,10 @@
           "description": "Positive product ID. Return orders containing this product, including any of its variants.",
           "type": "integer"
         },
+        "repeat_customer": {
+          "description": "Set true to return orders whose customer placed at least one earlier order that counts as a sale (paid, or cash on delivery once placed; not cancelled, not a test order), or false to return first orders and orders without a customer.",
+          "type": "boolean"
+        },
         "search": {
           "description": "Search order ID, order number, external order ID, customer first/last name, full name, email or phone; at most 200 characters. Literal substring matching; SQL wildcard characters are treated literally. A search of at least 6 characters without spaces also finds the order whose payment reference equals it exactly, ignoring case: the payment provider's payment or transaction ID, the payment attempt's reference, or a refund ID.",
           "type": "string"

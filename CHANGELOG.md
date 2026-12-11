@@ -1,5 +1,10 @@
 # Changelog
 
+## Repeat customer on orders — 11 December 2026
+
+- Orders carry `repeat_customer`: true when the order's customer placed an earlier order that counts as a sale (paid, or cash on delivery once placed; not cancelled, not a test order). A checkout left unpaid never counts.
+- `list_orders` takes `repeat_customer` (`true` or `false`) to list only repeat customers' orders, or the rest.
+
 ## AI Studio and Product Studio removed — 11 December 2026
 
 - Removed the 12 AI Studio tools (`get_ai_studio_limits`, `scan_ai_studio_seo` and the `*_ai_studio_job*` tools) and the 15 Product Studio tools (`get_product_studio_contract` and the `*_product_studio_*` blueprint, design and job tools). Both features are gone; the other AI tools (image generation and edits, product shots, alt text, translations) are unchanged.
