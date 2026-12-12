@@ -19271,7 +19271,7 @@
     "api_key": "orders.settings.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/orders/settings",
-    "description": "Read the store's order settings. Returns how order numbers are built: `#`, then `order_number_prefix`, the number and `order_number_suffix`, with `order_number_preview`, the next number as it will look, and `next_order_number`; the automatic archive windows; `cod_paid_on_delivered` (a cash-on-delivery order is marked paid when its delivery is recorded); `pickup_code_required` (marking a pickup collected asks for the customer's pickup code); the unpaid auto-cancel window, store-wide and per payment app; and `checkout_inventory_hold_minutes` (how long checkout holds stock for a shopper). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/settings. Only the connected store is accessible.",
+    "description": "Read the store's order settings. Returns how order numbers are built: `#`, then `order_number_prefix`, the number and `order_number_suffix`, with `order_number_preview`, the next number as it will look, and `next_order_number`; the automatic archive windows; `cod_paid_on_delivered` (a cash-on-delivery order is marked paid when its delivery is recorded); `pickup_code_required` (marking a pickup collected asks for the customer's pickup code); and the unpaid auto-cancel window, store-wide and per payment app. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/settings. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -19299,13 +19299,6 @@
         },
         "auto_archive_refunded_days": {
           "description": "Archive orders refunded in full: `0` at once, or this many days after the last refund; `null` for never. An order that comes back to Active is not archived automatically again.",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "checkout_inventory_hold_minutes": {
-          "description": "Minutes checkout holds stock for a shopper.",
           "type": [
             "integer",
             "null"
@@ -19372,7 +19365,7 @@
     "api_key": "orders.settings.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/orders/settings/limits",
-    "description": "Read the allowed values for order settings. Returns the ranges Update order settings checks: prefix and suffix lengths, the order number range, the archive window in days, the unpaid auto-cancel window in hours, the cash-on-delivery confirmation window in hours, and the checkout stock hold in minutes. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/settings/limits. Only the connected store is accessible.",
+    "description": "Read the allowed values for order settings. Returns the ranges Update order settings checks: prefix and suffix lengths, the order number range, the archive window in days, and the unpaid auto-cancel window in hours. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/settings/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
