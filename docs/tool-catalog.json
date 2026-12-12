@@ -21012,14 +21012,7 @@
       "additionalProperties": false,
       "properties": {
         "allow_exchanges": {
-          "description": "Customers can ask for an exchange.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "allow_original_payment": {
-          "description": "Returns can be refunded to the original payment.",
+          "description": "Customers can ask for another variant of the same product at the same price or lower.",
           "type": [
             "boolean",
             "null"
@@ -21039,13 +21032,6 @@
             "null"
           ]
         },
-        "allow_store_credit": {
-          "description": "Returns can be refunded as Store Credit.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
         "default_restock": {
           "description": "Returned units go back on hand by default.",
           "type": [
@@ -21055,6 +21041,13 @@
         },
         "enabled": {
           "description": "Customers can ask for returns on the Returns portal.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "refund_to": {
+          "description": "Where refunds go: original_payment, store_credit or customer_choice.",
           "type": [
             "boolean",
             "null"
@@ -21075,7 +21068,7 @@
           ]
         },
         "window_days": {
-          "description": "Days after the order is placed that customers can ask, 1 to 365.",
+          "description": "Days after an item is delivered or collected that customers can ask, 1 to 365.",
           "type": [
             "integer",
             "null"
@@ -21194,7 +21187,7 @@
           "type": "string"
         },
         "items": {
-          "description": "Order lines and quantities to return, each at most the line's quantity, with an optional reason. An exchange line can add exchange_product_id, exchange_variant_id, exchange_sku, exchange_title and exchange_unit_price.",
+          "description": "Order lines and quantities to return, each at most the line's quantity, with an optional reason. An exchange line names exchange_variant_id, another variant of the line's product (exchange_product_id, when sent, must be that product); without it the same item is sent again.",
           "items": {
             "type": "object"
           },
@@ -21222,14 +21215,14 @@
           ]
         },
         "refund_method": {
-          "description": "How the return is refunded when it closes: original_payment, store_credit, manual or none. It must be one of the order's available refund destinations (`refund_destinations` on the order). Omitted, none for an exchange, else the first of original_payment and store_credit that the rules allow and the order can be refunded to, else manual.",
+          "description": "How the return is refunded when it closes: original_payment, store_credit, manual or none. It must be one of the order's available refund destinations (`refund_destinations` on the order). Omitted, none for an exchange at the same price, else original_payment (store_credit when refund_to is store_credit) when the order can be refunded there, else manual.",
           "type": [
             "string",
             "null"
           ]
         },
         "requested_by": {
-          "description": "merchant (default) or customer. A customer's request follows the return rules: they must be enabled and the order within window_days, an exchange needs allow_exchanges, and the order's channel must allow returns.",
+          "description": "merchant (default) or customer. A customer's request follows the return rules: they must be enabled, each item within window_days of its delivery or collection, an exchange needs allow_exchanges, refund_method must be one refund_to offers, and the order's channel must allow returns.",
           "type": [
             "string",
             "null"
@@ -21270,7 +21263,7 @@
           ]
         },
         "items": {
-          "description": "Order lines and quantities to return, each at most the line's quantity, with an optional reason. An exchange line can add exchange_product_id, exchange_variant_id, exchange_sku, exchange_title and exchange_unit_price.",
+          "description": "Order lines and quantities to return, each at most the line's quantity, with an optional reason. An exchange line names exchange_variant_id, another variant of the line's product (exchange_product_id, when sent, must be that product); without it the same item is sent again.",
           "items": {
             "type": "object"
           },
@@ -21302,14 +21295,14 @@
           ]
         },
         "refund_method": {
-          "description": "How the return is refunded when it closes: original_payment, store_credit, manual or none. It must be one of the order's available refund destinations (`refund_destinations` on the order). Omitted, none for an exchange, else the first of original_payment and store_credit that the rules allow and the order can be refunded to, else manual.",
+          "description": "How the return is refunded when it closes: original_payment, store_credit, manual or none. It must be one of the order's available refund destinations (`refund_destinations` on the order). Omitted, none for an exchange at the same price, else original_payment (store_credit when refund_to is store_credit) when the order can be refunded there, else manual.",
           "type": [
             "string",
             "null"
           ]
         },
         "requested_by": {
-          "description": "merchant (default) or customer. A customer's request follows the return rules: they must be enabled and the order within window_days, an exchange needs allow_exchanges, and the order's channel must allow returns.",
+          "description": "merchant (default) or customer. A customer's request follows the return rules: they must be enabled, each item within window_days of its delivery or collection, an exchange needs allow_exchanges, refund_method must be one refund_to offers, and the order's channel must allow returns.",
           "type": [
             "string",
             "null"
@@ -21529,13 +21522,6 @@
           "description": "Return id.",
           "minLength": 1,
           "type": "string"
-        },
-        "price_difference_collected": {
-          "description": "For an exchange with a positive price_difference: the customer paid it.",
-          "type": [
-            "boolean",
-            "null"
-          ]
         },
         "refund_method": {
           "description": "original_payment, store_credit, manual or none; it must be one of the order's available refund destinations (`refund_destinations` on the order). Omitted, the return's refund_method.",
