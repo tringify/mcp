@@ -21032,15 +21032,15 @@
             "null"
           ]
         },
-        "default_restock": {
-          "description": "Returned units go back on hand by default.",
+        "allow_returns": {
+          "description": "Customers can ask to send items back for a refund on the Returns portal.",
           "type": [
             "boolean",
             "null"
           ]
         },
-        "enabled": {
-          "description": "Customers can ask for returns on the Returns portal.",
+        "default_restock": {
+          "description": "Returned units go back on hand by default.",
           "type": [
             "boolean",
             "null"
