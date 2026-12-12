@@ -21018,20 +21018,6 @@
             "null"
           ]
         },
-        "allow_pickup": {
-          "description": "Returns can be collected by the shipping app's courier (pickup) when the app that delivered the order arranges pickups.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "allow_return_label": {
-          "description": "Returns can use the shipping app's prepaid return label (return_label) when the app that delivered the order issues them.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
         "allow_returns": {
           "description": "Customers can ask to send items back for a refund on the Returns portal.",
           "type": [
@@ -21039,38 +21025,17 @@
             "null"
           ]
         },
-        "default_restock": {
-          "description": "Returned units go back on hand by default.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "refund_to": {
-          "description": "Where refunds go: original_payment, store_credit or customer_choice.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "require_approval": {
-          "description": "Customers' requests wait for the merchant's approval.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "return_address": {
-          "description": "Where customers send self-shipped returns, in the store address shape: first_name, last_name, company, address1, address2, district, city, province_code, postal_code, country_code and phone. It is checked against its country's address rules like every other address (required fields, province, postal code, phone). Omitted, the saved address stays; null clears it.",
+        "exchanges": {
+          "description": "The exchanges rules, the same fields as returns, changed only while allow_exchanges is on (after this request).",
           "type": [
             "object",
             "null"
           ]
         },
-        "window_days": {
-          "description": "Days after an item is delivered or collected that customers can ask, 1 to 365.",
+        "returns": {
+          "description": "The returns rules, changed only while allow_returns is on (after this request): window_days (1 to 365), require_approval, allow_pickup, allow_return_label, default_restock, refund_to (original_payment, store_credit or customer_choice) and address (the store address shape; null clears it). Fields left out keep their values.",
           "type": [
-            "integer",
+            "object",
             "null"
           ]
         }
