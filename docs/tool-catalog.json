@@ -44730,6 +44730,13 @@
         "length": {
           "description": "Outside length, greater than zero, at most `dimension_max` for the unit and `decimal_places` decimals."
         },
+        "max_items": {
+          "description": "How many units one box holds, 1 to `max_items_max`. Leave it out (or null) when one box holds any number. A shipment needs as many boxes as its units fill.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "name": {
           "description": "Name, unique in the store, up to `name_max_length` characters.",
           "type": "string"
@@ -44790,6 +44797,13 @@
         },
         "length": {
           "description": "Outside length, greater than zero, at most `dimension_max` for the unit and `decimal_places` decimals."
+        },
+        "max_items": {
+          "description": "How many units one box holds, 1 to `max_items_max`. Leave it out (or null) when one box holds any number. A shipment needs as many boxes as its units fill.",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "name": {
           "description": "Name, unique in the store, up to `name_max_length` characters.",
