@@ -44673,6 +44673,305 @@
     ]
   },
   {
+    "api_key": "locations.package_profiles.limits",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/locations/package-profiles/limits",
+    "description": "Read the units and limits package profiles and rules accept. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/locations/package-profiles/limits. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_package_profile_limits",
+    "scopes": [
+      "store:locations:read"
+    ]
+  },
+  {
+    "api_key": "locations.package_profiles.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/locations/package-profiles",
+    "description": "List the store's package profiles. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/locations/package-profiles. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "list_package_profiles",
+    "scopes": [
+      "store:locations:read"
+    ]
+  },
+  {
+    "api_key": "locations.package_profiles.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/locations/package-profiles",
+    "description": "Add a package profile. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/locations/package-profiles. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension_unit": {
+          "description": "One of `dimension_units`.",
+          "type": "string"
+        },
+        "empty_weight": {
+          "description": "Weight of the empty package, 0 to `weight_max` for the unit."
+        },
+        "height": {
+          "description": "Outside height, as length."
+        },
+        "is_default": {
+          "description": "Make this the default package. The first profile always becomes the default; the default can only be changed by making another profile the default.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "length": {
+          "description": "Outside length, greater than zero, at most `dimension_max` for the unit and `decimal_places` decimals."
+        },
+        "name": {
+          "description": "Name, unique in the store, up to `name_max_length` characters.",
+          "type": "string"
+        },
+        "weight_unit": {
+          "description": "One of `weight_units`.",
+          "type": "string"
+        },
+        "width": {
+          "description": "Outside width, as length."
+        }
+      },
+      "required": [
+        "name",
+        "length",
+        "width",
+        "height",
+        "dimension_unit",
+        "empty_weight",
+        "weight_unit"
+      ],
+      "type": "object"
+    },
+    "name": "create_package_profile",
+    "scopes": [
+      "store:locations:write"
+    ]
+  },
+  {
+    "api_key": "locations.package_profiles.update",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/locations/package-profiles/{id}",
+    "description": "Change a package profile. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/locations/package-profiles/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension_unit": {
+          "description": "One of `dimension_units`.",
+          "type": "string"
+        },
+        "empty_weight": {
+          "description": "Weight of the empty package, 0 to `weight_max` for the unit."
+        },
+        "height": {
+          "description": "Outside height, as length."
+        },
+        "id": {
+          "description": "Package profile id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "is_default": {
+          "description": "Make this the default package. The first profile always becomes the default; the default can only be changed by making another profile the default.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "length": {
+          "description": "Outside length, greater than zero, at most `dimension_max` for the unit and `decimal_places` decimals."
+        },
+        "name": {
+          "description": "Name, unique in the store, up to `name_max_length` characters.",
+          "type": "string"
+        },
+        "weight_unit": {
+          "description": "One of `weight_units`.",
+          "type": "string"
+        },
+        "width": {
+          "description": "Outside width, as length."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "length",
+        "width",
+        "height",
+        "dimension_unit",
+        "empty_weight",
+        "weight_unit"
+      ],
+      "type": "object"
+    },
+    "name": "update_package_profile",
+    "scopes": [
+      "store:locations:write"
+    ]
+  },
+  {
+    "api_key": "locations.package_profiles.delete",
+    "api_method": "DELETE",
+    "api_path": "/api/2025-01/locations/package-profiles/{id}",
+    "description": "Remove a package profile. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/locations/package-profiles/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Package profile id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "delete_package_profile",
+    "scopes": [
+      "store:locations:write"
+    ]
+  },
+  {
+    "api_key": "locations.package_rules.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/locations/package-rules",
+    "description": "List which collections ship in which package. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/locations/package-rules. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "list_package_rules",
+    "scopes": [
+      "store:locations:read"
+    ]
+  },
+  {
+    "api_key": "locations.package_rules.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/locations/package-rules",
+    "description": "Give a collection's products a package. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/locations/package-rules. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "collection_id": {
+          "description": "The collection whose products use the package. A collection can have one rule.",
+          "type": "string"
+        },
+        "package_profile_id": {
+          "description": "The package profile they use.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "collection_id",
+        "package_profile_id"
+      ],
+      "type": "object"
+    },
+    "name": "create_package_rule",
+    "scopes": [
+      "store:locations:write"
+    ]
+  },
+  {
+    "api_key": "locations.package_rules.update",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/locations/package-rules/{id}",
+    "description": "Change a rule's collection or package. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/locations/package-rules/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "collection_id": {
+          "description": "The collection whose products use the package. A collection can have one rule.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Rule id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "package_profile_id": {
+          "description": "The package profile they use.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "collection_id",
+        "package_profile_id"
+      ],
+      "type": "object"
+    },
+    "name": "update_package_rule",
+    "scopes": [
+      "store:locations:write"
+    ]
+  },
+  {
+    "api_key": "locations.package_rules.reorder",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/locations/package-rules/reorder",
+    "description": "Set the order rules are read in. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/locations/package-rules/reorder. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "description": "Every rule id, in the new order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "type": "object"
+    },
+    "name": "reorder_package_rules",
+    "scopes": [
+      "store:locations:write"
+    ]
+  },
+  {
+    "api_key": "locations.package_rules.delete",
+    "api_method": "DELETE",
+    "api_path": "/api/2025-01/locations/package-rules/{id}",
+    "description": "Remove a rule. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/locations/package-rules/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Rule id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "delete_package_rule",
+    "scopes": [
+      "store:locations:write"
+    ]
+  },
+  {
     "api_key": "imports.types.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/imports/types",
