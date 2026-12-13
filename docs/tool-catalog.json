@@ -19405,6 +19405,61 @@
     ]
   },
   {
+    "api_key": "customer-notifications.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/customer-notifications",
+    "description": "Read the order-event notification matrix. Each row separates Email from Message. Message is one toggle for the event; its exact SMS/WhatsApp delivery comes from message-channels and the response reports effective provider-ready channels in effective_message_channels, and effective_message_channel_labels names them in the same order. Every row carries `type_info` for the notification the event sends. Reads require both Orders and Marketing visibility. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/customer-notifications. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "list_customer_notifications",
+    "scopes": [
+      "store:orders:read",
+      "store:marketing:read"
+    ]
+  },
+  {
+    "api_key": "customer-notifications.update",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/customer-notifications/{event}",
+    "description": "Set Email and Message delivery for one order event. Send at least one of email_enabled or message_enabled. An omitted field keeps its current value, so independent channel updates do not overwrite each other. Enabling Message requires at least one selected, provider-ready channel; disabling remains allowed if a provider becomes unavailable. Writes require both Orders and Marketing authority. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/customer-notifications/{event}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "email_enabled": {
+          "description": "Whether this event sends its configured email.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "event": {
+          "description": "The row's event key, as customer-notifications.list returns it (for example order_updated or fulfillment_shipped).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "message_enabled": {
+          "description": "Whether this event uses its effective selected SMS/WhatsApp channels.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "event"
+      ],
+      "type": "object"
+    },
+    "name": "update_customer_notification",
+    "scopes": [
+      "store:orders:write",
+      "store:marketing:write"
+    ]
+  },
+  {
     "api_key": "orders.metafields.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/orders/{orderId}/metafields/{namespace}/{key}",
