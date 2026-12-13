@@ -20612,7 +20612,7 @@
           "type": "string"
         },
         "method": {
-          "description": "original_payment or store_credit. Omitted, Returned shipments settings decide (customer_choice refunds the original payment).",
+          "description": "original_payment or store_credit. Omitted, the store's refund destination (Returned shipments settings `refund_method`).",
           "type": [
             "string",
             "null"
@@ -20820,7 +20820,7 @@
     "api_key": "returned-shipments.settings.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/returned-shipments/settings",
-    "description": "Read how returned, lost, damaged and destroyed shipments are decided. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/returned-shipments/settings. Only the connected store is accessible.",
+    "description": "Read what happens to returned, lost, damaged and destroyed shipments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/returned-shipments/settings. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -20835,26 +20835,33 @@
     "api_key": "returned-shipments.settings.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/returned-shipments/settings",
-    "description": "Change how returned, lost, damaged and destroyed shipments are decided. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/returned-shipments/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Change what happens to returned, lost, damaged and destroyed shipments. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/returned-shipments/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
-        "customer_answers": {
-          "description": "The customer of a prepaid order can choose on the Returned shipment and Undelivered portals.",
+        "mode": {
+          "description": "merchant, refund or customer.",
           "type": [
-            "boolean",
+            "string",
+            "null"
+          ]
+        },
+        "no_answer": {
+          "description": "With mode customer, when the customer doesn't choose in time: merchant or refund.",
+          "type": [
+            "string",
             "null"
           ]
         },
         "decision_hours": {
-          "description": "Hours a prepaid order's customer has to choose, from limits.decision_hours_min to limits.decision_hours_max.",
+          "description": "Hours the customer has to choose, from limits.decision_hours_min to limits.decision_hours_max.",
           "type": [
             "integer",
             "null"
           ]
         },
-        "default_action": {
-          "description": "hold or refund.",
+        "refund_method": {
+          "description": "Where every refund of a returned shipment goes: original_payment or store_credit.",
           "type": [
             "string",
             "null"
@@ -20862,20 +20869,6 @@
         },
         "keep_shipping": {
           "description": "Keep the order's shipping charge out of a refund.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "refund_method": {
-          "description": "original_payment, store_credit or customer_choice.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "reship_enabled": {
-          "description": "Offer the customer sending it again.",
           "type": [
             "boolean",
             "null"
@@ -20892,44 +20885,6 @@
       "type": "object"
     },
     "name": "update_returned_shipment_settings",
-    "scopes": [
-      "store:orders:write"
-    ]
-  },
-  {
-    "api_key": "undelivered-shipments.settings.get",
-    "api_method": "GET",
-    "api_path": "/api/2025-01/undelivered-shipments/settings",
-    "description": "Read what happens when an order is closed as undelivered. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/undelivered-shipments/settings. Only the connected store is accessible.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {},
-      "type": "object"
-    },
-    "name": "get_undelivered_shipment_settings",
-    "scopes": [
-      "store:orders:read"
-    ]
-  },
-  {
-    "api_key": "undelivered-shipments.settings.update",
-    "api_method": "PUT",
-    "api_path": "/api/2025-01/undelivered-shipments/settings",
-    "description": "Change what happens when an order is closed as undelivered. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/undelivered-shipments/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "restock": {
-          "description": "Put the returned units back on hand when an order is closed as undelivered.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        }
-      },
-      "type": "object"
-    },
-    "name": "update_undelivered_shipment_settings",
     "scopes": [
       "store:orders:write"
     ]
@@ -21061,7 +21016,7 @@
           "type": "string"
         },
         "method": {
-          "description": "With refund, when the store lets customers choose: original_payment or store_credit.",
+          "description": "With refund: the store's refund destination (original_payment or store_credit). Omitted, that destination.",
           "type": [
             "string",
             "null"

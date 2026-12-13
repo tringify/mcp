@@ -1,5 +1,11 @@
 # Changelog
 
+## Returned shipment settings simplified — 13 December 2026
+
+- `update_returned_shipment_settings` takes `mode` (`merchant`: shipments wait for you; `refund`: refunded automatically; `customer`: the customer chooses to have it sent again or refunded), `no_answer` (with `customer`, what happens when they don't answer: `merchant` or `refund`), `decision_hours`, `refund_method` (`original_payment` or `store_credit`; every refund goes there), `keep_shipping` and `restock`. `customer_answers`, `default_action` and `reship_enabled` are gone, and `customer_choice` is no longer a refund destination.
+- Removed `get_undelivered_shipment_settings` and `update_undelivered_shipment_settings`: `restock` in returned shipment settings also covers an order closed as undelivered.
+- A cash-on-delivery order's delivery problem only offers another attempt.
+
 ## Delivery problems: mark as handled — 13 December 2026
 
 - `resolve_order_delivery_issues` closes a delivery problem whose courier takes no customer answers (`handle_with_courier`) once you sorted it out with the courier. One waiting for the customer is answered for them with `answer_order_delivery_issues`.
