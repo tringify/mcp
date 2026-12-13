@@ -18239,6 +18239,43 @@
     ]
   },
   {
+    "api_key": "orders.review-request.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/orders/{id}/review-request",
+    "description": "Ask the order's customer to review what was delivered, now, on top of the automatic request after delivery. Read the order's `review_requests` first: it says whether a review can be requested now and why not, how many were sent and the customer's consent per channel. The email needs the customer's marketing email consent; when they never agreed to marketing email it goes only with `send_without_consent` true, after the merchant was told and accepted, and then carries its own unsubscribe link. It never goes to a customer who unsubscribed. The text needs text marketing consent. A request can go 7 days after the order's last one, 3 times per order. Each channel sent is recorded on the order timeline. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/review-request. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Order id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "idempotency_key": {
+          "description": "Stable key for this exact request, up to 255 characters. Reuse it only to repeat the same request after an uncertain response.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "send_without_consent": {
+          "description": "Send the email even though the customer never agreed to marketing email. Set it only after the merchant accepted that. Never sends to a customer who unsubscribed.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "idempotency_key"
+      ],
+      "type": "object"
+    },
+    "name": "request_order_review",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
     "api_key": "orders.refunds.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/orders/{id}/refunds",

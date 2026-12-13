@@ -1,5 +1,10 @@
 # Changelog
 
+## Request a review from an order — 13 December 2026
+
+- `request_order_review` asks an order's customer to review what was delivered, on top of the automatic request after delivery. It takes `send_without_consent` and `idempotency_key`. The email needs the customer's marketing email consent; `send_without_consent` sends it to a customer who never agreed (never to one who unsubscribed), with its own unsubscribe link. A request can go 7 days after the last one, 3 times per order.
+- Orders carry `review_requests` (whether a review can be requested now, why not, and the consent per channel) and `customer_summary` (marketing consent, account, orders, total spent and Store Credit of the order's customer).
+
 ## Repeat customer on orders — 11 December 2026
 
 - Orders carry `repeat_customer`: true when the order's customer placed an earlier order that counts as a sale (paid, or cash on delivery once placed; not cancelled, not a test order). A checkout left unpaid never counts.
