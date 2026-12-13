@@ -19377,6 +19377,34 @@
     ]
   },
   {
+    "api_key": "orders.settings.number-preview",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/orders/settings/number-preview",
+    "description": "Check a numbering before saving it. Checks the prefix, suffix and number given against the store's orders, the way Update order settings would: the requested order number as it would look, the first free number from there, whether numbers are exhausted, the last order number the store generated and where imported numbers continue. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/settings/number-preview. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "prefix": {
+          "description": "The prefix to check; empty for none.",
+          "type": "string"
+        },
+        "requested": {
+          "description": "The number to check; omitted, the next number the store would use.",
+          "type": "integer"
+        },
+        "suffix": {
+          "description": "The suffix to check; empty for none.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "preview_order_number",
+    "scopes": [
+      "store:orders:read"
+    ]
+  },
+  {
     "api_key": "orders.metafields.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/orders/{orderId}/metafields/{namespace}/{key}",
