@@ -1279,6 +1279,7 @@ A returned shipment (RTO) is a shipment that came back to the store undelivered.
 | `customer_choice_rtos` | `POST /api/2025-01/rtos/{id}/customer-choice` | store:orders:write |
 | `list_order_delivery_issues` | `GET /api/2025-01/orders/{id}/delivery-issues` | store:orders:read |
 | `answer_order_delivery_issues` | `POST /api/2025-01/orders/{id}/delivery-issues/{issueId}/answer` | store:orders:write |
+| `resolve_order_delivery_issues` | `POST /api/2025-01/orders/{id}/delivery-issues/{issueId}/resolve` | store:orders:write |
 | `list_delivery_issues` | `GET /api/2025-01/delivery-issues` | store:orders:read |
 
 ## Returns and exchanges

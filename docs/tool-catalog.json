@@ -21010,6 +21010,36 @@
     ]
   },
   {
+    "api_key": "orders.delivery-issues.resolve",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/orders/{id}/delivery-issues/{issueId}/resolve",
+    "description": "Close a delivery problem you handled with the courier. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/delivery-issues/{issueId}/resolve. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Order id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "issue_id": {
+          "description": "Delivery problem id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "issue_id"
+      ],
+      "type": "object"
+    },
+    "name": "resolve_order_delivery_issues",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
     "api_key": "rtos.customer-choice",
     "api_method": "POST",
     "api_path": "/api/2025-01/rtos/{id}/customer-choice",

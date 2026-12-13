@@ -1,5 +1,10 @@
 # Changelog
 
+## Delivery problems: mark as handled — 13 December 2026
+
+- `resolve_order_delivery_issues` closes a delivery problem whose courier takes no customer answers (`handle_with_courier`) once you sorted it out with the courier. One waiting for the customer is answered for them with `answer_order_delivery_issues`.
+- Delivery problems carry `offer` (what can be answered now), `dates` (the days that can be asked for, with a `label`) and `limits` (the longest phone, address line and note).
+
 ## Request a review from an order — 13 December 2026
 
 - `request_order_review` asks an order's customer to review what was delivered, on top of the automatic request after delivery. It takes `send_without_consent` and `idempotency_key`. The email needs the customer's marketing email consent; `send_without_consent` sends it to a customer who never agreed (never to one who unsubscribed), with its own unsubscribe link. A request can go 7 days after the last one, 3 times per order.
