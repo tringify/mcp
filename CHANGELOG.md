@@ -1,5 +1,10 @@
 # Changelog
 
+## Customer cancellation simplified — 14 December 2026
+
+- `update_order_cancellation_settings` takes `enabled`, `window_hours` (null removes the time limit) and `refund_to` (`original_payment` or `store_credit`). A customer's cancellation happens at once, and never once a parcel has left. Rules, market rules, reasons, the per-customer limit and requests are gone.
+- Removed `delete_order_cancellation_market_rules`, `list_order_cancellation_requests`, `get_order_cancellation_request`, `approve_order_cancellation_request` and `decline_order_cancellation_request`.
+
 ## Returned shipment settings simplified — 13 December 2026
 
 - `update_returned_shipment_settings` takes `mode` (`merchant`: shipments wait for you; `refund`: refunded automatically; `customer`: the customer chooses to have it sent again or refunded), `no_answer` (with `customer`, what happens when they don't answer: `merchant` or `refund`), `decision_hours`, `refund_method` (`original_payment` or `store_credit`; every refund goes there), `keep_shipping` and `restock`. `customer_answers`, `default_action` and `reship_enabled` are gone, and `customer_choice` is no longer a refund destination.

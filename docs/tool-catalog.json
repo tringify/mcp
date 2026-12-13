@@ -19578,15 +19578,10 @@
     "api_key": "cancellation.settings.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/orders/cancellation-settings",
-    "description": "Read when customers can cancel their own orders. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/cancellation-settings. Only the connected store is accessible.",
+    "description": "Read whether customers can cancel their own orders, the time limit and where the refund goes. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/cancellation-settings. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
-      "properties": {
-        "market_id": {
-          "description": "A market: the store's rules with what the market decides itself (`enabled`, `window_hours`, `fulfillment_cutoff` and `refund_to`), or the store's rules unchanged when it decides nothing (`custom` false). Omit for the store's rules.",
-          "type": "string"
-        }
-      },
+      "properties": {},
       "type": "object"
     },
     "name": "get_order_cancellation_settings",
@@ -19598,24 +19593,10 @@
     "api_key": "cancellation.settings.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/orders/cancellation-settings",
-    "description": "Change the store's rules, or a market's. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/orders/cancellation-settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Change whether customers can cancel their own orders, the time limit and where the refund goes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/orders/cancellation-settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
-        "clear_max_order_value": {
-          "description": "true removes the order value cap.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "clear_window": {
-          "description": "true removes the time limit.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
         "enabled": {
           "description": "Customers can cancel their own orders.",
           "type": [
@@ -19623,129 +19604,15 @@
             "null"
           ]
         },
-        "excluded_tag_ids": {
-          "description": "Product tags whose orders customers can't cancel; at most limits.excluded_tags_max.",
-          "items": {
-            "type": "integer"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "fulfillment_cutoff": {
-          "description": "before_work, before_booking or before_shipping.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "group_ids": {
-          "description": "Customer groups for group_mode; at most limits.groups_max.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "group_mode": {
-          "description": "all, only (just group_ids) or except (everyone but group_ids).",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "limit_action": {
-          "description": "Over the limit: review (hold for the merchant) or hide (don't offer cancellation).",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "limit_enabled": {
-          "description": "Limit how many orders one customer can cancel; needs limit_max.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "limit_max": {
-          "description": "Cancellations per customer in the window, 1 to limits.limit_max_max.",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "limit_window_days": {
-          "description": "Days the limit counts over, limits.limit_window_days_min to limits.limit_window_days_max.",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "market_id": {
-          "description": "The market whose own rules to save; omit for the store's.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "max_order_value": {
-          "description": "Largest order total customers can cancel, in the store's currency.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "mode": {
-          "description": "instant (cancel at once) or request (the merchant approves or declines).",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "payment": {
-          "description": "all, cod or prepaid.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "reason_required": {
-          "description": "Customers must choose a reason.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "reasons": {
-          "description": "Reasons customers can choose: changed_mind, ordered_by_mistake, found_better_price, delivery_too_slow, wrong_details, other.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
         "refund_to": {
-          "description": "original_payment or store_credit.",
+          "description": "Where money already paid goes: original_payment or store_credit. Guest orders always get it back on the original payment.",
           "type": [
             "string",
-            "null"
-          ]
-        },
-        "status_page": {
-          "description": "Anyone with the order's status link can cancel, signed in or not.",
-          "type": [
-            "boolean",
             "null"
           ]
         },
         "window_hours": {
-          "description": "Hours after placement, 1 to limits.window_hours_max.",
+          "description": "Hours after the order is placed that customers can cancel, 1 to limits.window_hours_max; null removes the time limit.",
           "type": [
             "integer",
             "null"
@@ -19755,136 +19622,6 @@
       "type": "object"
     },
     "name": "update_order_cancellation_settings",
-    "scopes": [
-      "store:orders:write"
-    ]
-  },
-  {
-    "api_key": "cancellation.settings.delete",
-    "api_method": "DELETE",
-    "api_path": "/api/2025-01/orders/cancellation-settings",
-    "description": "The market's orders follow the store's rules again. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/orders/cancellation-settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "market_id": {
-          "description": "The market.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "market_id"
-      ],
-      "type": "object"
-    },
-    "name": "delete_order_cancellation_market_rules",
-    "scopes": [
-      "store:orders:write"
-    ]
-  },
-  {
-    "api_key": "cancellation.requests.list",
-    "api_method": "GET",
-    "api_path": "/api/2025-01/orders/cancellation-requests",
-    "description": "Customers' requests to cancel their orders, newest first. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/cancellation-requests. Only the connected store is accessible.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "cursor": {
-          "description": "next_cursor of the previous page.",
-          "type": "string"
-        },
-        "limit": {
-          "description": "Page size, 1 to 100 (default 50).",
-          "type": "integer"
-        },
-        "status": {
-          "description": "requested (default), approved, declined or all.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "name": "list_order_cancellation_requests",
-    "scopes": [
-      "store:orders:read"
-    ]
-  },
-  {
-    "api_key": "cancellation.requests.get",
-    "api_method": "GET",
-    "api_path": "/api/2025-01/orders/{id}/cancellation-request",
-    "description": "The order's latest cancellation request. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/{id}/cancellation-request. Only the connected store is accessible.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "description": "Order id.",
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "id"
-      ],
-      "type": "object"
-    },
-    "name": "get_order_cancellation_request",
-    "scopes": [
-      "store:orders:read"
-    ]
-  },
-  {
-    "api_key": "cancellation.requests.approve",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/orders/{id}/cancellation-request/approve",
-    "description": "Cancel the order as the customer asked. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/cancellation-request/approve. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "description": "Order id.",
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "id"
-      ],
-      "type": "object"
-    },
-    "name": "approve_order_cancellation_request",
-    "scopes": [
-      "store:orders:write"
-    ]
-  },
-  {
-    "api_key": "cancellation.requests.decline",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/orders/{id}/cancellation-request/decline",
-    "description": "Keep the order and tell the customer. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/cancellation-request/decline. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "description": "Order id.",
-          "minLength": 1,
-          "type": "string"
-        },
-        "reason": {
-          "description": "What the customer is told, at most 500 characters.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "id"
-      ],
-      "type": "object"
-    },
-    "name": "decline_order_cancellation_request",
     "scopes": [
       "store:orders:write"
     ]

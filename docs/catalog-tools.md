@@ -1217,17 +1217,12 @@ Order tags label orders for the store's own use. Read `get_order_tag_limits` bef
 
 ## Order cancellation by customers
 
-The cancellation settings decide when customers can cancel their own orders, for the store and for any market with its own rules (`delete_order_cancellation_market_rules` returns a market to the store's rules). With `mode` `request`, or for a customer over the store's cancellation limit, the customer asks instead: the request waits as `requested` until `approve_order_cancellation_request` cancels the order and returns what was paid, or `decline_order_cancellation_request` declines it with an optional reason the customer is emailed. Show the merchant the request, including its `limit_flag` when present, before approving or declining.
+The cancellation settings decide whether customers can cancel their own orders, within how many hours of placing them (`window_hours`, null for no limit) and where money already paid goes (`refund_to`). A customer's cancellation happens at once, and never once a parcel has left.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
 | `get_order_cancellation_settings` | `GET /api/2025-01/orders/cancellation-settings` | store:orders:read |
 | `update_order_cancellation_settings` | `PUT /api/2025-01/orders/cancellation-settings` | store:orders:write |
-| `delete_order_cancellation_market_rules` | `DELETE /api/2025-01/orders/cancellation-settings` | store:orders:write |
-| `list_order_cancellation_requests` | `GET /api/2025-01/orders/cancellation-requests` | store:orders:read |
-| `get_order_cancellation_request` | `GET /api/2025-01/orders/{id}/cancellation-request` | store:orders:read |
-| `approve_order_cancellation_request` | `POST /api/2025-01/orders/{id}/cancellation-request/approve` | store:orders:write |
-| `decline_order_cancellation_request` | `POST /api/2025-01/orders/{id}/cancellation-request/decline` | store:orders:write |
 
 ## Checkout protection and cart insights
 
