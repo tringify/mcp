@@ -20270,6 +20270,10 @@
           "description": "next_cursor or previous_cursor from a page with the same filters. Omit for the first page.",
           "type": "string"
         },
+        "customer_fault": {
+          "description": "true: only the ones that count against the customer; false: only the others.",
+          "type": "boolean"
+        },
         "limit": {
           "description": "Returned shipments per page, 1 to 100.",
           "type": "integer"
@@ -20286,12 +20290,20 @@
           ],
           "type": "string"
         },
+        "q": {
+          "description": "Find an order number, shipment number, tracking number, or the customer's name or email.",
+          "type": "string"
+        },
         "reason": {
           "description": "returned: shipments that come back to the store; undelivered: lost, damaged or destroyed ones.",
           "enum": [
             "returned",
             "undelivered"
           ],
+          "type": "string"
+        },
+        "resolution": {
+          "description": "Only returned shipments resolved this way: refunded, reshipped, undelivered or closed.",
           "type": "string"
         },
         "status": {

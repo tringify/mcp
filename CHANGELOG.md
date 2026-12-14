@@ -1,5 +1,12 @@
 # Changelog
 
+## Returned shipments: search, filters and resends — 14 December 2026
+
+- `list_rtos` takes `q` (order, shipment or tracking number, or the customer's name or email), `resolution` and `customer_fault`.
+- Returned shipments carry `customer_id`, `customer_phone`, `order_placed_at`, `delivery_attempts`, `delivery_choice`, `resend` and `refund_amount`.
+- `customer_fault` starts true only when a delivery attempt failed first; `close_rto` can set it either way.
+- `reship_rto` sends the units again in a new fulfillment order (`resend_of_fulfillment_order_id`, with the customer's `delivery_corrections`) instead of reopening the old one; a fulfillment order left with nothing to send becomes `returned`.
+
 ## Customer cancellation simplified — 14 December 2026
 
 - `update_order_cancellation_settings` takes `enabled`, `window_hours` (null removes the time limit) and `refund_to` (`original_payment` or `store_credit`). A customer's cancellation happens at once, and never once a parcel has left. Rules, market rules, reasons, the per-customer limit and requests are gone.
