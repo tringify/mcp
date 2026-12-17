@@ -1373,15 +1373,6 @@ Read and answer the store's customer messages: email (including contact-form mes
 | `delete_inbox_message` | `DELETE /api/2025-01/inbox/conversations/{id}` | store:customers:write |
 | `bulk_delete_inbox_messages` | `POST /api/2025-01/inbox/conversations/bulk-delete` | store:customers:write |
 | `context_inbox` | `GET /api/2025-01/inbox/conversations/{id}/context` | store:customers:read |
-| `list_inbox_assigneess` | `GET /api/2025-01/inbox/assignees` | store:customers:read |
-| `open_inbox_case` | `POST /api/2025-01/inbox/conversations/{id}/case` | store:customers:write |
-| `update_inbox_case` | `PUT /api/2025-01/inbox/conversations/{id}/case` | store:customers:write |
-| `create_inbox_notes` | `POST /api/2025-01/inbox/conversations/{id}/notes` | store:customers:write |
-| `delete_inbox_notes` | `DELETE /api/2025-01/inbox/conversations/{id}/notes/{note_id}` | store:customers:write |
-| `preview_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations/preview` | store:customers:read |
-| `create_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations` | store:customers:write |
-| `get_inbox_bulk_operations` | `GET /api/2025-01/inbox/bulk-operations/{operation_id}` | store:customers:read |
-| `cancel_inbox_bulk_operations` | `POST /api/2025-01/inbox/bulk-operations/{operation_id}/cancel` | store:customers:write |
 
 ## Content Studio posts
 
