@@ -1,5 +1,10 @@
 # Changelog
 
+## Inbox: last-activity dates and long conversations — 17 December 2026
+
+- `list_inbox_messages` takes `date_from` and `date_to` (`YYYY-MM-DD`, days in the store's time zone, both included) to list conversations by the date of their last message; an invalid date, or `date_to` before `date_from`, is refused with `INVALID_INPUT`.
+- `get_inbox_message` returns a conversation's latest 500 messages (oldest first) and `older_messages: true` when it has more.
+
 ## Headless key usage: custom date range — 17 December 2026
 
 - `get_headless_key_usage` takes `from` and `to` (`YYYY-MM-DD`, days in the store's time zone within the last 90) for a custom range; `days` (7, 30 or 90) is no longer required. A range that is not two such days with `from` on or before `to` is refused with `HEADLESS_USAGE_RANGE_INVALID`.
