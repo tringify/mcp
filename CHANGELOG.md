@@ -58,30 +58,10 @@
 - `list_email_history` and `get_email_statistics` take `search`: part of the recipient address or the subject, any case.
 - Each `list_email_history` page also carries `total` (the sends every filter matches), `status_counts` (sends per status for the other filters), `page_size_options` and `search_max_length`.
 
-## Product shots straight to a product; banner translation keys; Stop — 9 December 2026
+## Product shots straight to a product; Stop — 9 December 2026
 
 - `create_image_job` and `estimate_image_job` take `add_to_product_id` for a `product_shot` job: each finished shot is added to that product's images at once. Leave it out to review the shots first and add the ones you keep with `update_product`.
-- `translate_banner` takes the same `idempotency_key` as the other banner tools (at most 200 characters).
-- `cancel_image_job` stops a job at once: images already finished are kept, and an image still being made is skipped with `error_code` `cancelled`, saved nowhere and not charged (a `layers` split keeps no layer).
-
-## Layered banners — 9 December 2026
-
-- `generate_image` with `mode` `layered_banner` makes a promotional banner, sale badge or hero card as an SVG with live text: AI artwork made with no text, and up to four text slots (`headline`, `subtext`, `offer`, `cta`) laid out in the store's brand colours. `banner_text` gives any slots in your own words (AI writes the rest in the store's default language and never invents prices), and `brand_colors` sets up to three colours. It costs the same as an image of that `quality`.
-- `update_banner_text` saves a banner with new text, `translate_banner` makes a copy in each of the store's other languages (only the text is translated) and `export_banner` renders it as a PNG or JPEG. Each saves a new file in the banner's library and uses no AI credits.
-- `get_file` shows a banner's `banner`: its `language`, text `slots`, `source_file_id` and `translations`.
-- Every banner keeps only safe SVG parts (shapes, text, gradients and inline PNG artwork); scripts, links and outside resources are removed before it is stored.
-
-## Split into layers runs as an image job — 9 December 2026
-
-- A split takes up to about two minutes, longer than one request may wait, so it is now the `layers` action of `create_image_job` (one image in `file_ids`, `quality` `standard` or `hd`): estimate it with `estimate_image_job`, pass its cost as `max_credits`, then read the job with `get_image_job` until it is `completed`. The done item lists `layers` (each `role` and `file_id`, in stacking order) and its `result_file_id` is the background. A split that finds no product fails with `error_code` `subject_not_found` and costs nothing.
-- `split_image_layers` and `estimate_image_layers` are removed.
-
-## Split into layers — 9 December 2026
-
-- `split_image_layers` splits an image into layers, each a new file in the image's own library: `cutout` (the product on a transparent background, with the image's own pixels), `background` (the scene with the product, its shadow and any text taken away and filled in) and, only when the image has text that is not on the product, `text` (the text alone on a transparent background). Every layer is a PNG of the image's size, so the layers line up when stacked; the response lists them in stacking order (background, cutout, text). The original is never changed.
-- One price for the whole split (`credit_cost_image_layers`, or `credit_cost_image_layers_hd` with `quality` `hd`), charged once and only when every layer is saved; if any layer fails, nothing is charged and no layer is kept. `estimate_image_layers` gives the price; `max_credits` and an idempotency key are required.
-- `get_file` shows a layer's `layer_of` (the image it was split from and its role) and an image's `layers`.
-- An image with no clear product returns `STORAGE_SUBJECT_NOT_FOUND`.
+- `cancel_image_job` stops a job at once: images already finished are kept, and an image still being made is skipped with `error_code` `cancelled`, saved nowhere and not charged.
 
 ## Product Studio: designs, blueprints and product jobs — 9 December 2026
 
@@ -89,19 +69,11 @@
 - A design is a private print file: it has no public URL. Read it with `get_file` for a short-lived download link.
 - `create_product_studio_job` generates designs, or creates products from a blueprint with template mockups (free), optional AI lifestyle photos and text written from the mockup. New designs cost 1.5 AI credits (3 in HD), lifestyle photos the same, each product's text 0.1. It needs `store:ai.image_generation:write`, `max_credits` and an idempotency key.
 
-## Colour variants and Select product — 9 December 2026
-
-- `create_image_job` and `estimate_image_job` take `action` `color_variants`: one image (`file_ids` with one id) recoloured to each of `colors` (1 to `color_variants_max_colors`, each `{color: "#RRGGBB", name}`), one new JPEG per colour at the image's own size. Only the product changes colour, matched to the exact hex; the angle, light, shadows and backdrop stay as they are. Each colour is charged like an image edit once its image is saved; `max_credits` is required.
-- The product is found automatically, or marked by `mask_upload_id` (from `select_image_product` or `create_image_edit_mask_upload`) or `mask_file_id`. `select_image_product` finds the product in an image as a mask and returns its `mask_upload_id` and a short-lived link to read it; it is free. An image with no clear product returns `STORAGE_SUBJECT_NOT_FOUND`.
-- With `product_id`, each colour is matched to the product's variants whose colour option has that swatch hex or name: `colors[].variant_ids` in the estimate and `variant_ids` on each job item. With `assign_to_variants`, each finished image is added to the product and set as the image of those variants straight away (needs `store:products:write`); leave it out to review the images first.
-- `STORAGE_COLOR_VARIANTS_INVALID` when the job does not have exactly one image or has no valid colours.
-
 ## AI Studio: SEO and product descriptions — 9 December 2026
 
 - `scan_ai_studio_seo` counts missing and weak SEO titles, meta descriptions, list-page social sharing text and image alt text per resource type. `get_ai_studio_limits` gives the choices, sizes and price.
 - `estimate_ai_studio_job` counts and prices a job; `create_ai_studio_job` writes a sample of 3 for review; `list_ai_studio_job_items` shows each field's current value beside the AI copy; `generate_ai_studio_job` writes the rest; `update_ai_studio_job_items` leaves items out; `apply_ai_studio_job` writes them to the store as a batch and `undo_ai_studio_job` puts the newest batch back. `get_ai_studio_job`, `list_ai_studio_jobs` and `cancel_ai_studio_job` follow and stop jobs.
 - Each written item costs 0.1 AI credits; failed items and applying or undoing cost nothing. Spending tools take `max_credits` and need `store:ai.image_generation:write`.
-- `select_image_product` is listed with the image tools.
 
 ## Delete every matching blog category, author, menu or custom content type — 9 December 2026
 
@@ -109,12 +81,6 @@
 - Categories take `params.reassign_to_category_id` or `params.remove_from_posts`; a category with posts and neither choice is reported in `failures` with `BLOG_CATEGORY_HAS_POSTS` while the others are deleted. Authors take `params.reassign_to_author_id`, required when any selected author has posts (`BLOG_AUTHOR_BULK_REASSIGN_REQUIRED`).
 - Menus and custom content types filter by `search` or by `ids` (at most 100). A custom content type that still has entries, belongs to an app, or that a field points to is reported in `failures` with its reason.
 - Each failure's `reason` now reads in full, with its count or name.
-
-## Tap or brush to edit: masked image edits — 9 December 2026
-
-- `edit_image` and `estimate_image_edit` take a mask to change only part of an image: `mask_file_id` (an image file of the store, the image's shape, white where it changes and black where it is kept) or `mask_upload_id`. Everything outside the marked area is kept from the original; the result is a JPEG at the original's size.
-- `preset` names a quick action: `remove_object`, `recolor` (with `color`, a `#RRGGBB` hex), `replace_background` (mark the background; `prompt` optionally describes the new one) or `fix_blemish`. Without a preset, `prompt` says what to do in the marked area. A masked edit costs the same as any edit.
-- `create_image_edit_mask_upload` returns a short-lived upload for a mask PNG (`upload_url`, `upload_headers`, `width` and `height`); upload the PNG there, then pass `mask_upload_id`. It charges nothing. A mask that is missing, of another shape or marks nothing returns `STORAGE_IMAGE_MASK_INVALID` and charges nothing.
 
 ## Delete every matching brand, vendor, tag, category or attribute — 9 December 2026
 
@@ -298,19 +264,14 @@
 
 ## Which images each image tool works on — 19 November 2026
 
-- `get_file` and `list_files` return `animated` and `image_actions` for every image: the image tools it can take (`remove_background`, `edit`, `extend`, `crop`, `animate`, `reference`, `slideshow`). Offer the user only those.
-- Animated images take only `slideshow` (Make a GIF shows their first frame). A GIF is never turned into a GIF. Edits, crops, extensions, references and Turn into GIF refuse other images with `STORAGE_IMAGE_ANIMATED` or `STORAGE_IMAGE_ALREADY_GIF`.
-- `estimate_image_job` and `create_image_job` skip such images with the reason `animated`, `already_gif` or `frames_unknown` (an older GIF or WebP still being checked, for a few minutes after this release).
+- `get_file` and `list_files` return `animated` and `image_actions` for every image: the image tools it can take (`remove_background`, `edit`, `extend`, `crop`, `reference`, `slideshow`). Offer the user only those.
+- Animated images take only `slideshow` (Make a GIF shows their first frame). Edits, crops, extensions and references refuse other images with `STORAGE_IMAGE_ANIMATED`.
+- `estimate_image_job` and `create_image_job` skip such images with the reason `animated` or `frames_unknown` (an older GIF or WebP still being checked, for a few minutes after this release).
 
 ## One GIF from several images — 19 November 2026
 
 - `create_image_job` takes the action `slideshow`: one looping GIF that steps through 2 to 20 selected images in the order of `file_ids`, saved as a new file. It uses no AI and costs no credits. `frame_duration_ms` is how long each image shows.
 - Every image is shown whole on a canvas the first image shapes, at most 640 pixels on its longer edge.
-
-## Turn images into animated GIFs — 19 November 2026
-
-- `create_image_job` takes the action `animate`: an animated GIF of each selected image, saved as a new file. `frame_count` (2 to 16) and `frame_duration_ms` set its length and speed, and an optional `prompt` describes the motion. With `combine`, 2 to 4 images become one GIF that moves through them.
-- A GIF costs AI credits per frame; `estimate_image_job` gives the total. A GIF can take a few minutes, so read the job with `get_image_job` until it finishes.
 
 ## Extend an image, and make one from references — 18 November 2026
 
