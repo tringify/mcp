@@ -38389,23 +38389,30 @@
     "api_key": "headless_storefronts.usage",
     "api_method": "GET",
     "api_path": "/api/2025-01/headless-storefronts/{headlessId}/usage",
-    "description": "Daily requests of a headless storefront's keys. Returns, for each key of the storefront, its requests and throttled requests on every day of the range, idle days at zero. Days are the store's calendar days; `label` is the day in the store's date format and `from` / `to` are `YYYY-MM-DD`. Usage is kept 90 days. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/headless-storefronts/{headlessId}/usage. Only the connected store is accessible.",
+    "description": "Daily requests of a headless storefront's keys. Returns, for each key of the storefront, its requests and throttled requests on every day of the range (`days` ending today, or `from` to `to`), idle days at zero. Days are the store's calendar days; `label` is the day in the store's date format and `from` / `to` are `YYYY-MM-DD`. Usage is kept 90 days. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/headless-storefronts/{headlessId}/usage. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "days": {
-          "description": "The range in days, ending today in the store's time zone: one of `limits.usage_ranges` (7, 30 or 90).",
+          "description": "The range in days, ending today in the store's time zone: one of `limits.usage_ranges` (7, 30 or 90). Leave it out when sending `from` and `to`.",
           "type": "integer"
+        },
+        "from": {
+          "description": "First day of a custom range, `YYYY-MM-DD` in the store's time zone, within the last `limits.usage_max_days` (90) days. Send it with `to`; together they replace `days`.",
+          "type": "string"
         },
         "headless_id": {
           "description": "Headless storefront id from List headless storefronts.",
           "minLength": 1,
           "type": "string"
+        },
+        "to": {
+          "description": "Last day of a custom range, `YYYY-MM-DD` in the store's time zone, on or after `from` and no later than today.",
+          "type": "string"
         }
       },
       "required": [
-        "headless_id",
-        "days"
+        "headless_id"
       ],
       "type": "object"
     },

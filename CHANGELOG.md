@@ -1,5 +1,9 @@
 # Changelog
 
+## Headless key usage: custom date range — 17 December 2026
+
+- `get_headless_key_usage` takes `from` and `to` (`YYYY-MM-DD`, days in the store's time zone within the last 90) for a custom range; `days` (7, 30 or 90) is no longer required. A range that is not two such days with `from` on or before `to` is refused with `HEADLESS_USAGE_RANGE_INVALID`.
+
 ## Returned shipments: search, filters and resends — 14 December 2026
 
 - `list_rtos` takes `q` (order, shipment or tracking number, or the customer's name or email), `resolution` and `customer_fault`.
