@@ -4,6 +4,7 @@
 
 - `list_inbox_messages` takes `date_from` and `date_to` (`YYYY-MM-DD`, days in the store's time zone, both included) to list conversations by the date of their last message; an invalid date, or `date_to` before `date_from`, is refused with `INVALID_INPUT`.
 - `get_inbox_message` returns a conversation's latest 500 messages (oldest first) and `older_messages: true` when it has more.
+- `get_inbox_message` takes `before` (a message id in the conversation) for the 500 messages before it, so a long conversation can be read in full; `older_messages` again says whether more remain.
 
 ## Headless key usage: custom date range — 17 December 2026
 
