@@ -26388,7 +26388,7 @@
     "api_key": "inbox.reply",
     "api_method": "POST",
     "api_path": "/api/2025-01/inbox/conversations/{id}/reply",
-    "description": "Send a reply to a message. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/inbox/conversations/{id}/reply. Only the connected store is accessible. This sends a real message to the customer on Instagram or Messenger. Show the merchant the exact text and get approval first. Check can_reply and reply_window_ends_at with get_inbox_message before sending. Do not retry an uncertain send automatically; read get_inbox_message first.",
+    "description": "Send a reply to a message. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/inbox/conversations/{id}/reply. Only the connected store is accessible. This sends a real message to the customer by email, Instagram or Messenger. Show the merchant the exact text and get approval first. Check can_reply with get_inbox_message before sending. On Instagram and Messenger a connected tool can reply only within 24 hours of the customer's last message (while reply_human_agent is false): after that only a person on the store's team can reply, from Store Admin or the Tringify app, and this tool answers INBOX_REPLY_PERSON_ONLY. Do not retry an uncertain send automatically; read get_inbox_message first.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
