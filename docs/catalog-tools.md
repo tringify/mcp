@@ -1360,7 +1360,7 @@ Verification tags prove ownership of the store's domains to services such as sea
 
 ## Inbox
 
-Read and answer the store's customer messages: email (including contact-form messages), Instagram, Messenger and live chat. `list_inbox_messages` filters by channel, status (`open`, `archived`, `spam`), sender and unread; `get_inbox_message` returns the full text with `can_reply` and `reply_window_ends_at`. `reply_to_inbox_message` and `create_inbox` send a real message to the customer: show the merchant the exact text and get approval first, and never retry an uncertain send without reading the message again. `create_inbox_attachments` returns an upload link for a file to attach. `get_inbox_email` and `update_inbox_email` read and change the store's Inbox address and where customers' replies go; `update_email_reply_to_modes` chooses where replies to transactional and marketing emails go (`support`, `inbox` or `none`). `delete_inbox_message` and `bulk_delete_inbox_messages` delete permanently.
+Read and answer the store's customer messages: email (including contact-form messages), Instagram and Messenger. `list_inbox_messages` filters by channel, status (`open`, `archived`, `spam`), sender and unread; `get_inbox_message` returns the full text with `can_reply` and `reply_window_ends_at`. `reply_to_inbox_message` and `create_inbox` send a real message to the customer: show the merchant the exact text and get approval first, and never retry an uncertain send without reading the message again. `create_inbox_attachments` returns an upload link for a file to attach. `get_inbox_email` and `update_inbox_email` read and change the store's Inbox address and where customers' replies go; `update_email_reply_to_modes` chooses where replies to transactional and marketing emails go (`support`, `inbox` or `none`). `delete_inbox_message` and `bulk_delete_inbox_messages` delete permanently.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
@@ -1378,8 +1378,6 @@ Read and answer the store's customer messages: email (including contact-form mes
 | `delete_inbox_message` | `DELETE /api/2025-01/inbox/conversations/{id}` | store:customers:write |
 | `bulk_delete_inbox_messages` | `POST /api/2025-01/inbox/conversations/bulk-delete` | store:customers:write |
 | `context_inbox` | `GET /api/2025-01/inbox/conversations/{id}/context` | store:customers:read |
-| `get_inbox_live_chat` | `GET /api/2025-01/inbox/live-chat` | store:customers:read |
-| `update_inbox_live_chat` | `PUT /api/2025-01/inbox/live-chat` | store:customers:write |
 | `list_inbox_assigneess` | `GET /api/2025-01/inbox/assignees` | store:customers:read |
 | `open_inbox_case` | `POST /api/2025-01/inbox/conversations/{id}/case` | store:customers:write |
 | `update_inbox_case` | `PUT /api/2025-01/inbox/conversations/{id}/case` | store:customers:write |

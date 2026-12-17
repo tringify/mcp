@@ -26194,12 +26194,11 @@
           "type": "string"
         },
         "channel": {
-          "description": "Only conversations from these channels, comma separated: email (also covers contact-form messages), instagram, messenger, live_chat.",
+          "description": "Only conversations from these channels, comma separated: email (also covers contact-form messages), instagram, messenger.",
           "enum": [
             "email",
             "instagram",
-            "messenger",
-            "live_chat"
+            "messenger"
           ],
           "type": "string"
         },
@@ -26566,99 +26565,6 @@
       "type": "object"
     },
     "name": "update_inbox_email",
-    "scopes": [
-      "store:customers:write"
-    ]
-  },
-  {
-    "api_key": "inbox.live-chat.get",
-    "api_method": "GET",
-    "api_path": "/api/2025-01/inbox/live-chat",
-    "description": "Fetch the store's Live Chat settings. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/inbox/live-chat. Only the connected store is accessible.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "locale": {
-          "description": "A storefront language of the store.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "name": "get_inbox_live_chat",
-    "scopes": [
-      "store:customers:read"
-    ]
-  },
-  {
-    "api_key": "inbox.live-chat.update",
-    "api_method": "PUT",
-    "api_path": "/api/2025-01/inbox/live-chat",
-    "description": "Turn Live Chat or its AI Sales Assistant on or off, or change its welcome message. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/inbox/live-chat. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "ai_allowed_actions": {
-          "description": "What the assistant may do beyond answering: any of open_product, apply_filter, add_to_cart, order_status, open_case.",
-          "items": {},
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "ai_daily_credit_limit": {
-          "description": "The most AI credits the assistant may spend in a day (UTC), 1 to 100,000.",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "ai_instructions": {
-          "description": "Tone, products to suggest and topics to avoid, up to 2,000 characters; empty clears them.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "ai_sales_assistant": {
-          "description": "true lets the AI Sales Assistant answer in the chat and in Instagram and Messenger messages.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "ai_voice": {
-          "description": "true lets shoppers talk to the assistant by voice in the chat (Pro plans; charged per minute in AI credits).",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "enabled": {
-          "description": "true shows Live Chat on the storefront (in themes with a chat block).",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "locale": {
-          "description": "The storefront language welcome_message is in.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "welcome_message": {
-          "description": "The chat's first message, plain text; empty puts back Tringify's text.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "type": "object"
-    },
-    "name": "update_inbox_live_chat",
     "scopes": [
       "store:customers:write"
     ]
