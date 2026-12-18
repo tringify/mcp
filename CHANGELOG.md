@@ -1,5 +1,11 @@
 # Changelog
 
+## Image jobs: crops and one-image product shots (19 December 2026)
+
+- `create_image_job` and `estimate_image_job` take two actions: `crop` (one rectangle per image in `crops`) and `product_shot`. A product shot job shoots one image: `file_id` and its `scenes` replace `shots`.
+- Removed the `remove_background`, `edit`, `reframe` and `slideshow` job actions, and `{file_id, trim: true}` items in crop jobs. Edit, remove the background of, reframe or trim one image at a time with `edit_image`, `remove_background`, `reframe_image` and `crop_image`.
+- `generate_image` and `estimate_image_generation` no longer take `reference_file_ids`, and `image_actions` no longer lists `reference` or `slideshow`. `get_file_limits` no longer returns `image_reference_max`, `product_shot_max_images` or the `image_slideshow_*` fields.
+
 ## Inbox: last-activity dates and long conversations — 17 December 2026
 
 - `list_inbox_messages` takes `date_from` and `date_to` (`YYYY-MM-DD`, days in the store's time zone, both included) to list conversations by the date of their last message; an invalid date, or `date_to` before `date_from`, is refused with `INVALID_INPUT`.

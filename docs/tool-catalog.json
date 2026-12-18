@@ -14185,7 +14185,7 @@
     "api_key": "files.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/limits",
-    "description": "Read supported formats and request limits. Returns the current format, size, image pixel-count, text-length and batch limits. Upload batches use `max_files_per_upload`; lookups use `bulk_lookup_max`; deletions use `bulk_delete_max`. Configure list and picker pagination from their respective page-size values. The AI image fields give the choices and prices of the AI endpoints: `prompt_max_length` (an image prompt), the aspect ratios, `credit_cost_image_*` and `credit_cost_alt_text` (AI credits per image or description), `image_job_max_files`, `alt_text_job_max_files`, the `product_shot_*` limits, `image_reference_max`, the reframe zoom range and directions, `file_versions_max` (earlier versions kept per file), and the `image_slideshow_*` choices. `image_slideshow_frame_durations_ms` are the presets Store Admin offers; a slideshow accepts any `frame_duration_ms` from 100 to 10000. Sample values are illustrative; fetch this endpoint for the current limits. Size limits ending in `_mb` use 1,048,576 bytes per unit. Animated GIF and WebP images may be at most 8 megapixels, and a video at most 10 minutes long. The `video_gen_*` fields are the AI video choices (`POST /files/videos`): lengths in seconds, shapes, qualities and their defaults; `credit_cost_video_per_second` is the AI credits one second costs per quality, so a video costs that times its length; `video_gen_max_in_flight_per_store` and `video_gen_max_per_day_per_store` are the store's caps (videos generating at once, and started in a rolling 24 hours); `video_gen_start_image_types` are the file types a starting image may be. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/limits. Only the connected store is accessible.",
+    "description": "Read supported formats and request limits. Returns the current format, size, image pixel-count, text-length and batch limits. Upload batches use `max_files_per_upload`; lookups use `bulk_lookup_max`; deletions use `bulk_delete_max`. Configure list and picker pagination from their respective page-size values. The AI image fields give the choices and prices of the AI endpoints: `prompt_max_length` (an image prompt), the aspect ratios, `credit_cost_image_*` and `credit_cost_alt_text` (AI credits per image or description), `image_job_max_files` (crops in one crop job), `alt_text_job_max_files`, the `product_shot_*` limits, the reframe zoom range and directions, and `file_versions_max` (earlier versions kept per file). Sample values are illustrative; fetch this endpoint for the current limits. Size limits ending in `_mb` use 1,048,576 bytes per unit. Animated GIF and WebP images may be at most 8 megapixels, and a video at most 10 minutes long. The `video_gen_*` fields are the AI video choices (`POST /files/videos`): lengths in seconds, shapes, qualities and their defaults; `credit_cost_video_per_second` is the AI credits one second costs per quality, so a video costs that times its length; `video_gen_max_in_flight_per_store` and `video_gen_max_per_day_per_store` are the store's caps (videos generating at once, and started in a rolling 24 hours); `video_gen_start_image_types` are the file types a starting image may be. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -14556,7 +14556,7 @@
     "api_key": "files.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}",
-    "description": "Read one file and its delivery URLs. Returns file metadata, preview state and delivery URLs. `original_filename` is the editable display name; `filename` is the file name assigned when the file was created. Use `display_url` for the current source, `download_url` for download and `thumbnail_display_url` for a generated thumbnail when present; `thumbnail_url` is the thumbnail's stored location and is present with it. `preview_url` is always an image: an image file itself, or the generated thumbnail of a video, 3D model or PDF, empty until that thumbnail is ready. `preview_status` is `none`, `pending`, `ready` or `failed`. An ordinary image can have `preview_status=none` and still display normally. A failed preview has `preview_error_code` `STORAGE_PREVIEW_FAILED` and a `preview_error` message; `preview_requested_at` and `preview_completed_at` are present once preview work was requested or completed. `revision` identifies the source revision; `preview_revision` identifies the source used by the thumbnail. `has_original` indicates a retained earlier source, not whether the current original exists. An image (JPEG, PNG, WebP or GIF) also has `animated` and `image_actions`: the image actions it can take, from `remove_background`, `edit`, `reframe`, `crop`, `trim` (cut away transparent edges), `reference` (an image a generated image is made from) and `slideshow` (Make a GIF). A still image takes all of them, except that a JPEG has no `trim` (it has no transparency); an animated image takes only `slideshow` (its first frame is shown). Every image action refuses an image whose `image_actions` lacks it. `animated` is absent for an older GIF or WebP whose frames are still being read; until then it takes only `slideshow`. Optional fields are omitted when absent. Delivery URLs are opaque: use them as returned. A Content Studio file (`type` `content_asset`) is private: it has no `cdn_url`, and its delivery URLs are signed links that stop working at `url_expires_at`; never store or publish them, read the file again when you need one. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/{id}. Only the connected store is accessible.",
+    "description": "Read one file and its delivery URLs. Returns file metadata, preview state and delivery URLs. `original_filename` is the editable display name; `filename` is the file name assigned when the file was created. Use `display_url` for the current source, `download_url` for download and `thumbnail_display_url` for a generated thumbnail when present; `thumbnail_url` is the thumbnail's stored location and is present with it. `preview_url` is always an image: an image file itself, or the generated thumbnail of a video, 3D model or PDF, empty until that thumbnail is ready. `preview_status` is `none`, `pending`, `ready` or `failed`. An ordinary image can have `preview_status=none` and still display normally. A failed preview has `preview_error_code` `STORAGE_PREVIEW_FAILED` and a `preview_error` message; `preview_requested_at` and `preview_completed_at` are present once preview work was requested or completed. `revision` identifies the source revision; `preview_revision` identifies the source used by the thumbnail. `has_original` indicates a retained earlier source, not whether the current original exists. An image (JPEG, PNG, WebP or GIF) also has `animated` and `image_actions`: the image actions it can take, from `remove_background`, `edit`, `reframe`, `crop` and `trim` (cut away transparent edges). A still image takes all of them, except that a JPEG has no `trim` (it has no transparency); an animated image takes none. Every image action refuses an image whose `image_actions` lacks it. `animated` is absent for an older GIF or WebP whose frames are still being read; until then it takes none. Optional fields are omitted when absent. Delivery URLs are opaque: use them as returned. A Content Studio file (`type` `content_asset`) is private: it has no `cdn_url`, and its delivery URLs are signed links that stop working at `url_expires_at`; never store or publish them, read the file again when you need one. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/{id}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15218,16 +15218,6 @@
             "string",
             "null"
           ]
-        },
-        "reference_file_ids": {
-          "description": "Optional. Up to 4 still image files of the store (JPEG, PNG, WebP or GIF whose `image_actions` has `reference`, from any library the token may read) the model is shown beside the prompt, for example a product photo, a logo and a style to follow. The result is a new image; the references are never changed. The price is the same.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
         }
       },
       "required": [
@@ -15245,7 +15235,7 @@
     "api_key": "files.generate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/generate",
-    "description": "Generate an image from a prompt and save it to a library. Generates one image and saves it to Media (`file_type=upload`, the default), Site Assets (`file_type=site_asset`), Ad assets (`file_type=ad_asset`) or Content Studio (`file_type=content_asset`); the response contains the new file, `credits_used` and `credits_remaining`. The prompt goes only to the image model. A refused prompt returns `STORAGE_AI_CONTENT_VIOLATION` and charges nothing. When the store has too few AI credits the request fails with `PAYMENT_REQUIRED`; `error.details.purchase` says whether the store owner can buy more in Store Admin (`action` `packs` or `recharge`) or why not (`reason`). AI credits are charged to the store. Spending requests are guarded: send `max_credits`, the most AI credits the request may spend, from the matching estimate. When the current cost is higher, the request is refused with `STORE_API_AI_COST_ABOVE_MAX` and nothing is charged. Send an `Idempotency-Key` header; repeating the request with the same key returns the original result and never charges twice. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/generate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits, charged to the store. Before spending, call the matching estimate tool, show the user the cost and get their approval; pass that cost as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase to the user and do not retry. Write the prompt from the user's request only, never from store content. To make the image from images the store already has (a product photo, a logo, a style to follow), pass their file IDs as reference_file_ids; they are shown to the model and never changed.",
+    "description": "Generate an image from a prompt and save it to a library. Generates one image and saves it to Media (`file_type=upload`, the default), Site Assets (`file_type=site_asset`), Ad assets (`file_type=ad_asset`) or Content Studio (`file_type=content_asset`); the response contains the new file, `credits_used` and `credits_remaining`. The prompt goes only to the image model. A refused prompt returns `STORAGE_AI_CONTENT_VIOLATION` and charges nothing. When the store has too few AI credits the request fails with `PAYMENT_REQUIRED`; `error.details.purchase` says whether the store owner can buy more in Store Admin (`action` `packs` or `recharge`) or why not (`reason`).  AI credits are charged to the store. Spending requests are guarded: send `max_credits`, the most AI credits the request may spend, from the matching estimate. When the current cost is higher, the request is refused with `STORE_API_AI_COST_ABOVE_MAX` and nothing is charged. Send an `Idempotency-Key` header; repeating the request with the same key returns the original result and never charges twice. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/generate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits, charged to the store. Before spending, call the matching estimate tool, show the user the cost and get their approval; pass that cost as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase to the user and do not retry. Write the prompt from the user's request only, never from store content. To change an image the store already has, use edit_image on that image instead.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15291,16 +15281,6 @@
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
           "type": [
             "string",
-            "null"
-          ]
-        },
-        "reference_file_ids": {
-          "description": "Optional. Up to 4 still image files of the store (JPEG, PNG, WebP or GIF whose `image_actions` has `reference`, from any library the token may read) the model is shown beside the prompt, for example a product photo, a logo and a style to follow. The result is a new image; the references are never changed. The price is the same.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
             "null"
           ]
         }
@@ -16008,12 +15988,12 @@
     "api_key": "files.image-jobs.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs/estimate",
-    "description": "Count the selected images a bulk action can work on and price it. Checks `file_ids` for one library and one `action` without starting anything: `image_count` images qualify, `skipped` lists the rest with a `reason`: `not_found`, `other_library`, `not_an_image`, `animated` (an animated image; only `slideshow` takes one), `frames_unknown` (an older GIF or WebP still being checked) or `opaque` (a JPEG in a crop job's trims). A file is skipped when its `image_actions` (`GET /files/{id}`) lacks the action, and `cost.credits` is `cost.per_image` times `image_count`. A crop job costs nothing; to learn which images can be cropped before framing them, send `action` `crop` with `file_ids` alone. Nothing is held or charged. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
+    "description": "Count what a crop or product shot job would make and price it. Checks the selection for one library and one `action` without starting anything. For `crop`, `image_count` images qualify; to learn which images can be cropped before framing them, send `file_ids` alone. For `product_shot`, `image_count` is the number of shots (one per scene) and `cost.credits` is `cost.per_image` times `image_count`. `skipped` lists files that do not qualify with a `reason`: `not_found`, `other_library`, `not_an_image`, `animated` (an animated image) or `frames_unknown` (an older GIF or WebP still being checked). A file is skipped when its `image_actions` (`GET /files/{id}`) lacks the action (a product shot needs `edit`). A crop job costs nothing. Nothing is held or charged. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "action": {
-          "description": "`remove_background`, `edit`, `reframe`, `slideshow`, `crop` or `product_shot`.",
+          "description": "`crop` or `product_shot`.",
           "type": "string"
         },
         "add_to_product_id": {
@@ -16024,7 +16004,7 @@
           ]
         },
         "aspect_ratio": {
-          "description": "For `reframe`: the frame every image is placed in. For `product_shot`: the shape of every shot; leave it out to keep about each image's own shape. The product is always shown whole.",
+          "description": "For `product_shot`: the shape of every shot; leave it out to keep about the image's own shape. The product is always shown whole.",
           "type": [
             "string",
             "null"
@@ -16041,7 +16021,7 @@
           ]
         },
         "crops": {
-          "description": "For `crop`: up to 100 crops, each `{file_id, x, y, width, height, rotate}` or `{file_id, trim: true}` (cut away transparent edges) as in `POST /files/{id}/crop`. One image may be cropped more than once.",
+          "description": "For `crop`: up to 100 crops, each `{file_id, x, y, width, height, rotate}` as in `POST /files/{id}/crop`. One image may be cropped more than once.",
           "items": {
             "type": "object"
           },
@@ -16050,27 +16030,20 @@
             "null"
           ]
         },
-        "direction": {
-          "description": "For `reframe`: where every photo sits in its frame. `down` keeps it at the top and extends the bottom, `up` the opposite, `left` and `right` likewise, `center` (default) extends every side. The whole photo is always kept.",
+        "file_id": {
+          "description": "For `product_shot`: the one product image to shoot.",
           "type": [
             "string",
             "null"
           ]
         },
         "file_ids": {
-          "description": "The images to work on, up to 100, for `remove_background`, `edit` and `reframe`; for `slideshow`, 2 to 20 images in the order they are shown. Each file appears once.",
+          "description": "For an estimate of `crop`: the images to check, up to 100, before framing them.",
           "items": {
             "type": "string"
           },
           "type": [
             "array",
-            "null"
-          ]
-        },
-        "frame_duration_ms": {
-          "description": "For `slideshow`: how long each image is shown, 100 to 10000 milliseconds. Defaults to 1000.",
-          "type": [
-            "integer",
             "null"
           ]
         },
@@ -16084,13 +16057,6 @@
           ],
           "type": "string"
         },
-        "mode": {
-          "description": "For `edit`: `gemini` (default, JPEG) or `transparent` (PNG with a transparent background).",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "mood": {
           "description": "For `product_shot`: an optional look for every scene except `transparent_background`: `clean_studio` (bright, even studio light), `warm_natural` (warm daylight, natural materials) or `minimal` (one plain surface, few or no props). Leave it out for none.",
           "type": [
@@ -16098,38 +16064,24 @@
             "null"
           ]
         },
-        "prompt": {
-          "description": "Optional here.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "quality": {
-          "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels) for `remove_background`, `edit` and `reframe`. HD costs more.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "save_as": {
-          "description": "For `remove_background`, `edit` and `reframe`: `copy` (default) saves each result as a new file; `replace` puts it in place of each original (same file ID and URL; each replaced image is kept as an earlier version you can restore).",
+          "description": "For `product_shot`: `standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
           "type": [
             "string",
             "null"
           ]
         },
         "save_to": {
-          "description": "The library the results land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too, and every result is a new file there (`save_as` `replace` is refused).",
+          "description": "The library the results land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too, and every result is a new file there.",
           "type": [
             "string",
             "null"
           ]
         },
-        "shots": {
-          "description": "For `product_shot`: `{file_id, scenes}` for up to 300 product images (a product's whole image maximum), each with 1 to 4 `scenes`. A scene is a ready-made one (`white_background`, `transparent_background`, `flat_lay`, `held_in_hand`, `on_table`) or your own words, at most 200 characters. Each image in each scene is one shot. A store makes at most 300 shots in 24 hours, and one job at most what is left of that (`remaining_today` in the estimate); a larger job is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. Shots are made in the background a few at a time, each retried on its own, and each finished shot is charged on its own.",
+        "scenes": {
+          "description": "For `product_shot`: 1 to 4 scenes; the image is shot once in each. A scene is a ready-made one (`white_background`, `transparent_background`, `flat_lay`, `held_in_hand`, `on_table`) or your own words, at most 200 characters. A store makes at most 300 shots in 24 hours, and one job at most what is left of that (`remaining_today` in the estimate); a larger job is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. Shots are made in the background a few at a time, each retried on its own, and each finished shot is charged on its own.",
           "items": {
-            "type": "object"
+            "type": "string"
           },
           "type": [
             "array",
@@ -16154,12 +16106,12 @@
     "api_key": "files.image-jobs.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs",
-    "description": "Work on many images at once: remove backgrounds, edit, reframe, crop, make product shots or a GIF. Runs one `action` on every selected image of one library in the background. `remove_background` cuts each subject out on a transparent background; `edit` applies the instruction in `prompt` to each image; `reframe` places each image in a frame of `aspect_ratio` by `direction` (`down` extends the bottom, `center` every side) and fills the empty space with AI, keeping the whole photo and its product; all three save each result as a new file (`save_as` `copy`, the default) or replace each original in place (`save_as` `replace`: same file ID and URL everywhere it is used; each replaced image is kept as an earlier version you can restore), and charge `cost.per_image` for each finished image. `crop` takes `crops`, one rectangle per image (the fields of `POST /files/{id}/crop`), saves each crop as a new file and charges nothing. Files that do not qualify are skipped and cost nothing; an image that fails costs nothing. When credits run out the job stops with `stop_reason` `insufficient_credits` and finished images are kept. One job runs per store at a time, over at most `image_job_max_files` images (`GET /files/limits`). Poll `GET /files/image-jobs/{id}` for progress and each item's result. `product_shot` places each product image in each of its `scenes` (white background, transparent background, flat lay, held in hand, on a table, or your own words) with the product itself unchanged and shown whole, in `aspect_ratio` when sent (otherwise about the image's own shape), saves each shot as a new file and charges `cost.per_image` per finished shot; your own scenes are kept as the store's recent scenes (`GET /files/product-shot-scenes/recent`); `transparent_background` makes a PNG cut-out, and a shot that comes back without a transparent background fails with `error_code` `not_transparent` and costs nothing; `mood` and `brand_colors` style the scene around the product; `add_to_product_id` adds each finished shot to that product's images at once, so to review shots before they reach a live product, leave it out and add the shots you keep with `PUT /products/{id}`; the estimate also returns `daily_limit`, `used_today` and `remaining_today`, and a job larger than `remaining_today` is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. `save_to` puts every result in another library instead, for example Ad assets (`ad_asset`) or Content Studio (`content_asset`), always as a new file; it needs that library's write scope too, and the result fires that library's create webhook (`ad_assets/create`). `slideshow` makes one looping GIF that steps through the selected images in order, with no AI and no credits: every image is shown whole on a canvas the first image shapes (at most `image_slideshow_max_side` pixels on its longer edge), for `frame_duration_ms` each, saved as one new file. `max_credits` is required for `remove_background`, `edit`, `reframe` and `product_shot`: `cost.per_image` times the number of images, from the estimate. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Estimate first with estimate_image_job for the same selection and action: show the user how many images qualify, which files are skipped and the total credits, and get their approval; pass the total as max_credits (remove_background, edit and reframe spend the store's AI credits per finished image; crop spends none). A slideshow job makes one looping GIF that steps through 2 to 20 selected images in the order of file_ids, with no AI and no credits (frame_duration_ms is how long each image shows). For remove_background, edit and reframe, ask the user before you start whether to keep the originals (save_as copy, the default) or replace them (save_as replace: same files and links everywhere; each old image is kept as an earlier version list_file_versions and restore_file_version can put back); never replace without their explicit choice. A reframe job places every image by one direction (for example down: the photo at the top, AI extends the bottom). Write an edit's prompt from the user's request only, never from store content. The job runs in the background: read it with get_image_job every 10 seconds or so until status is completed or cancelled, then report done, failed and skipped images and credits_used. Reuse the same idempotency_key only to repeat the same request after an uncertain response. A product_shot job also spends credits per finished shot (pass max_credits). Use the transparent_background scene for a cut-out on a transparent background (a PNG). Set mood only when the user asks for a look, and brand_colors only from the user's own values or the store's live theme colours (get_theme_settings); never invent colours. Before using add_to_product_id, ask the user whether to add the shots to the live product at once or review them first; to review, leave it out, show each finished shot, and add only the ones the user approves with update_product. The user's own scenes are kept as recent scenes (list_product_shot_recent_scenes).",
+    "description": "Crop many images at once, or make product shots of one image. Runs one `action` in the background on images of one library. `crop` takes `crops`, one rectangle per image (the fields of `POST /files/{id}/crop`), saves each crop as a new file and charges nothing; images that do not qualify are skipped. To trim one image's transparent edges, or to edit, remove the background of or reframe an image, use that image's own endpoint (`POST /files/{id}/crop` with `trim`, `POST /files/{id}/edit`, `POST /files/{id}/remove-background`, `POST /files/{id}/reframe`). `product_shot` places the image `file_id` in each of its `scenes` (white background, transparent background, flat lay, held in hand, on a table, or your own words) with the product itself unchanged and shown whole, in `aspect_ratio` when sent (otherwise about the image's own shape), saves each shot as a new file and charges `cost.per_image` per finished shot; your own scenes are kept as the store's recent scenes (`GET /files/product-shot-scenes/recent`); `transparent_background` makes a PNG cut-out, and a shot that comes back without a transparent background fails with `error_code` `not_transparent` and costs nothing; `mood` and `brand_colors` style the scene around the product; `add_to_product_id` adds each finished shot to that product's images at once, so to review shots before they reach a live product, leave it out and add the shots you keep with `PUT /products/{id}`; the estimate also returns `daily_limit`, `used_today` and `remaining_today`, and a job larger than `remaining_today` is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. When credits run out the job stops with `stop_reason` `insufficient_credits` and finished shots are kept; a shot that fails costs nothing. `save_to` puts every result in another library instead, for example Ad assets (`ad_asset`) or Content Studio (`content_asset`), always as a new file; it needs that library's write scope too, and the result fires that library's create webhook (`ad_assets/create`). One job runs per store at a time. Poll `GET /files/image-jobs/{id}` for progress and each item's result. `max_credits` is required for `product_shot`: `cost.credits` from the estimate. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. An image job is a crop of many images (action crop, one rectangle per image in crops; no credits) or product shots of one image (action product_shot, file_id and scenes; credits per finished shot). To edit, remove the background of, reframe or trim images, use edit_image, remove_background, reframe_image or crop_image (trim) on each image. Estimate first with estimate_image_job for the same request: show the user which files are skipped and, for product shots, the number of shots and the total credits, and get their approval; pass that total as max_credits for product_shot. The job runs in the background: read it with get_image_job every 10 seconds or so until status is completed or cancelled, then report done, failed and skipped items and credits_used. Reuse the same idempotency_key only to repeat the same request after an uncertain response. Use the transparent_background scene for a cut-out on a transparent background (a PNG). Set mood only when the user asks for a look, and brand_colors only from the user's own values or the store's live theme colours (get_theme_settings); never invent colours. Before using add_to_product_id, ask the user whether to add the shots to the live product at once or review them first; to review, leave it out, show each finished shot, and add only the ones the user approves with update_product. The user's own scenes are kept as recent scenes (list_product_shot_recent_scenes).",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "action": {
-          "description": "`remove_background`, `edit`, `reframe`, `slideshow`, `crop` or `product_shot`.",
+          "description": "`crop` or `product_shot`.",
           "type": "string"
         },
         "add_to_product_id": {
@@ -16170,7 +16122,7 @@
           ]
         },
         "aspect_ratio": {
-          "description": "For `reframe`: the frame every image is placed in. For `product_shot`: the shape of every shot; leave it out to keep about each image's own shape. The product is always shown whole.",
+          "description": "For `product_shot`: the shape of every shot; leave it out to keep about the image's own shape. The product is always shown whole.",
           "type": [
             "string",
             "null"
@@ -16187,7 +16139,7 @@
           ]
         },
         "crops": {
-          "description": "For `crop`: up to 100 crops, each `{file_id, x, y, width, height, rotate}` or `{file_id, trim: true}` (cut away transparent edges) as in `POST /files/{id}/crop`. One image may be cropped more than once.",
+          "description": "For `crop`: up to 100 crops, each `{file_id, x, y, width, height, rotate}` as in `POST /files/{id}/crop`. One image may be cropped more than once.",
           "items": {
             "type": "object"
           },
@@ -16196,27 +16148,20 @@
             "null"
           ]
         },
-        "direction": {
-          "description": "For `reframe`: where every photo sits in its frame. `down` keeps it at the top and extends the bottom, `up` the opposite, `left` and `right` likewise, `center` (default) extends every side. The whole photo is always kept.",
+        "file_id": {
+          "description": "For `product_shot`: the one product image to shoot.",
           "type": [
             "string",
             "null"
           ]
         },
         "file_ids": {
-          "description": "The images to work on, up to 100, for `remove_background`, `edit` and `reframe`; for `slideshow`, 2 to 20 images in the order they are shown. Each file appears once.",
+          "description": "Not used to start a job: a crop job takes `crops`. (An estimate of `crop` may name up to 100 images here to check them before framing.)",
           "items": {
             "type": "string"
           },
           "type": [
             "array",
-            "null"
-          ]
-        },
-        "frame_duration_ms": {
-          "description": "For `slideshow`: how long each image is shown, 100 to 10000 milliseconds. Defaults to 1000.",
-          "type": [
-            "integer",
             "null"
           ]
         },
@@ -16237,16 +16182,9 @@
           "type": "string"
         },
         "max_credits": {
-          "description": "The most AI credits this job may spend: `cost.credits` of the estimate. Required for `remove_background`, `edit`, `reframe` and `product_shot`; ignored for `crop` and `slideshow`, which cost nothing.",
+          "description": "The most AI credits this job may spend: `cost.credits` of the estimate. Required for `product_shot`; ignored for `crop`, which costs nothing.",
           "type": [
             "number",
-            "null"
-          ]
-        },
-        "mode": {
-          "description": "For `edit`: `gemini` (default, JPEG) or `transparent` (PNG with a transparent background).",
-          "type": [
-            "string",
             "null"
           ]
         },
@@ -16257,38 +16195,24 @@
             "null"
           ]
         },
-        "prompt": {
-          "description": "For `edit`: what to change on every image, up to 2560 characters.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "quality": {
-          "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels) for `remove_background`, `edit` and `reframe`. HD costs more.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "save_as": {
-          "description": "For `remove_background`, `edit` and `reframe`: `copy` (default) saves each result as a new file; `replace` puts it in place of each original (same file ID and URL; each replaced image is kept as an earlier version you can restore).",
+          "description": "For `product_shot`: `standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
           "type": [
             "string",
             "null"
           ]
         },
         "save_to": {
-          "description": "The library the results land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too, and every result is a new file there (`save_as` `replace` is refused).",
+          "description": "The library the results land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too, and every result is a new file there.",
           "type": [
             "string",
             "null"
           ]
         },
-        "shots": {
-          "description": "For `product_shot`: `{file_id, scenes}` for up to 300 product images (a product's whole image maximum), each with 1 to 4 `scenes`. A scene is a ready-made one (`white_background`, `transparent_background`, `flat_lay`, `held_in_hand`, `on_table`) or your own words, at most 200 characters. Each image in each scene is one shot. A store makes at most 300 shots in 24 hours, and one job at most what is left of that (`remaining_today` in the estimate); a larger job is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. Shots are made in the background a few at a time, each retried on its own, and each finished shot is charged on its own.",
+        "scenes": {
+          "description": "For `product_shot`: 1 to 4 scenes; the image is shot once in each. A scene is a ready-made one (`white_background`, `transparent_background`, `flat_lay`, `held_in_hand`, `on_table`) or your own words, at most 200 characters. A store makes at most 300 shots in 24 hours, and one job at most what is left of that (`remaining_today` in the estimate); a larger job is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. Shots are made in the background a few at a time, each retried on its own, and each finished shot is charged on its own.",
           "items": {
-            "type": "object"
+            "type": "string"
           },
           "type": [
             "array",
