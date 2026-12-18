@@ -342,9 +342,6 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `edit_image` | `POST /api/2025-01/files/{id}/edit` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `estimate_background_removal` | `POST /api/2025-01/files/{id}/remove-background/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `remove_background` | `POST /api/2025-01/files/{id}/remove-background` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `product_shot_scenes_file` | `POST /api/2025-01/files/{id}/product-shot-scenes` | store:ai.image_generation:write, store:files:read |
-| `list_product_shot_recent_scenes` | `GET /api/2025-01/files/product-shot-scenes/recent` | store:ai.image_generation:write |
-| `remove_product_shot_recent_scene` | `DELETE /api/2025-01/files/product-shot-scenes/recent` | store:ai.image_generation:write |
 | `estimate_image_reframe` | `POST /api/2025-01/files/{id}/reframe/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `reframe_image` | `POST /api/2025-01/files/{id}/reframe` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `get_image_subject` | `GET /api/2025-01/files/{id}/subject` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
@@ -358,7 +355,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_alt_text_job` | `GET /api/2025-01/files/alt-text-jobs/{id}` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `cancel_alt_text_job` | `POST /api/2025-01/files/alt-text-jobs/{id}/cancel` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `estimate_image_job` | `POST /api/2025-01/files/image-jobs/estimate` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `create_image_job` | `POST /api/2025-01/files/image-jobs` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets); `product_shot` also needs store:ai.image_generation:write, and `add_to_product_id` store:products:write |
+| `create_image_job` | `POST /api/2025-01/files/image-jobs` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `get_image_job` | `GET /api/2025-01/files/image-jobs/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
 | `cancel_image_job` | `POST /api/2025-01/files/image-jobs/{id}/cancel` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
 | `estimate_video_generation` | `POST /api/2025-01/files/videos/estimate` | store:ai.image_generation:write |

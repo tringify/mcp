@@ -14185,7 +14185,7 @@
     "api_key": "files.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/limits",
-    "description": "Read supported formats and request limits. Returns the current format, size, image pixel-count, text-length and batch limits. Upload batches use `max_files_per_upload`; lookups use `bulk_lookup_max`; deletions use `bulk_delete_max`. Configure list and picker pagination from their respective page-size values. The AI image fields give the choices and prices of the AI endpoints: `prompt_max_length` (an image prompt), the aspect ratios, `credit_cost_image_*` and `credit_cost_alt_text` (AI credits per image or description), `image_job_max_files` (crops in one crop job), `alt_text_job_max_files`, the `product_shot_*` limits, the reframe zoom range and directions, and `file_versions_max` (earlier versions kept per file). Sample values are illustrative; fetch this endpoint for the current limits. Size limits ending in `_mb` use 1,048,576 bytes per unit. Animated GIF and WebP images may be at most 8 megapixels, and a video at most 10 minutes long. The `video_gen_*` fields are the AI video choices (`POST /files/videos`): lengths in seconds, shapes, qualities and their defaults; `credit_cost_video_per_second` is the AI credits one second costs per quality, so a video costs that times its length; `video_gen_max_in_flight_per_store` and `video_gen_max_per_day_per_store` are the store's caps (videos generating at once, and started in a rolling 24 hours); `video_gen_start_image_types` are the file types a starting image may be. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/limits. Only the connected store is accessible.",
+    "description": "Read supported formats and request limits. Returns the current format, size, image pixel-count, text-length and batch limits. Upload batches use `max_files_per_upload`; lookups use `bulk_lookup_max`; deletions use `bulk_delete_max`. Configure list and picker pagination from their respective page-size values. The AI image fields give the choices and prices of the AI endpoints: `prompt_max_length` (an image prompt), the aspect ratios, `credit_cost_image_*` and `credit_cost_alt_text` (AI credits per image or description), `image_job_max_files` (crops in one crop job), `alt_text_job_max_files`, the reframe zoom range and directions, and `file_versions_max` (earlier versions kept per file). Sample values are illustrative; fetch this endpoint for the current limits. Size limits ending in `_mb` use 1,048,576 bytes per unit. Animated GIF and WebP images may be at most 8 megapixels, and a video at most 10 minutes long. The `video_gen_*` fields are the AI video choices (`POST /files/videos`): lengths in seconds, shapes, qualities and their defaults; `credit_cost_video_per_second` is the AI credits one second costs per quality, so a video costs that times its length; `video_gen_max_in_flight_per_store` and `video_gen_max_per_day_per_store` are the store's caps (videos generating at once, and started in a rolling 24 hours); `video_gen_start_image_types` are the file types a starting image may be. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15988,40 +15988,16 @@
     "api_key": "files.image-jobs.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs/estimate",
-    "description": "Count what a crop or product shot job would make and price it. Checks the selection for one library and one `action` without starting anything. For `crop`, `image_count` images qualify; to learn which images can be cropped before framing them, send `file_ids` alone. For `product_shot`, `image_count` is the number of shots (one per scene) and `cost.credits` is `cost.per_image` times `image_count`. `skipped` lists files that do not qualify with a `reason`: `not_found`, `other_library`, `not_an_image`, `animated` (an animated image) or `frames_unknown` (an older GIF or WebP still being checked). A file is skipped when its `image_actions` (`GET /files/{id}`) lacks the action (a product shot needs `edit`). A crop job costs nothing. Nothing is held or charged. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
+    "description": "Check which selected images a crop job can crop. Checks `file_ids` (or `crops`) for one library without starting anything: `image_count` images can be cropped, and `skipped` lists the rest with a `reason`: `not_found`, `other_library`, `not_an_image`, `animated` (an animated image) or `frames_unknown` (an older GIF or WebP still being checked). A file is skipped when its `image_actions` (`GET /files/{id}`) lacks `crop`. Send `file_ids` alone to learn which images can be cropped before framing them. Nothing is held or charged. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "action": {
-          "description": "`crop` or `product_shot`.",
+          "description": "`crop`.",
           "type": "string"
         },
-        "add_to_product_id": {
-          "description": "For `product_shot`: adds each finished shot to this product's images at once (a `products/update` webhook). Leave it out to review the shots first and add the ones you keep with `PUT /products/{id}`.",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "aspect_ratio": {
-          "description": "For `product_shot`: the shape of every shot; leave it out to keep about the image's own shape. The product is always shown whole.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "brand_colors": {
-          "description": "For `product_shot`: up to 3 brand colours, each `#RRGGBB`, used for the background, surfaces and props of every scene except `white_background` and `transparent_background`. The product itself is never recoloured. Store Admin fills them from the colours of the store's live theme; read them with `GET /storefronts/{storefront_id}/themes/{theme_id}/settings`.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
         "crops": {
-          "description": "For `crop`: up to 100 crops, each `{file_id, x, y, width, height, rotate}` as in `POST /files/{id}/crop`. One image may be cropped more than once.",
+          "description": "Up to 100 crops, each `{file_id, x, y, width, height, rotate}` as in `POST /files/{id}/crop`. One image may be cropped more than once.",
           "items": {
             "type": "object"
           },
@@ -16030,15 +16006,8 @@
             "null"
           ]
         },
-        "file_id": {
-          "description": "For `product_shot`: the one product image to shoot.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "file_ids": {
-          "description": "For an estimate of `crop`: the images to check, up to 100, before framing them.",
+          "description": "The images to check, up to 100, before framing them. Send `file_ids` or `crops`.",
           "items": {
             "type": "string"
           },
@@ -16057,34 +16026,10 @@
           ],
           "type": "string"
         },
-        "mood": {
-          "description": "For `product_shot`: an optional look for every scene except `transparent_background`: `clean_studio` (bright, even studio light), `warm_natural` (warm daylight, natural materials) or `minimal` (one plain surface, few or no props). Leave it out for none.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "quality": {
-          "description": "For `product_shot`: `standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "save_to": {
-          "description": "The library the results land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too, and every result is a new file there.",
+          "description": "The library the crops land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too.",
           "type": [
             "string",
-            "null"
-          ]
-        },
-        "scenes": {
-          "description": "For `product_shot`: 1 to 4 scenes; the image is shot once in each. A scene is a ready-made one (`white_background`, `transparent_background`, `flat_lay`, `held_in_hand`, `on_table`) or your own words, at most 200 characters. A store makes at most 300 shots in 24 hours, and one job at most what is left of that (`remaining_today` in the estimate); a larger job is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. Shots are made in the background a few at a time, each retried on its own, and each finished shot is charged on its own.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
             "null"
           ]
         }
@@ -16106,64 +16051,20 @@
     "api_key": "files.image-jobs.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs",
-    "description": "Crop many images at once, or make product shots of one image. Runs one `action` in the background on images of one library. `crop` takes `crops`, one rectangle per image (the fields of `POST /files/{id}/crop`), saves each crop as a new file and charges nothing; images that do not qualify are skipped. To trim one image's transparent edges, or to edit, remove the background of or reframe an image, use that image's own endpoint (`POST /files/{id}/crop` with `trim`, `POST /files/{id}/edit`, `POST /files/{id}/remove-background`, `POST /files/{id}/reframe`). `product_shot` places the image `file_id` in each of its `scenes` (white background, transparent background, flat lay, held in hand, on a table, or your own words) with the product itself unchanged and shown whole, in `aspect_ratio` when sent (otherwise about the image's own shape), saves each shot as a new file and charges `cost.per_image` per finished shot; your own scenes are kept as the store's recent scenes (`GET /files/product-shot-scenes/recent`); `transparent_background` makes a PNG cut-out, and a shot that comes back without a transparent background fails with `error_code` `not_transparent` and costs nothing; `mood` and `brand_colors` style the scene around the product; `add_to_product_id` adds each finished shot to that product's images at once, so to review shots before they reach a live product, leave it out and add the shots you keep with `PUT /products/{id}`; the estimate also returns `daily_limit`, `used_today` and `remaining_today`, and a job larger than `remaining_today` is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. When credits run out the job stops with `stop_reason` `insufficient_credits` and finished shots are kept; a shot that fails costs nothing. `save_to` puts every result in another library instead, for example Ad assets (`ad_asset`) or Content Studio (`content_asset`), always as a new file; it needs that library's write scope too, and the result fires that library's create webhook (`ad_assets/create`). One job runs per store at a time. Poll `GET /files/image-jobs/{id}` for progress and each item's result. `max_credits` is required for `product_shot`: `cost.credits` from the estimate. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. An image job is a crop of many images (action crop, one rectangle per image in crops; no credits) or product shots of one image (action product_shot, file_id and scenes; credits per finished shot). To edit, remove the background of, reframe or trim images, use edit_image, remove_background, reframe_image or crop_image (trim) on each image. Estimate first with estimate_image_job for the same request: show the user which files are skipped and, for product shots, the number of shots and the total credits, and get their approval; pass that total as max_credits for product_shot. The job runs in the background: read it with get_image_job every 10 seconds or so until status is completed or cancelled, then report done, failed and skipped items and credits_used. Reuse the same idempotency_key only to repeat the same request after an uncertain response. Use the transparent_background scene for a cut-out on a transparent background (a PNG). Set mood only when the user asks for a look, and brand_colors only from the user's own values or the store's live theme colours (get_theme_settings); never invent colours. Before using add_to_product_id, ask the user whether to add the shots to the live product at once or review them first; to review, leave it out, show each finished shot, and add only the ones the user approves with update_product. The user's own scenes are kept as recent scenes (list_product_shot_recent_scenes).",
+    "description": "Crop many images at once. Crops images of one library in the background: `crops` holds one rectangle per image (the fields of `POST /files/{id}/crop`), each crop is saved as a new file, and nothing is charged. Images that do not qualify are skipped. `save_to` puts every crop in another library instead, for example Ad assets (`ad_asset`) or Content Studio (`content_asset`); it needs that library's write scope too, and the result fires that library's create webhook (`ad_assets/create`). One job runs per store at a time. Poll `GET /files/image-jobs/{id}` for progress and each item's result. Every other image change works on one image through its own endpoint: `POST /files/{id}/crop` (with `trim` to cut away transparent edges), `POST /files/{id}/edit`, `POST /files/{id}/remove-background` and `POST /files/{id}/reframe`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. A crop job crops many images at once: action crop with one rectangle per image in crops; it costs nothing. To edit, remove the background of, reframe or trim an image, use edit_image, remove_background, reframe_image or crop_image (trim) on that image. Estimate first with estimate_image_job and tell the user which files are skipped and why. The job runs in the background: read it with get_image_job every 10 seconds or so until status is completed or cancelled, then report done, failed and skipped crops. Reuse the same idempotency_key only to repeat the same request after an uncertain response.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "action": {
-          "description": "`crop` or `product_shot`.",
+          "description": "`crop`.",
           "type": "string"
         },
-        "add_to_product_id": {
-          "description": "For `product_shot`: adds each finished shot to this product's images at once (a `products/update` webhook). Leave it out to review the shots first and add the ones you keep with `PUT /products/{id}`.",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "aspect_ratio": {
-          "description": "For `product_shot`: the shape of every shot; leave it out to keep about the image's own shape. The product is always shown whole.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "brand_colors": {
-          "description": "For `product_shot`: up to 3 brand colours, each `#RRGGBB`, used for the background, surfaces and props of every scene except `white_background` and `transparent_background`. The product itself is never recoloured. Store Admin fills them from the colours of the store's live theme; read them with `GET /storefronts/{storefront_id}/themes/{theme_id}/settings`.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
         "crops": {
-          "description": "For `crop`: up to 100 crops, each `{file_id, x, y, width, height, rotate}` as in `POST /files/{id}/crop`. One image may be cropped more than once.",
+          "description": "Up to 100 crops, each `{file_id, x, y, width, height, rotate}` as in `POST /files/{id}/crop`. One image may be cropped more than once.",
           "items": {
             "type": "object"
           },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "file_id": {
-          "description": "For `product_shot`: the one product image to shoot.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "file_ids": {
-          "description": "Not used to start a job: a crop job takes `crops`. (An estimate of `crop` may name up to 100 images here to check them before framing.)",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
+          "type": "array"
         },
         "idempotency_key": {
           "description": "Stable key for this request, at most 200 characters. A retry with the same key returns the original image or job and never charges twice.",
@@ -16181,47 +16082,17 @@
           ],
           "type": "string"
         },
-        "max_credits": {
-          "description": "The most AI credits this job may spend: `cost.credits` of the estimate. Required for `product_shot`; ignored for `crop`, which costs nothing.",
-          "type": [
-            "number",
-            "null"
-          ]
-        },
-        "mood": {
-          "description": "For `product_shot`: an optional look for every scene except `transparent_background`: `clean_studio` (bright, even studio light), `warm_natural` (warm daylight, natural materials) or `minimal` (one plain surface, few or no props). Leave it out for none.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "quality": {
-          "description": "For `product_shot`: `standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "save_to": {
-          "description": "The library the results land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too, and every result is a new file there.",
+          "description": "The library the crops land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too.",
           "type": [
             "string",
-            "null"
-          ]
-        },
-        "scenes": {
-          "description": "For `product_shot`: 1 to 4 scenes; the image is shot once in each. A scene is a ready-made one (`white_background`, `transparent_background`, `flat_lay`, `held_in_hand`, `on_table`) or your own words, at most 200 characters. A store makes at most 300 shots in 24 hours, and one job at most what is left of that (`remaining_today` in the estimate); a larger job is refused with `STORAGE_PRODUCT_SHOT_DAILY_LIMIT`. Shots are made in the background a few at a time, each retried on its own, and each finished shot is charged on its own.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
             "null"
           ]
         }
       },
       "required": [
         "action",
+        "crops",
         "library",
         "idempotency_key"
       ],
@@ -16236,118 +16107,10 @@
   },
   {
     "ad_assets_scope": "store:marketing:read",
-    "api_key": "files.product-shot-scenes",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/files/{id}/product-shot-scenes",
-    "description": "Suggest scenes for product shots of an image. Looks at the product image (and `product_title` when sent) and suggests 4 scenes for product shots, short phrases in the store's default language to use as `scenes` in a `product_shot` job. Free; a store may ask 20 times an hour. Nothing is made or charged. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/product-shot-scenes. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "description": "Image file id.",
-          "minLength": 1,
-          "type": "string"
-        },
-        "library": {
-          "description": "Select Media, Site Assets, Ad assets (Marketing: images and videos made for ads) or Content Studio (Marketing: private images and videos for social posts; their URLs are signed links that expire at url_expires_at, never publish or store them). Access is checked for this library only.",
-          "enum": [
-            "media",
-            "site_assets",
-            "ad_assets",
-            "content_assets"
-          ],
-          "type": "string"
-        },
-        "product_title": {
-          "description": "The product's name, a hint for the scenes.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "library"
-      ],
-      "type": "object"
-    },
-    "name": "product_shot_scenes_file",
-    "scopes": [
-      "store:ai.image_generation:write",
-      "store:files:read"
-    ],
-    "site_assets_scope": "store:online_store.site_assets:read"
-  },
-  {
-    "api_key": "files.product-shot-scenes.recent",
-    "api_method": "GET",
-    "api_path": "/api/2025-01/files/product-shot-scenes/recent",
-    "description": "List the store's own recent product shot scenes. Returns `scenes`, the store's own scenes (in its words, never the ready-made ones) from its latest `product_shot` jobs, newest first, at most 6. A scene is kept when a job using it starts; using it again moves it to the front. Store Admin offers them as one-click scenes. Free; nothing is made or charged. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/product-shot-scenes/recent. Only the connected store is accessible. Charges no AI credits.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "library": {
-          "description": "Select Media, Site Assets, Ad assets (Marketing: images and videos made for ads) or Content Studio (Marketing: private images and videos for social posts; their URLs are signed links that expire at url_expires_at, never publish or store them). Access is checked for this library only.",
-          "enum": [
-            "media",
-            "site_assets",
-            "ad_assets",
-            "content_assets"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "library"
-      ],
-      "type": "object"
-    },
-    "name": "list_product_shot_recent_scenes",
-    "scopes": [
-      "store:ai.image_generation:write"
-    ]
-  },
-  {
-    "api_key": "files.product-shot-scenes.recent.remove",
-    "api_method": "DELETE",
-    "api_path": "/api/2025-01/files/product-shot-scenes/recent",
-    "description": "Forget one of the store's recent product shot scenes. Removes `scene` from the store's recent scenes and returns the scenes left. A scene that is not kept changes nothing. Jobs and shots already made are not affected. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/files/product-shot-scenes/recent. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "library": {
-          "description": "Select Media, Site Assets, Ad assets (Marketing: images and videos made for ads) or Content Studio (Marketing: private images and videos for social posts; their URLs are signed links that expire at url_expires_at, never publish or store them). Access is checked for this library only.",
-          "enum": [
-            "media",
-            "site_assets",
-            "ad_assets",
-            "content_assets"
-          ],
-          "type": "string"
-        },
-        "scene": {
-          "description": "The scene to forget, exactly as listed.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "scene",
-        "library"
-      ],
-      "type": "object"
-    },
-    "name": "remove_product_shot_recent_scene",
-    "scopes": [
-      "store:ai.image_generation:write"
-    ]
-  },
-  {
-    "ad_assets_scope": "store:marketing:read",
     "api_key": "files.image-jobs.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/image-jobs/{id}",
-    "description": "Read a bulk image job's progress, credits used and results. `id` is a job ID, or `current` for the store's latest job. `status` is `running`, `completed` or `cancelled`; `stop_reason` and a readable `stop_message` explain a stopped job. `done`, `failed` and `skipped` count processed images out of `total`; `credits_used` is what the job has charged so far. `items` lists every image in order with its `status` (`pending`, `processing`, `done`, `failed` or `skipped`), an `error_code` when it failed or was skipped (for example `content_refused`, or `not_transparent` for a transparent product shot that came back without a transparent background; neither is charged), and `result_file_id` once done (the new file, or the original's ID after a replace). Only jobs of libraries the token can read are found. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/image-jobs/{id}. Only the connected store is accessible. Charges no AI credits.",
+    "description": "Read a crop job's progress and results. `id` is a job ID, or `current` for the store's latest job. `status` is `running`, `completed` or `cancelled`; `stop_reason` and a readable `stop_message` explain a stopped job. `done`, `failed` and `skipped` count processed images out of `total`. `items` lists every crop in order with its `status` (`pending`, `processing`, `done`, `failed` or `skipped`), an `error_code` when it failed or was skipped (for example `crop_outside_image`), and `result_file_id` once done (the new file). Only jobs of libraries the token can read are found. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/image-jobs/{id}. Only the connected store is accessible. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -16384,7 +16147,7 @@
     "api_key": "files.image-jobs.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs/{id}/cancel",
-    "description": "Stop a running bulk image job. Stops the job at once: images already finished are kept (and were charged); images not started, and an image still being made, are skipped with `error_code` `cancelled`, saved nowhere and cost nothing. `id` is a job ID or `current`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs/{id}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
+    "description": "Stop a running crop job. Stops the job at once: crops already finished are kept; crops not started, and one still being made, are skipped with `error_code` `cancelled` and saved nowhere. `id` is a job ID or `current`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs/{id}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {

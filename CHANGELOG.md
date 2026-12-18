@@ -1,10 +1,11 @@
 # Changelog
 
-## Image jobs: crops and one-image product shots (19 December 2026)
+## Image jobs are crop jobs; product shots removed (19 December 2026)
 
-- `create_image_job` and `estimate_image_job` take two actions: `crop` (one rectangle per image in `crops`) and `product_shot`. A product shot job shoots one image: `file_id` and its `scenes` replace `shots`.
+- `create_image_job` and `estimate_image_job` take one action, `crop`: one rectangle per image in `crops`. A crop job costs no AI credits, and the job no longer reports `credits_per_image`, `credits_used` or an estimate `cost`.
+- Removed product shots: the `product_shot` job action, `product_shot_scenes_file`, `list_product_shot_recent_scenes` and `remove_product_shot_recent_scene`, and the `product_shot_*` fields of `get_file_limits`.
 - Removed the `remove_background`, `edit`, `reframe` and `slideshow` job actions, and `{file_id, trim: true}` items in crop jobs. Edit, remove the background of, reframe or trim one image at a time with `edit_image`, `remove_background`, `reframe_image` and `crop_image`.
-- `generate_image` and `estimate_image_generation` no longer take `reference_file_ids`, and `image_actions` no longer lists `reference` or `slideshow`. `get_file_limits` no longer returns `image_reference_max`, `product_shot_max_images` or the `image_slideshow_*` fields.
+- `generate_image` and `estimate_image_generation` no longer take `reference_file_ids`, and `image_actions` no longer lists `reference` or `slideshow`. `get_file_limits` no longer returns `image_reference_max` or the `image_slideshow_*` fields.
 
 ## Inbox: last-activity dates and long conversations — 17 December 2026
 
