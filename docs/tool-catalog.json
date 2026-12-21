@@ -35833,7 +35833,7 @@
       "additionalProperties": false,
       "properties": {
         "base": {
-          "description": "The value you read for each setting you send, keyed by setting name. Optional.",
+          "description": "The value you read for every setting you send, keyed by setting name. Optional; when sent, it must cover them all.",
           "type": [
             "object",
             "null"
