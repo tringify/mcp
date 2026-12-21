@@ -1,5 +1,11 @@
 # Changelog
 
+## Inbox email: only forwarded email is kept (21 December 2026)
+
+- A new email reaches the Inbox only when the store's support mailbox forwarded it (Gmail, Google Workspace or Microsoft 365 forwarding from the support address). Replies to emails sent from the Inbox are always kept. Anything else is held as spam without its attachments, up to 200 a day, and dropped after that. Nothing is bounced.
+- `update_inbox_email` no longer takes `forwarded_only`, and `get_inbox_email` no longer returns it.
+- `get_inbox_email` returns `support_address_required` (no support address is set, so new email is held as spam) and `held_today` (new emails held today).
+
 ## Integrations: two more statuses (21 December 2026)
 
 - `list_integrations` can return `quiet` (support email worked, but no forwarded email has arrived for 30 days; check forwarding) and `plan_required` (the stores plan doesnt include the integration; its `action` is `upgrade`).
