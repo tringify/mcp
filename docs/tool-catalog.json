@@ -45458,10 +45458,38 @@
     "api_key": "message-templates.types",
     "api_method": "GET",
     "api_path": "/api/2025-01/message-templates/types",
-    "description": "List supported customer message types. Returns every message type, its `type_info`, its supported template channels and its `data_schema`: the values its templates read, in the same shape and with the same paths as the email of the type (`{{ order.number }}`). Promotional types (`type_info.category.key` `promotional`) also have the per-send `message` root (`message.opt_out_url`, the text's opt-out link); no other type has it. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `conditions` (what every send also needs, such as its channel switched on and the customer's contact, and its default), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, `switched_by` (only on a required type that a setting sends at all, such as Newsletter Confirmation and Customer settings: that setting's `key` and `label`), and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/message-templates/types. Only the connected store is accessible.",
+    "description": "List supported customer message types. Returns every message type, its `type_info` and its supported template channels. With `include=data_schema` each also has its `data_schema`: the values its templates read, in the same shape and with the same paths as the email of the type (`{{ order.number }}`). Promotional types (`type_info.category.key` `promotional`) also have the per-send `message` root (`message.opt_out_url`, the text's opt-out link); no other type has it. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `conditions` (what every send also needs, such as its channel switched on and the customer's contact, and its default), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, `switched_by` (only on a required type that a setting sends at all, such as Newsletter Confirmation and Customer settings: that setting's `key` and `label`), and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/message-templates/types. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
-      "properties": {},
+      "properties": {
+        "channel": {
+          "description": "Only types for this channel: `sms` or `whatsapp`.",
+          "enum": [
+            "sms",
+            "whatsapp"
+          ],
+          "type": "string"
+        },
+        "include": {
+          "description": "`data_schema` adds each row's `data_schema`, the values its template reads. It is large (tens of KB a row), so ask for it with `type` or a `limit` of 10 or fewer, or read one template with Get a message template.",
+          "enum": [
+            "data_schema"
+          ],
+          "type": "string"
+        },
+        "limit": {
+          "description": "Page size, 1 to 100. Without it every row is returned.",
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page number from 1, used with `limit`. `total` in the response counts the rows that match across all pages.",
+          "type": "integer"
+        },
+        "type": {
+          "description": "Only this message type, such as `order_confirmation`.",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "name": "list_message_template_types",
@@ -45473,10 +45501,38 @@
     "api_key": "message-templates.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/message-templates",
-    "description": "List SMS and WhatsApp templates. Returns a separate template row for each message type and channel. SMS and WhatsApp content is never shared implicitly. Each row carries `type_info` for its message type. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `conditions` (what every send also needs, such as its channel switched on and the customer's contact, and its default), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, `switched_by` (only on a required type that a setting sends at all, such as Newsletter Confirmation and Customer settings: that setting's `key` and `label`), and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Each row has its `id` (the ID its translations use), `default_locale` and `default_label` (the language of `content`), `translations`: its state in every other store language (`translated`, `outdated` or `not_translated`, with `updated_at` of the translation), and `translations_updated_at`. Read and write the other languages with the message template translation endpoints. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/message-templates. Only the connected store is accessible.",
+    "description": "List SMS and WhatsApp templates. Returns a separate template row for each message type and channel. SMS and WhatsApp content is never shared implicitly. The list is for browsing: Get a message template also returns the `data_schema` of its type (the values the template reads), and `include=data_schema` adds it to every row here. Each row carries `type_info` for its message type. `type_info` is the notification type worded in English: `name`, a one-line `description`, `sent_when` (what triggers it, its delays, and when it is skipped or never sent), `category` (the platform's fixed category of the type: `key` `authentication` for sign-in, contact confirmation and order tracking codes, `transactional` for messages about something the customer did or asked for, or `promotional` for messages inviting the customer back, whose texts need marketing consent and print their opt-out link; with its `label` and one-line `description`), `conditions` (what every send also needs, such as its channel switched on and the customer's contact, and its default), `channels` (`email`, `sms`, `whatsapp`), `required` (true when the merchant cannot switch it off), `related_settings`, the settings that control it, each a fixed `key` with a `label`, `switched_by` (only on a required type that a setting sends at all, such as Newsletter Confirmation and Customer settings: that setting's `key` and `label`), and `tax_details` (true for the emails that are financial documents: Order Placed, Order Updated and the four refund emails; such an email always shows the order's or the refund's tax breakdown where its code places `{% render 'tax_details' %}`, and at the end of the email when it doesn't; no other email shows it). Each row has its `id` (the ID its translations use), `default_locale` and `default_label` (the language of `content`), `translations`: its state in every other store language (`translated`, `outdated` or `not_translated`, with `updated_at` of the translation), and `translations_updated_at`. Read and write the other languages with the message template translation endpoints. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/message-templates. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
-      "properties": {},
+      "properties": {
+        "channel": {
+          "description": "Only templates for this channel: `sms` or `whatsapp`.",
+          "enum": [
+            "sms",
+            "whatsapp"
+          ],
+          "type": "string"
+        },
+        "include": {
+          "description": "`data_schema` adds each row's `data_schema`, the values its template reads. It is large (tens of KB a row), so ask for it with `type` or a `limit` of 10 or fewer, or read one template with Get a message template.",
+          "enum": [
+            "data_schema"
+          ],
+          "type": "string"
+        },
+        "limit": {
+          "description": "Page size, 1 to 100. Without it every row is returned.",
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page number from 1, used with `limit`. `total` in the response counts the rows that match across all pages.",
+          "type": "integer"
+        },
+        "type": {
+          "description": "Only this message type, such as `order_confirmation`.",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "name": "list_message_templates",

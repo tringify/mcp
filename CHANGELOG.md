@@ -1,5 +1,10 @@
 # Changelog
 
+## Message template lists are light (22 December 2026)
+
+- `list_message_templates` and `list_message_template_types` no longer carry each row's `data_schema`, which made them too large to return. Read one template with `get_message_template` for its schema, or pass `include: data_schema`.
+- Both take `channel`, `type`, `limit` (1 to 100) and `page`, and return `total`.
+
 ## Customer messages, Content Studio and Integrations permissions (22 December 2026)
 
 - Email Marketing is now three permissions. **Customer messages** (`customer_messages`): customer emails and their design, email history, SMS and WhatsApp channels, templates and history, and customer notification settings. **Marketing** (`marketing`): campaigns, the campaign library, cart links and Ad assets. **Content Studio** (`content_studio`): social posts and the Content Studio library. Each tool asks for its own one.
