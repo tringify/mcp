@@ -5,6 +5,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
 | `get_product_limits` | `GET /api/2025-01/products/limits` | store:products:read |
+| `preview_product` | `POST /api/2025-01/products/{id}/preview` | store:products:read |
 | `list_products` | `GET /api/2025-01/products` | store:products:read |
 | `get_product` | `GET /api/2025-01/products/{id}` | store:products:read |
 | `get_product_quantity_pricing` | `GET /api/2025-01/products/{id}/quantity-pricing` | store:products:read |
@@ -255,6 +256,8 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_metaobject_limits` | `GET /api/2025-01/metaobject_definitions/limits` | store:metaobjects:read |
 | `list_metaobject_definitions` | `GET /api/2025-01/metaobject_definitions` | store:metaobjects:read |
 | `get_metaobject_definition` | `GET /api/2025-01/metaobject_definitions/{definitionId}` | store:metaobjects:read |
+| `get_metaobject_definition_translation` | `GET /api/2025-01/metaobject_definitions/{definitionId}/translations/{locale}` | store:metaobjects:read |
+| `set_metaobject_definition_translation` | `PUT /api/2025-01/metaobject_definitions/{definitionId}/translations/{locale}` | store:metaobjects:read, store:settings.languages:write |
 | `create_metaobject_definition` | `POST /api/2025-01/metaobject_definitions` | store:metaobjects:write |
 | `update_metaobject_definition` | `PUT /api/2025-01/metaobject_definitions/{definitionId}` | store:metaobjects:write |
 | `delete_metaobject_definition` | `DELETE /api/2025-01/metaobject_definitions/{definitionId}` | store:metaobjects:write |
@@ -566,7 +569,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_email_reply_to` | `GET /api/2025-01/email/reply-to` | store:settings.email:read |
 | `update_email_reply_to` | `PUT /api/2025-01/email/reply-to` | store:settings.email:write |
 | `update_email_reply_to_modes` | `PUT /api/2025-01/email/reply-to/modes` | store:settings.email:write |
-| `get_email_suppression` | `GET /api/2025-01/email/suppressions` | store:settings.email:read |
+| `get_email_suppression` | `POST /api/2025-01/email/suppressions/check` | store:settings.email:read |
 | `create_email_sender` | `POST /api/2025-01/email/senders` | store:settings.email:write |
 | `delete_email_sender` | `DELETE /api/2025-01/email/senders/{addressId}` | store:settings.email:write |
 | `set_default_email_sender` | `PUT /api/2025-01/email/senders/{addressId}/default` | store:settings.email:write |
@@ -579,8 +582,6 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_email_domain` | `GET /api/2025-01/email/domains/{domainId}` | store:settings.email:read |
 | `check_email_domain_removal` | `GET /api/2025-01/email/domains/{domainId}/removal-check` | store:settings.email:read |
 | `check_email_sender_removal` | `GET /api/2025-01/email/senders/{addressId}/removal-check` | store:settings.email:read |
-| `list_email_history` | `GET /api/2025-01/email/history` | store:settings.email:read |
-| `get_email_statistics` | `GET /api/2025-01/email/statistics` | store:settings.email:read |
 | `list_email_suppressions` | `GET /api/2025-01/email/suppression-history` | store:settings.email:read |
 | `lift_email_suppression` | `POST /api/2025-01/email/suppressions/lift` | store:settings.email:write |
 | `request_verification_code` | `POST /api/2025-01/verification-codes` | store:settings.domains:write or store:settings.email:write (the one of the requested action) |
@@ -791,6 +792,16 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `candidates_location_fulfillment_providers` | `GET /api/2025-01/locations/fulfillment-providers/candidates` | store:locations:read |
 | `set_location_fulfillment_providers` | `PUT /api/2025-01/locations/{id}/fulfillment-provider` | store:locations:write |
 | `clear_location_fulfillment_providers` | `DELETE /api/2025-01/locations/{id}/fulfillment-provider` | store:locations:write |
+| `get_package_profile_limits` | `GET /api/2025-01/locations/package-profiles/limits` | store:locations:read |
+| `list_package_profiles` | `GET /api/2025-01/locations/package-profiles` | store:locations:read |
+| `create_package_profile` | `POST /api/2025-01/locations/package-profiles` | store:locations:write |
+| `update_package_profile` | `PUT /api/2025-01/locations/package-profiles/{id}` | store:locations:write |
+| `delete_package_profile` | `DELETE /api/2025-01/locations/package-profiles/{id}` | store:locations:write |
+| `list_package_rules` | `GET /api/2025-01/locations/package-rules` | store:locations:read |
+| `create_package_rule` | `POST /api/2025-01/locations/package-rules` | store:locations:write |
+| `update_package_rule` | `PUT /api/2025-01/locations/package-rules/{id}` | store:locations:write |
+| `reorder_package_rules` | `PUT /api/2025-01/locations/package-rules/reorder` | store:locations:write |
+| `delete_package_rule` | `DELETE /api/2025-01/locations/package-rules/{id}` | store:locations:write |
 
 ## Domains and DNS
 
@@ -1189,6 +1200,7 @@ Fake Pay is a simulator and moves no real money. Use `get_order` and the ordinar
 | `add_order_note` | `POST /api/2025-01/orders/{orderId}/notes` | store:orders:write |
 | `update_order_note` | `PATCH /api/2025-01/orders/{orderId}/notes/{noteId}` | store:orders:write |
 | `delete_order_note` | `DELETE /api/2025-01/orders/{orderId}/notes/{noteId}` | store:orders:write |
+| `preview_order_number` | `GET /api/2025-01/orders/settings/number-preview` | store:orders:read |
 
 ## Order tags
 
@@ -1287,6 +1299,8 @@ A return is a customer's request to send back items of a delivered order, for a 
 | `close_return` | `POST /api/2025-01/returns/{id}/close` | store:orders:write |
 | `retry_return_booking` | `POST /api/2025-01/returns/{id}/retry-booking` | store:orders:write |
 | `switch_return_to_self_ship` | `POST /api/2025-01/returns/{id}/switch-to-self-ship` | store:orders:write |
+| `get_exchanges_settings` | `GET /api/2025-01/exchanges/settings` | store:orders:read |
+| `update_exchanges_settings` | `PUT /api/2025-01/exchanges/settings` | store:orders:write |
 
 ## Customer settings, tags on customers and merging
 
@@ -1349,10 +1363,13 @@ Verification tags prove ownership of the store's domains to services such as sea
 | `get_general_settings_limits` | `GET /api/2025-01/settings/general/limits` | store:settings.general:read |
 | `get_general_settings` | `GET /api/2025-01/settings/general` | store:settings.general:read |
 | `update_general_settings` | `PUT /api/2025-01/settings/general` | store:settings.general:write |
+| `list_content_checks` | `GET /api/2025-01/content-checks` | store:settings.general:read |
+| `recheck_content_check` | `POST /api/2025-01/content-checks/{id}/recheck` | store:settings.general:write |
+| `list_integrationss` | `GET /api/2025-01/integrations` | store:customers:read, store:marketing:read |
 
 ## Inbox
 
-Read and answer the store's customer messages: email (including contact-form messages), Instagram and Messenger. `list_inbox_messages` filters by channel, status (`open`, `archived`, `spam`), sender, unread and last activity (`date_from` / `date_to`); `get_inbox_message` returns the full text of the latest 500 messages with `can_reply` and `reply_window_ends_at` (`older_messages` says when there are more; pass `before` with the oldest message id for the 500 before it). `reply_to_inbox_message` and `create_inbox` send a real message to the customer: show the merchant the exact text and get approval first, and never retry an uncertain send without reading the message again. On Instagram and Messenger a connected tool can reply only within 24 hours of the customer's last message; after that only a person on the store's team can reply, from Store Admin or the Tringify app (`INBOX_REPLY_PERSON_ONLY`). `create_inbox_attachments` returns an upload link for a file to attach. `get_inbox_email` and `update_inbox_email` read and change the store's Inbox address and where customers' replies go; `update_email_reply_to_modes` chooses where replies to transactional and marketing emails go (`support`, `inbox` or `none`). `delete_inbox_message` and `bulk_delete_inbox_messages` delete permanently.
+Read and answer the store's customer messages: email, including contact-form messages. `list_inbox_messages` filters by status (`open`, `archived`, `spam`), sender, unread and last activity (`date_from` / `date_to`); `get_inbox_message` returns the full text of the latest 500 messages with `can_reply` (the conversation has an email address a reply can go to; `older_messages` says when there are more; pass `before` with the oldest message id for the 500 before it). `reply_to_inbox_message` and `create_inbox` send a real email to the customer from the store's sending address: show the merchant the exact text and get approval first, and never retry an uncertain send without reading the message again. `create_inbox_attachments` returns an upload link for a file to attach. `get_inbox_email` and `update_inbox_email` read and change the store's Inbox address and where customers' replies go; `update_email_reply_to_modes` chooses where replies to transactional and marketing emails go (`support`, `inbox` or `none`). `delete_inbox_message` and `bulk_delete_inbox_messages` delete permanently.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |

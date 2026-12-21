@@ -1,5 +1,13 @@
 # Changelog
 
+## Inbox: email only (21 December 2026)
+
+- The Inbox holds email and contact-form messages only: Instagram and Messenger conversations are removed. `list_inbox_messages` no longer takes a `channel` filter, and `channel` is `email` or `contact_form`.
+- Removed from conversations: `reply_window_ends_at` and `contact_avatar_url`. `can_reply` now says whether the conversation has an email address a reply can go to.
+- `reply_to_inbox_message` replies by email only; `INBOX_REPLY_PERSON_ONLY` and the Instagram and Messenger attachment limits are removed, and `get_inbox_limits` no longer returns them.
+- The `direct_messages/create` webhook topic covers email and contact-form messages.
+- The tool inventory now lists package profiles and rules, exchange settings, metaobject definition translations, content checks, integrations, `preview_product` and `preview_order_number`.
+
 ## Image jobs are crop jobs; product shots removed (19 December 2026)
 
 - `create_image_job` and `estimate_image_job` take one action, `crop`: one rectangle per image in `crops`. A crop job costs no AI credits, and the job no longer reports `credits_per_image`, `credits_used` or an estimate `cost`.
