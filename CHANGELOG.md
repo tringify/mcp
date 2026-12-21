@@ -1,5 +1,10 @@
 # Changelog
 
+## Headless permission (22 December 2026)
+
+- Headless storefront tools (`list_headless_storefronts`, `get_headless_storefront`, `create_headless_storefront`, `update_headless_storefront`, `delete_headless_storefront`, `create_headless_key`, `revoke_headless_key`, `get_headless_key_usage`) now ask for the Headless permission (`settings.headless`) instead of Storefronts. The Store API scopes stay `read_headless` and `write_headless`.
+- The `read_translations` and `write_translations` scopes are described as what they cover: the stores languages, and the translations of every resource, each with that resources own scope.
+
 ## Inbox email: only forwarded email is kept (21 December 2026)
 
 - A new email reaches the Inbox only when the store's support mailbox forwarded it (Gmail, Google Workspace or Microsoft 365 forwarding from the support address). Replies to emails sent from the Inbox are always kept. Anything else is held as spam without its attachments, up to 200 a day, and dropped after that. Nothing is bounced.
@@ -8,7 +13,7 @@
 
 ## Integrations: two more statuses (21 December 2026)
 
-- `list_integrations` can return `quiet` (support email worked, but no forwarded email has arrived for 30 days; check forwarding) and `plan_required` (the stores plan doesnt include the integration; its `action` is `upgrade`).
+- `list_integrations` can return `quiet` (support email worked, but no forwarded email has arrived for 30 days; check forwarding) and `plan_required` (the store’s plan doesn’t include the integration; its `action` is `upgrade`).
 - `needs_reconnect` is labelled "Reconnect needed".
 - A Facebook Page and its Instagram account connect to one store at a time.
 

@@ -24231,7 +24231,7 @@
     "api_key": "social_posts.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/social-posts/{id}",
-    "description": "Change a draft, scheduled or failed post. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/social-posts/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Change a draft, scheduled, failed or cancelled post. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/social-posts/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -26028,13 +26028,6 @@
       "properties": {
         "change_address": {
           "description": "true gives the store a new Inbox address.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "forwarded_only": {
-          "description": "true accepts only email that came through the store's support address; anything else goes to spam. Replies to emails sent from the Inbox are always accepted.",
           "type": [
             "boolean",
             "null"
@@ -37231,7 +37224,7 @@
     },
     "name": "list_headless_storefronts",
     "scopes": [
-      "store:online_store.storefronts:read"
+      "store:settings.headless:read"
     ]
   },
   {
@@ -37255,7 +37248,7 @@
     },
     "name": "get_headless_storefront",
     "scopes": [
-      "store:online_store.storefronts:read"
+      "store:settings.headless:read"
     ]
   },
   {
@@ -37296,7 +37289,7 @@
     },
     "name": "create_headless_storefront",
     "scopes": [
-      "store:online_store.storefronts:write"
+      "store:settings.headless:write"
     ]
   },
   {
@@ -37349,7 +37342,7 @@
     },
     "name": "update_headless_storefront",
     "scopes": [
-      "store:online_store.storefronts:write"
+      "store:settings.headless:write"
     ]
   },
   {
@@ -37373,7 +37366,7 @@
     },
     "name": "delete_headless_storefront",
     "scopes": [
-      "store:online_store.storefronts:write"
+      "store:settings.headless:write"
     ]
   },
   {
@@ -37407,7 +37400,7 @@
     },
     "name": "create_headless_key",
     "scopes": [
-      "store:online_store.storefronts:write"
+      "store:settings.headless:write"
     ]
   },
   {
@@ -37437,7 +37430,7 @@
     },
     "name": "revoke_headless_key",
     "scopes": [
-      "store:online_store.storefronts:write"
+      "store:settings.headless:write"
     ]
   },
   {
@@ -37473,7 +37466,7 @@
     },
     "name": "get_headless_key_usage",
     "scopes": [
-      "store:online_store.storefronts:read"
+      "store:settings.headless:read"
     ]
   },
   {
