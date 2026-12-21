@@ -3,7 +3,7 @@
 ## Message template lists are light (22 December 2026)
 
 - `list_message_templates` and `list_message_template_types` no longer carry each row's `data_schema`, which made them too large to return. Read one template with `get_message_template` for its schema, or pass `include: data_schema`.
-- Both take `channel`, `type`, `limit` (1 to 100) and `page`, and return `total`.
+- Both take `channel`, `type`, `limit` (1 to 100, default 25) and `page`, and return `total`.
 
 ## Customer messages, Content Studio and Integrations permissions (22 December 2026)
 

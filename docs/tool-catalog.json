@@ -45478,7 +45478,7 @@
           "type": "string"
         },
         "limit": {
-          "description": "Page size, 1 to 100. Without it every row is returned.",
+          "description": "Page size, 1 to 100. Default 25.",
           "type": "integer"
         },
         "page": {
@@ -45521,7 +45521,7 @@
           "type": "string"
         },
         "limit": {
-          "description": "Page size, 1 to 100. Without it every row is returned.",
+          "description": "Page size, 1 to 100. Default 25.",
           "type": "integer"
         },
         "page": {
