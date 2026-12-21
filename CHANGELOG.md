@@ -1,5 +1,11 @@
 # Changelog
 
+## Integrations: two more statuses (21 December 2026)
+
+- `list_integrations` can return `quiet` (support email worked, but no forwarded email has arrived for 30 days; check forwarding) and `plan_required` (the stores plan doesnt include the integration; its `action` is `upgrade`).
+- `needs_reconnect` is labelled "Reconnect needed".
+- A Facebook Page and its Instagram account connect to one store at a time.
+
 ## Inbox: email only (21 December 2026)
 
 - The Inbox holds email and contact-form messages only: Instagram and Messenger conversations are removed. `list_inbox_messages` no longer takes a `channel` filter, and `channel` is `email` or `contact_form`.
