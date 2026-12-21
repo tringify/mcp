@@ -1,5 +1,12 @@
 # Changelog
 
+## Customer messages, Content Studio and Integrations permissions (22 December 2026)
+
+- Email Marketing is now three permissions. **Customer messages** (`customer_messages`): customer emails and their design, email history, SMS and WhatsApp channels, templates and history, and customer notification settings. **Marketing** (`marketing`): campaigns, the campaign library, cart links and Ad assets. **Content Studio** (`content_studio`): social posts and the Content Studio library. Each tool asks for its own one.
+- **Integrations** (`settings.integrations`) now covers support email too: `get_inbox_email` and `update_inbox_email` ask for it, and `list_integrations` returns every integration with it.
+- File tools for the Content Studio library ask for Content Studio; Ad assets stay with Marketing.
+- Connections approved before keep what they could do: they hold the new permissions too.
+
 ## Headless permission (22 December 2026)
 
 - Headless storefront tools (`list_headless_storefronts`, `get_headless_storefront`, `create_headless_storefront`, `update_headless_storefront`, `delete_headless_storefront`, `create_headless_key`, `revoke_headless_key`, `get_headless_key_usage`) now ask for the Headless permission (`settings.headless`) instead of Storefronts. The Store API scopes stay `read_headless` and `write_headless`.

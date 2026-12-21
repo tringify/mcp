@@ -14213,6 +14213,7 @@
     "api_key": "files.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/limits",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Read supported formats and request limits. Returns the current format, size, image pixel-count, text-length and batch limits. Upload batches use `max_files_per_upload`; lookups use `bulk_lookup_max`; deletions use `bulk_delete_max`. Configure list and picker pagination from their respective page-size values. The AI image fields give the choices and prices of the AI endpoints: `prompt_max_length` (an image prompt), the aspect ratios, `credit_cost_image_*` and `credit_cost_alt_text` (AI credits per image or description), `image_job_max_files` (crops in one crop job), `alt_text_job_max_files`, the reframe zoom range and directions, and `file_versions_max` (earlier versions kept per file). Sample values are illustrative; fetch this endpoint for the current limits. Size limits ending in `_mb` use 1,048,576 bytes per unit. Animated GIF and WebP images may be at most 8 megapixels, and a video at most 10 minutes long. The `video_gen_*` fields are the AI video choices (`POST /files/videos`): lengths in seconds, shapes, qualities and their defaults; `credit_cost_video_per_second` is the AI credits one second costs per quality, so a video costs that times its length; `video_gen_max_in_flight_per_store` and `video_gen_max_per_day_per_store` are the store's caps (videos generating at once, and started in a rolling 24 hours); `video_gen_start_image_types` are the file types a starting image may be. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
@@ -14244,6 +14245,7 @@
     "api_key": "files.quota",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/quota",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Read the store's used storage, file count and allowances. Media, Site Assets, Ad assets and Content Studio share this allowance. `used_bytes` reports counted file storage and excludes space reserved for uploads still in progress. `quota_bytes - used_bytes` is therefore not guaranteed upload capacity. Creating upload intents checks committed and reserved usage together. The `_gb` fields use 1,073,741,824 bytes per unit. `used_files` counts the files of all four libraries together, one per file whatever its size; `file_limit` is the plan's maximum. Uploads still in progress also hold a file slot, so `file_limit - used_files` is not guaranteed upload capacity either. An upload that would pass the file limit fails with `STORAGE_FILE_LIMIT_REACHED`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/quota. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
@@ -14275,6 +14277,7 @@
     "api_key": "files.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/files",
+    "content_assets_scope": "store:content_studio:read",
     "description": "List files in one library. Defaults to Media (`type=upload`); use `type=site_asset` for Site Assets, `type=ad_asset` for Ad assets or `type=content_asset` for the Content Studio library. Content Studio files are private: their `url`, `display_url`, `preview_url`, `download_url` and `thumbnail_display_url` are signed links that stop working at `url_expires_at` (15 minutes after the read), and they have no `cdn_url`; read the file again for fresh links. `sort` selects the order; the default is `newest`, by upload time. Every order uses the file ID as a tie-breaker. `media` filters the media type and `search` matches `original_filename` case-insensitively. Use `next_cursor` for the following page and `previous_cursor` for the page before; each is present only when that page exists. Pass returned cursors unchanged with the same library, media filter, search and sort, and reset the cursor when changing any of them. An unknown `sort` is rejected. `total` is counted when the cursor walk begins and is carried through later pages; it is not a live count or a snapshot of the library. An omitted `limit` uses `list_page_size`; an invalid or oversized limit is rejected. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
@@ -14343,6 +14346,7 @@
     "api_key": "files.upload-intents.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/upload-intents",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Reserve storage and obtain signed upload requests. Creates one intent for each item, in request order. Upload each original file body with HTTPS PUT to its returned `url` within `expires_in` seconds, including every returned signed header unchanged. The headers are part of the signature; the example values are illustrative. Do not send the Store API bearer token to that URL. The declared byte size must match the uploaded body. A new create request creates new intents; keep their IDs to recover interrupted uploads. After validation, video and 3D preview work starts automatically for Store API uploads. Preview completion is separate from the original becoming ready. An `intent_id` is an upload ID, not a file ID: products, collections, metafields and every other resource take the file ID, which is `file.id` in the upload's `ready` result and can differ from `intent_id`. Giving a resource an upload ID returns `FILE_REF_UPLOAD_PROCESSING` (HTTP 409) while the upload is still processing, `FILE_REF_UPLOAD_ID` naming the file ID once it is ready, or `FILE_REF_UPLOAD_FAILED` if it was rejected or expired. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/upload-intents. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -14406,6 +14410,7 @@
     "api_key": "files.upload-intents.finalize",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/upload-intents/finalize",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Check uploaded files and begin validation. Call after each signed PUT attempt has finished, including an attempt whose response was lost. Send at most `max_files_per_upload` intent IDs. The library and creating identity must match: app uploads belong to the app installation, and other uploads to their creating user. Finalize returns per-intent results; `processing` means validation is still running and only `ready` makes the file available. A missing uploaded body can be rejected. HTTP 200 does not mean every file was accepted: inspect each intent's `status` and optional `error`. Attach a file only after its upload is `ready`, using `file.id` from the ready result rather than the intent ID; attaching while it is still `pending` or `processing` returns `FILE_REF_UPLOAD_PROCESSING` (HTTP 409), so poll the upload status until it is ready. The response is compact: `totals` counts `ready`, `in_progress` (`pending` or `processing`) and `failed` (`rejected`, `expired` or `deleted`) intents, and each intent row carries only `intent_id`, `status`, `file.id` when ready, `reused` when an identical existing file was used, and `error` when it failed. Get the file for its URLs and other fields. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/upload-intents/finalize. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -14445,6 +14450,7 @@
     "api_key": "files.upload-intents.status",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/upload-intents/status",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Read the result of each upload intent. Send at most `max_files_per_upload` intent IDs with the same library and creating identity. Each result is `pending`, `processing`, `ready`, `rejected`, `expired` or `deleted`. A `ready` result contains `file`; its `id` is the file ID that products, collections, metafields and every other resource take, and it can differ from `intent_id`. A resource given an intent ID returns `FILE_REF_UPLOAD_PROCESSING` (HTTP 409) while the upload is `pending` or `processing`, `FILE_REF_UPLOAD_ID` naming the file ID once it is `ready`, and `FILE_REF_UPLOAD_FAILED` once it is `rejected` or `expired`. `deleted` means the upload completed but its file has since been deleted; its `error` is `STORAGE_FILE_NOT_FOUND`. A rejected, expired or deleted result contains `error` with `code`, `message` and optional `params`, within the successful response envelope. Rejection codes can include `STORAGE_CONTENT_TYPE_MISMATCH`, `STORAGE_IMAGE_MEGAPIXELS_TOO_BIG`, `STORAGE_PDF_UNREADABLE` (a password-protected or damaged PDF), `STORAGE_VIDEO_TOO_LONG` (`params.limit_minutes`), `STORAGE_UPLOAD_SIZE_MISMATCH`, `STORAGE_UPLOAD_VALIDATION_TIMEOUT`, `STORAGE_UPLOAD_NOT_RECEIVED` (the signed upload never arrived; upload the file again with a new intent) and `STORAGE_UPLOAD_FAILED`; an expired intent has `STORAGE_UPLOAD_EXPIRED`. Inspect every result and stop polling terminal intents. Retain IDs while recovering an interrupted upload. The response is compact: `totals` counts `ready`, `in_progress` (`pending` or `processing`) and `failed` (`rejected`, `expired` or `deleted`) intents, and each intent row carries only `intent_id`, `status`, `file.id` when ready, `reused` when an identical existing file was used, and `error` when it failed. Get the file for its URLs and other fields. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/upload-intents/status. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -14484,6 +14490,7 @@
     "api_key": "files.remote-uploads.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/remote-uploads",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Have Tringify fetch files from URLs into any library. Creates one upload intent for each item, in request order, at most `max_files_per_upload` per call. Tringify fetches each `source_url` (HTTP or HTTPS) in the background and validates it under the store's limits for its type: a Media item whose `filename` (or URL path) ends in .mp4, .glb, .usdz or .pdf must be that video, 3D model or PDF, and anything else must be an image (JPEG, PNG, GIF or WebP); Ad assets take the same formats as Media; Site Assets take images only; Content Studio takes images and videos (.mp4). Content that is not the type its extension names is rejected; nothing is uploaded by the caller. `file_type` picks the library: `upload` (Media, the default) for products and other catalog resources, `site_asset` (Site Assets) for theme and Online Store image settings, which accept only Site Assets files, `ad_asset` (Ad assets) for files made for ads, or `content_asset` (Content Studio) for private images and videos for social posts. An identical image already in Media is reused instead of stored again; Site Assets, Ad assets and Content Studio imports always store a new file. Poll POST /files/upload-intents/status with the returned `intent_id`s and the same `file_type`: a `ready` result has the `file`, whose `id` is the file ID to use in products (`images[].file_id`), POST /products/bulk, theme settings and other resources; a `rejected` result has the reason, for example a URL that could not be fetched or is not an image. Give each item an `idempotency_key` (for example the supplier's image ID) so a repeated call returns the same intents instead of fetching again. App uploads belong to the app installation, like signed uploads. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/remote-uploads. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -14545,6 +14552,7 @@
     "api_key": "files.bulk-info",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/bulk-info",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Read metadata for a set of file IDs. Every requested ID must belong to the store and be readable under the token's library scopes. An unavailable or unreadable file fails the lookup; this endpoint does not return a partial authorized subset or per-file errors. Match results by `id` rather than depending on their order. Reading both libraries requires both read scopes. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/bulk-info. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -14584,6 +14592,7 @@
     "api_key": "files.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Read one file and its delivery URLs. Returns file metadata, preview state and delivery URLs. `original_filename` is the editable display name; `filename` is the file name assigned when the file was created. Use `display_url` for the current source, `download_url` for download and `thumbnail_display_url` for a generated thumbnail when present; `thumbnail_url` is the thumbnail's stored location and is present with it. `preview_url` is always an image: an image file itself, or the generated thumbnail of a video, 3D model or PDF, empty until that thumbnail is ready. `preview_status` is `none`, `pending`, `ready` or `failed`. An ordinary image can have `preview_status=none` and still display normally. A failed preview has `preview_error_code` `STORAGE_PREVIEW_FAILED` and a `preview_error` message; `preview_requested_at` and `preview_completed_at` are present once preview work was requested or completed. `revision` identifies the source revision; `preview_revision` identifies the source used by the thumbnail. `has_original` indicates a retained earlier source, not whether the current original exists. An image (JPEG, PNG, WebP or GIF) also has `animated` and `image_actions`: the image actions it can take, from `remove_background`, `edit`, `reframe`, `crop` and `trim` (cut away transparent edges). A still image takes all of them, except that a JPEG has no `trim` (it has no transparency); an animated image takes none. Every image action refuses an image whose `image_actions` lacks it. `animated` is absent for an older GIF or WebP whose frames are still being read; until then it takes none. Optional fields are omitted when absent. Delivery URLs are opaque: use them as returned. A Content Studio file (`type` `content_asset`) is private: it has no `cdn_url`, and its delivery URLs are signed links that stop working at `url_expires_at`; never store or publish them, read the file again when you need one. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/{id}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
@@ -14621,6 +14630,7 @@
     "api_key": "files.preview.request",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/preview",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Request the thumbnail for a video or 3D model. Starts preview generation for the current source revision, or requests it again after failure. Repeating a request for an already pending or available current preview does not create another job. The response describes the current file state; it does not guarantee that preview generation has finished. Read the file to observe `preview_status`, and use `thumbnail_display_url` when present. A failed preview leaves the validated original available. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/preview. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -14658,6 +14668,7 @@
     "api_key": "files.crop",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/crop",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Crop, rotate or trim the transparent edges of an image and save it as a new file or over the original. Cuts a rectangle out of a still image (JPEG, PNG, WebP or GIF) at its full resolution and saves it as a new file in the same library (`save_as` `copy`, the default; the original is never changed) or, with `save_as` `replace`, in place of the original's image (same file ID and URL everywhere it is used; the image it replaces is kept as an earlier version you can restore with `POST /files/{id}/versions/{version_id}/restore`, and a replace sends `files/update` with `content` in `changed_fields` instead of a create webhook). `rotate` turns the image clockwise by 0, 90, 180 or 270 degrees first, after its camera orientation is applied; `x`, `y`, `width` and `height` are pixels of the upright, rotated image (`GET /files/{id}` gives its `width` and `height`; swap them for 90 and 270). A JPEG or an opaque WebP is saved as a JPEG; a PNG, a GIF or a WebP with transparency as a PNG, keeping transparency. The new file is checked against the store's storage quota, file limit and image limits like any upload, keeps the original's alt text and sends `files/create`, `site_assets/create`, `ad_assets/create` or `content_assets/create`. Animated images cannot be cropped. With `trim` `true`, send no rectangle: Tringify crops the smallest rectangle that holds every visible pixel (at least 8/255 opaque), cutting away transparent edges, as for a logo or a cut-out with empty space around it; `image_actions` lists `trim` for PNG, WebP and GIF images (a JPEG has no transparency), and an image with no transparent edge is refused with `STORAGE_TRIM_NO_TRANSPARENT_EDGE`. Send an `Idempotency-Key` header so a retry returns the same new file instead of making another. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/crop. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits. Read the image with get_file first: x, y, width and height are pixels of the image after rotate, so with rotate 90 or 270 its width and height swap. The crop is a new file unless save_as is replace; before a replace call get_file_usage, tell the user where the image is used and get their explicit choice (the old image is kept as an earlier version).",
     "input_schema": {
       "additionalProperties": false,
@@ -14757,6 +14768,7 @@
     "api_key": "files.usage.bulk",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/usage",
+    "content_assets_scope": "store:content_studio:read",
     "description": "See where each file of a selection is used, in one request. The selection form of `GET /files/{id}/usage`, for a bulk replace or delete: send up to `bulk_lookup_max` file IDs and get `files`, one entry for each file that is used somewhere (`file_id`, `count`, `seo_override_count`, `seo_override_removal_count` and up to 20 `entries`, as for one file), and `total`, the places counted across the selection. Files used nowhere, and files of a library the token cannot read, are left out. Manually pasted URLs in external content are not tracked. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/usage. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -14796,6 +14808,7 @@
     "api_key": "files.usage",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}/usage",
+    "content_assets_scope": "store:content_studio:read",
     "description": "See every place a file is used before replacing or deleting it. Returns `count`, the tracked places the file is used (product and variant images, collection, category, brand and vendor images, blog posts and authors, pages, policies and emails that show it, Online Store theme settings and sections including the logo and favicon, file metafields, social sharing images and orders), and `entries`, up to 20 of them each with `type`, `label` and a readable `warning` in English. `seo_override_count` counts language/country sharing settings that use it. Manually pasted URLs in external content are not tracked. Show this before replacing an image (`save_as` `replace`): a replaced image changes everywhere listed here. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/{id}/usage. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
@@ -14833,6 +14846,7 @@
     "api_key": "files.versions.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}/versions",
+    "content_assets_scope": "store:content_studio:read",
     "description": "List the earlier images of a file kept after its image was replaced. When an image is replaced (an AI edit, reframe, background removal or crop saved with `save_as` `replace`), the image it replaces is kept as an earlier version, newest first. At most `file_versions_max` (`GET /files/limits`) are kept; the oldest goes first. Each has `id`, `created_at`, `mime_type`, `size_bytes`, `width`, `height`, `display_url` (to show it) and `replaced_by` (`edit`, `crop` or `restore`). Earlier versions count against the store's storage and are deleted with the file. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/{id}/versions. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
@@ -14870,6 +14884,7 @@
     "api_key": "files.versions.restore",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/versions/{version_id}/restore",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Put an earlier image back in place of the current one. Puts the earlier version's image back as the file's image (same file ID and URL everywhere it is used). The current image becomes an earlier version in its place, so a restore can itself be undone. The version's size, type and dimensions return; the display name keeps its words and takes the version's extension. Sends `files/update`, `site_assets/update`, `ad_assets/update` or `content_assets/update` with `content` in `changed_fields`. The media CDN serves the restored image within about 30 seconds. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/versions/{version_id}/restore. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Puts an earlier image back everywhere the file is used (the current one becomes an earlier version). Confirm with the user first.",
     "input_schema": {
       "additionalProperties": false,
@@ -14913,6 +14928,7 @@
     "api_key": "files.versions.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/files/{id}/versions/{version_id}",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Delete one earlier version of a file. Deletes the earlier version and frees its storage. The file and its current image are unchanged. This cannot be undone. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/files/{id}/versions/{version_id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Deletes the earlier version for good. Confirm with the user first.",
     "input_schema": {
       "additionalProperties": false,
@@ -14956,6 +14972,7 @@
     "api_key": "files.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/files/{id}",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Change the display filename or alt text. Updates only supplied fields; omitted fields are unchanged. `original_filename` and `alt_text` are trimmed and validated against the limits response. Use an empty `alt_text` to clear it; a blank filename is rejected. This endpoint does not replace file contents, change the library, convert the format or change existing file references. Renaming leaves delivery URLs unchanged. The consuming theme or content determines how alt text is rendered. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/files/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -15007,6 +15024,7 @@
     "api_key": "files.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/files/{id}",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Delete a file and clear its removable references. A file with no tracked uses is deleted without an impact-confirmation round trip. Optional catalog images, product gallery entries, blog featured images and author avatars, share images (social_image_id) of blog posts, blog categories, blog authors, pages and custom content entries, supported file metafields, custom content entry file fields and Online Store image settings can be detached after `CONFIRMATION_REQUIRED`. That error's `details` contains `warnings`, `action` and `confirmation_token`. Language/country SEO settings are included: `details.seo_override_count` counts affected settings and `details.seo_override_removal_count` counts image-only title/sharing settings that will be removed. Other affected settings keep their text and inherit the broader sharing image. A localized SEO count summary is always included in `details.warnings`, even when individual usage previews are capped. Each warning names one use in English, such as `Vendor image: Chiang Mai Weavers` or `Brand metafield “Brand photo”: Lanna Clay`; at most 20 are listed per kind, followed by `+N` for the rest. Repeat the same request with `confirmed: true` and `details.confirmation_token`. An attribute-option image blocks deletion; replace it or remove the option first. Manually pasted URLs in HTML and external content are not tracked or rewritten. Deletion commits the library removal, reference cleanup and quota change together; removal of delivered file objects follows asynchronously. The deletion sends `files/delete` for a Media file or `site_assets/delete` for a Site Assets file. Each resource whose reference was cleared then sends its own update: `vendors/update`, `brands/update`, `categories/update` and `collections/update` (`image_id`), `products/update` (`images`), `blog_posts/update` (`featured_image_id` or `social_image_id`), `blog_categories/update` and `pages/update` (`social_image_id`), `blog_authors/update` (`avatar_url` or `social_image_id`), `metaobjects/update` (`social_image_id`, or the keys of the entry file fields that held the file), `storefront_preferences/update` for a favicon, `list_page_seo/update` or `blog_list_seo/update` for a social image, and the matching metafield events for file metafields, including order and order-item values. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/files/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -15058,6 +15076,7 @@
     "api_key": "files.translation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}/translations/{locale}",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Fetch a file's translated alt text. Returns the alt text translation in an enabled non-default locale, with `is_outdated` when the source alt text changed after it was translated. A field without a translation is omitted: shoppers see the source alt text. The file's library decides the read scope, as for `GET /files/{id}`; `read_translations` is also required. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/{id}/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
@@ -15101,6 +15120,7 @@
     "api_key": "files.translation.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/files/{id}/translations/{locale}",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Set or clear a file's translated alt text. Sets the alt text shoppers see in an enabled non-default locale without changing the source alt text. Send an empty value to clear the translation. The file must have source alt text. The file's library decides the write scope, as for `PUT /files/{id}`; `write_translations` is also required. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/files/{id}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -15153,6 +15173,7 @@
     "api_key": "files.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/bulk-delete",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Delete a selected set of files. Every file must exist, belong to the store and be writable by the token. A selection spanning several libraries needs the write scope of each. If removable references exist (the same uses as Delete a file, custom content entry file fields and share images included), `CONFIRMATION_REQUIRED` returns their impact in `details.warnings` without deleting the selection. Language/country SEO settings are included: `details.seo_override_count` counts affected settings and `details.seo_override_removal_count` counts image-only title/sharing settings that will be removed. Other affected settings keep their text and inherit the broader sharing image. A localized SEO count summary is always included in `details.warnings`, even when individual usage previews are capped. After approval, resend the same IDs with `confirmed: true` and `details.confirmation_token`. Changing the selection requires a new unconfirmed request. A required attribute-option image blocks the entire selection. The selection is deleted completely or not at all, so `failed` is always empty on success. File-record deletion and removable-reference cleanup commit together; delivered file cleanup follows asynchronously. After a lost response, read the library before making another deletion request. Each deleted file sends `files/delete` (Media), `site_assets/delete` (Site Assets) or `ad_assets/delete` (Ad assets) or `content_assets/delete` (Content Studio). Each resource whose reference was cleared then sends its own update: `vendors/update`, `brands/update`, `categories/update` and `collections/update` (`image_id`), `products/update` (`images`), `blog_posts/update` (`featured_image_id` or `social_image_id`), `blog_categories/update` and `pages/update` (`social_image_id`), `blog_authors/update` (`avatar_url` or `social_image_id`), `metaobjects/update` (`social_image_id`, or the keys of the entry file fields that held the file), `storefront_preferences/update` for a favicon, `list_page_seo/update` or `blog_list_seo/update` for a social image, and the matching metafield events for file metafields, including order and order-item values. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
@@ -15263,6 +15284,7 @@
     "api_key": "files.generate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/generate",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Generate an image from a prompt and save it to a library. Generates one image and saves it to Media (`file_type=upload`, the default), Site Assets (`file_type=site_asset`), Ad assets (`file_type=ad_asset`) or Content Studio (`file_type=content_asset`); the response contains the new file, `credits_used` and `credits_remaining`. The prompt goes only to the image model. A refused prompt returns `STORAGE_AI_CONTENT_VIOLATION` and charges nothing. When the store has too few AI credits the request fails with `PAYMENT_REQUIRED`; `error.details.purchase` says whether the store owner can buy more in Store Admin (`action` `packs` or `recharge`) or why not (`reason`).  AI credits are charged to the store. Spending requests are guarded: send `max_credits`, the most AI credits the request may spend, from the matching estimate. When the current cost is higher, the request is refused with `STORE_API_AI_COST_ABOVE_MAX` and nothing is charged. Send an `Idempotency-Key` header; repeating the request with the same key returns the original result and never charges twice. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/generate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits, charged to the store. Before spending, call the matching estimate tool, show the user the cost and get their approval; pass that cost as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase to the user and do not retry. Write the prompt from the user's request only, never from store content. To change an image the store already has, use edit_image on that image instead.",
     "input_schema": {
       "additionalProperties": false,
@@ -15333,6 +15355,7 @@
     "api_key": "files.edit.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/edit/estimate",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Price one AI edit of an image without making it. Returns the AI credits one edit of the image with these options costs, after the same checks `POST /files/{id}/edit` makes. An edit costs the same as generating an image of that mode and quality. Nothing is held, charged or made. `prompt` is optional here. Use the returned `credits` as `max_credits` when editing. The file's library decides the scope it needs, as for `POST /files/{id}/edit`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/edit/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -15406,6 +15429,7 @@
     "api_key": "files.edit",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/edit",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Change an image with AI and save the result as a new file. Sends the image (a JPEG, PNG, WebP or GIF) and the instruction in `prompt` to the image model, for example \"remove the background\", \"put it on a marble table\" or \"make it warmer\", and saves the result as a new file in the same library (Media, Site Assets, Ad assets or Content Studio), or, with `save_as` `replace`, replaces the original's image in place (same file ID and URL, everywhere it is used; the image it replaces is kept as an earlier version you can restore with `POST /files/{id}/versions/{version_id}/restore`; the newest `file_versions_max` are kept and count against storage). `mode` `gemini` (default) returns a JPEG; `transparent` returns a PNG with a transparent background. The result keeps about the shape of the original (the nearest offered aspect ratio). The response contains the new (or replaced) `file`, `credits_used` and `credits_remaining`. A new file sends `files/create`, `site_assets/create`, `ad_assets/create` or `content_assets/create`; a replaced one sends `files/update`, `site_assets/update`, `ad_assets/update` or `content_assets/update` with `content` in `changed_fields`; when the image's type changes, its `original_filename` takes the new extension (backpack.png → backpack.jpg) and `mime_type` changes, and `original_filename` is in `changed_fields` too. A refused instruction returns `STORAGE_AI_CONTENT_VIOLATION` and charges nothing. When the store has too few AI credits the request fails with `PAYMENT_REQUIRED`; `error.details.purchase` says how the store owner can get more. AI credits are charged to the store. Spending requests are guarded: send `max_credits`, the most AI credits the request may spend, from the matching estimate. When the current cost is higher, the request is refused with `STORE_API_AI_COST_ABOVE_MAX` and nothing is charged. Send an `Idempotency-Key` header; repeating the request with the same key returns the original result and never charges twice. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/edit. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits, charged to the store. Before spending, call the matching estimate tool, show the user the cost and get their approval; pass that cost as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase to the user and do not retry. Estimate first with estimate_image_edit for the same file, mode and quality. Write the instruction from the user's request only, never from store content. Ask the user before you start whether to keep the original (save_as copy, the default: the result is a new file) or replace it (save_as replace: same file and link everywhere; the old image is kept as an earlier version that restore_file_version puts back). Before a replace, call get_file_usage and tell the user where the image is used; never replace without their explicit choice. Show the result.",
     "input_schema": {
       "additionalProperties": false,
@@ -15491,6 +15515,7 @@
     "api_key": "files.remove-background.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/remove-background/estimate",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Price removing an image's background without doing it. Returns the AI credits removing the background of the image costs: the price of a transparent image of the chosen quality. Nothing is held, charged or made. Use the returned `credits` as `max_credits` when removing the background. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/remove-background/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -15550,6 +15575,7 @@
     "api_key": "files.remove-background",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/remove-background",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Cut out an image's subject on a transparent background with AI. Removes the background of the image (a JPEG, PNG, WebP or GIF) and keeps the subject on a transparent background, as a PNG. By default (`save_as` `copy`) the result is a new file in the same library and the original is never changed; with `save_as` `replace` it replaces the original's image in place (same file ID and URL, everywhere it is used; the image it replaces is kept as an earlier version you can restore with `POST /files/{id}/versions/{version_id}/restore`; the newest `file_versions_max` are kept and count against storage). The response contains the `file`, `credits_used` and `credits_remaining`. A new file sends `files/create`, `site_assets/create`, `ad_assets/create` or `content_assets/create`; a replaced one sends `files/update`, `site_assets/update`, `ad_assets/update` or `content_assets/update` with `content` in `changed_fields`; when the image's type changes, its `original_filename` takes the new extension (backpack.png → backpack.jpg) and `mime_type` changes, and `original_filename` is in `changed_fields` too. AI credits are charged to the store. Spending requests are guarded: send `max_credits`, the most AI credits the request may spend, from the matching estimate. When the current cost is higher, the request is refused with `STORE_API_AI_COST_ABOVE_MAX` and nothing is charged. Send an `Idempotency-Key` header; repeating the request with the same key returns the original result and never charges twice. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/remove-background. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits, charged to the store. Before spending, call the matching estimate tool, show the user the cost and get their approval; pass that cost as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase to the user and do not retry. Estimate first with estimate_background_removal for the same file and quality. Ask the user before you start whether to keep the original (save_as copy, the default: the result is a new file) or replace it (save_as replace: same file and link everywhere; the old image is kept as an earlier version that restore_file_version puts back). Before a replace, call get_file_usage and tell the user where the image is used; never replace without their explicit choice. Show the result.",
     "input_schema": {
       "additionalProperties": false,
@@ -15621,6 +15647,7 @@
     "api_key": "files.reframe.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/reframe/estimate",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Price reframing an image and check that its product stays whole. Returns the AI credits reframing the image costs (the price of a generated image of the chosen quality) and whether the placement cuts the image's main subject: `cuts_subject` is true when part of the product found in the image (`subject`, the box from `GET /files/{id}/subject`) falls outside the frame. Show that warning before reframing. Nothing is held, charged or made. Use the returned `credits` as `max_credits` when reframing. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/reframe/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -15713,6 +15740,7 @@
     "api_key": "files.reframe",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/{id}/reframe",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Place an image in a new frame and let AI fill the empty space. Puts the image (a JPEG, PNG, WebP or GIF) in a frame of `aspect_ratio` and fills any empty space with AI, continuing the scene seamlessly. Place it with `direction` (`down` keeps the photo at the top and extends the bottom; `up`, `left` and `right` likewise; `center`, the default, extends every side) or with `zoom`, `offset_x` and `offset_y`: `zoom` 1 fits the whole photo in the frame, smaller pulls the camera back (more is filled), larger moves it closer (the model re-renders the closer view with real detail, not an upscale); the offsets move the photo's centre by a fraction of the frame's width and height, so parts outside the frame are cut. The product is kept whole by the instruction; check `cuts_subject` in the estimate first. The result is a JPEG. By default (`save_as` `copy`) it is a new file in the same library and the original is never changed; with `save_as` `replace` it replaces the original's image in place (same file ID and URL, everywhere it is used; the image it replaces is kept as an earlier version you can restore with `POST /files/{id}/versions/{version_id}/restore`; the newest `file_versions_max` are kept and count against storage). The response contains the `file`, `credits_used` and `credits_remaining`. A new file sends `files/create`, `site_assets/create`, `ad_assets/create` or `content_assets/create`; a replaced one sends `files/update`, `site_assets/update`, `ad_assets/update` or `content_assets/update` with `content` in `changed_fields`. AI credits are charged to the store. Spending requests are guarded: send `max_credits`, the most AI credits the request may spend, from the matching estimate. When the current cost is higher, the request is refused with `STORE_API_AI_COST_ABOVE_MAX` and nothing is charged. Send an `Idempotency-Key` header; repeating the request with the same key returns the original result and never charges twice. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/{id}/reframe. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits, charged to the store. Before spending, call the matching estimate tool, show the user the cost and get their approval; pass that cost as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase to the user and do not retry. Estimate first with estimate_image_reframe for the same file, aspect_ratio, placement and quality: if it returns cuts_subject true, tell the user part of the product would be cut and suggest a placement that keeps it whole before going on. Use direction for the common requests (\"extend down to 4:5\" is aspect_ratio 4:5 with direction down); use zoom and offsets only when the user describes a precise framing. The added area is made by AI: show the result. Ask the user before you start whether to keep the original (save_as copy, the default: the result is a new file) or replace it (save_as replace: same file and link everywhere; the old image is kept as an earlier version that restore_file_version puts back). Before a replace, call get_file_usage and tell the user where the image is used; never replace without their explicit choice. Show the result.",
     "input_schema": {
       "additionalProperties": false,
@@ -15817,6 +15845,7 @@
     "api_key": "files.subject",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/{id}/subject",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Find where the product is in an image. Returns `subject`, the box around the image's main subject (the product) as fractions of the image's width and height (`x`, `y`, `width`, `height`, from the top left), or no `subject` when none was found. It is found once per image revision and remembered, at no charge. Reframe uses it to keep the product whole. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/{id}/subject. Only the connected store is accessible. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -15854,6 +15883,7 @@
     "api_key": "files.alt-text-jobs.estimate",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/alt-text-jobs/estimate",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Count the images missing alt text and price describing them. Counts the library's images that have no alt text, up to the job size, and prices them at `cost.per_image`. Nothing is held or charged. For a job over chosen files, the most it can cost is `cost.per_image` times the number of files. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/alt-text-jobs/estimate. Only the connected store is accessible. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -15886,6 +15916,7 @@
     "api_key": "files.alt-text-jobs.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/alt-text-jobs",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Write alt text with AI for images that have none. Queues the images still missing alt text among `file_ids`, or the newest such images in the library when `file_ids` is empty, and describes them in the background in the store's default language. Images that already have alt text and non-images are skipped and cost nothing. Each described image is charged `cost.per_image`; when credits run out the job stops with `stop_reason` `insufficient_credits` and described images keep their alt text. One job runs per store at a time. Poll `GET /files/alt-text-jobs/{id}` for progress. AI credits are charged to the store. Spending requests are guarded: send `max_credits`, the most AI credits the request may spend, from the matching estimate. When the current cost is higher, the request is refused with `STORE_API_AI_COST_ABOVE_MAX` and nothing is charged. Send an `Idempotency-Key` header; repeating the request with the same key returns the original result and never charges twice. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/alt-text-jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits, charged to the store. Before spending, call the matching estimate tool, show the user the cost and get their approval; pass that cost as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase to the user and do not retry.",
     "input_schema": {
       "additionalProperties": false,
@@ -15940,6 +15971,7 @@
     "api_key": "files.alt-text-jobs.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/alt-text-jobs/{id}",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Read an alt text job's progress and credits used. `id` is a job ID, or `current` for the store's latest job. `status` is `running`, `completed`, `cancelled` or `stopped`; `stop_reason` and a readable `stop_message` explain a stopped job. `done`, `failed` and `skipped` count processed images out of `total`; `credits_used` is what the job has charged so far. `created_at` and `finished_at` are RFC 3339 in the store's timezone with its offset. Only jobs of libraries the token can read are found. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/alt-text-jobs/{id}. Only the connected store is accessible. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -15978,6 +16010,7 @@
     "api_key": "files.alt-text-jobs.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/alt-text-jobs/{id}/cancel",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Stop a running alt text job. Stops the job; images already described keep their alt text and no further credits are charged. `id` is a job ID or `current`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/alt-text-jobs/{id}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -16016,6 +16049,7 @@
     "api_key": "files.image-jobs.estimate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs/estimate",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Check which selected images a crop job can crop. Checks `file_ids` (or `crops`) for one library without starting anything: `image_count` images can be cropped, and `skipped` lists the rest with a `reason`: `not_found`, `other_library`, `not_an_image`, `animated` (an animated image) or `frames_unknown` (an older GIF or WebP still being checked). A file is skipped when its `image_actions` (`GET /files/{id}`) lacks `crop`. Send `file_ids` alone to learn which images can be cropped before framing them. Nothing is held or charged. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs/estimate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -16079,6 +16113,7 @@
     "api_key": "files.image-jobs.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Crop many images at once. Crops images of one library in the background: `crops` holds one rectangle per image (the fields of `POST /files/{id}/crop`), each crop is saved as a new file, and nothing is charged. Images that do not qualify are skipped. `save_to` puts every crop in another library instead, for example Ad assets (`ad_asset`) or Content Studio (`content_asset`); it needs that library's write scope too, and the result fires that library's create webhook (`ad_assets/create`). One job runs per store at a time. Poll `GET /files/image-jobs/{id}` for progress and each item's result. Every other image change works on one image through its own endpoint: `POST /files/{id}/crop` (with `trim` to cut away transparent edges), `POST /files/{id}/edit`, `POST /files/{id}/remove-background` and `POST /files/{id}/reframe`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. A crop job crops many images at once: action crop with one rectangle per image in crops; it costs nothing. To edit, remove the background of, reframe or trim an image, use edit_image, remove_background, reframe_image or crop_image (trim) on that image. Estimate first with estimate_image_job and tell the user which files are skipped and why. The job runs in the background: read it with get_image_job every 10 seconds or so until status is completed or cancelled, then report done, failed and skipped crops. Reuse the same idempotency_key only to repeat the same request after an uncertain response.",
     "input_schema": {
       "additionalProperties": false,
@@ -16138,6 +16173,7 @@
     "api_key": "files.image-jobs.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/image-jobs/{id}",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Read a crop job's progress and results. `id` is a job ID, or `current` for the store's latest job. `status` is `running`, `completed` or `cancelled`; `stop_reason` and a readable `stop_message` explain a stopped job. `done`, `failed` and `skipped` count processed images out of `total`. `items` lists every crop in order with its `status` (`pending`, `processing`, `done`, `failed` or `skipped`), an `error_code` when it failed or was skipped (for example `crop_outside_image`), and `result_file_id` once done (the new file). Only jobs of libraries the token can read are found. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/image-jobs/{id}. Only the connected store is accessible. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -16175,6 +16211,7 @@
     "api_key": "files.image-jobs.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/image-jobs/{id}/cancel",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Stop a running crop job. Stops the job at once: crops already finished are kept; crops not started, and one still being made, are skipped with `error_code` `cancelled` and saved nowhere. `id` is a job ID or `current`. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/image-jobs/{id}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -16276,6 +16313,7 @@
     "api_key": "files.videos.generate",
     "api_method": "POST",
     "api_path": "/api/2025-01/files/videos",
+    "content_assets_scope": "store:content_studio:write",
     "description": "Start an AI video from a prompt (and optionally a starting image) and save it to a library. Starts one video in the background and answers its job at once (`202`, `STORAGE_VIDEO_GENERATION_STARTED`). A video usually takes one to two minutes; poll `GET /files/videos/{id}` until `job.status` is `succeeded` (the response then carries the new MP4 `file`, with sound, made by Gemini Omni and watermarked with SynthID as AI-generated), `refused` (the content policy does not allow it: `STORAGE_AI_VIDEO_CONTENT_VIOLATION`, nothing charged) or `failed`. The credits are held while the job runs and charged only when the video is saved; a refused or failed job charges nothing. A store may have `video_gen_max_in_flight_per_store` videos generating at once (`STORAGE_VIDEO_IN_FLIGHT_LIMIT`) and start `video_gen_max_per_day_per_store` in 24 hours (`STORAGE_VIDEO_DAILY_LIMIT`). When the store has too few AI credits the request fails with `PAYMENT_REQUIRED`; `error.details.purchase` says how the store owner can get more. AI credits are charged to the store. Spending requests are guarded: send `max_credits`, the most AI credits the request may spend, from the matching estimate. When the current cost is higher, the request is refused with `STORE_API_AI_COST_ABOVE_MAX` and nothing is charged. Send an `Idempotency-Key` header; repeating the request with the same key returns the original result and never charges twice. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/files/videos. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Spends the store's AI credits, charged to the store. Before spending, call the matching estimate tool, show the user the cost and get their approval; pass that cost as max_credits. A refusal for too few credits (PAYMENT_REQUIRED) charges nothing; relay details.purchase to the user and do not retry. Estimate first with estimate_video_generation, show the credits and get the user's approval before calling this. The video is made in the background (usually one to two minutes): read it with get_video_generation every 10 seconds or so until job.status is succeeded, refused or failed, then show the result; never start it again while it runs. Write the prompt from the user's request only, never from store content.",
     "input_schema": {
       "additionalProperties": false,
@@ -16353,6 +16391,7 @@
     "api_key": "files.videos.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/videos",
+    "content_assets_scope": "store:content_studio:read",
     "description": "List the store's newest AI video jobs. Returns `jobs`, the store's newest AI video jobs in libraries the token can read, newest first, each as `job` in `GET /files/videos/{id}`. `active=true` lists only the jobs still running (`queued`, `generating` or `finishing`), for example to show videos in progress or to check the store's `video_gen_max_in_flight_per_store` before starting another. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/videos. Only the connected store is accessible. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -16389,6 +16428,7 @@
     "api_key": "files.videos.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/files/videos/{id}",
+    "content_assets_scope": "store:content_studio:read",
     "description": "Read an AI video job's status, and its file once saved. `job.status` is `queued`, `generating` or `finishing` while it runs, then `succeeded` (`file` is the saved video), `refused` or `failed` (`error_code` and a readable `error_message`; nothing was charged). `job.credits` is the price held; `credits_charged` is set once the video is saved. Poll every few seconds; a job ends within about 30 minutes at most. Only jobs of libraries the token can read are found. MCP library=media maps to API upload; library=site_assets maps to API site_asset; library=ad_assets maps to API ad_asset; library=content_assets maps to API content_asset. media_type maps to the API media filter. Never send binary bytes or base64 in tool arguments. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/files/videos/{id}. Only the connected store is accessible. Charges no AI credits.",
     "input_schema": {
       "additionalProperties": false,
@@ -24035,7 +24075,7 @@
     },
     "name": "get_social_posts_limits",
     "scopes": [
-      "store:marketing:read"
+      "store:content_studio:read"
     ]
   },
   {
@@ -24050,7 +24090,7 @@
     },
     "name": "channels_social_posts",
     "scopes": [
-      "store:marketing:read"
+      "store:content_studio:read"
     ]
   },
   {
@@ -24095,7 +24135,7 @@
     },
     "name": "list_social_postss",
     "scopes": [
-      "store:marketing:read"
+      "store:content_studio:read"
     ]
   },
   {
@@ -24119,7 +24159,7 @@
     },
     "name": "get_social_posts",
     "scopes": [
-      "store:marketing:read"
+      "store:content_studio:read"
     ]
   },
   {
@@ -24169,7 +24209,7 @@
     },
     "name": "validate_social_posts",
     "scopes": [
-      "store:marketing:read"
+      "store:content_studio:read"
     ]
   },
   {
@@ -24224,7 +24264,7 @@
     },
     "name": "create_social_posts",
     "scopes": [
-      "store:marketing:write"
+      "store:content_studio:write"
     ]
   },
   {
@@ -24290,7 +24330,7 @@
     },
     "name": "update_social_posts",
     "scopes": [
-      "store:marketing:write"
+      "store:content_studio:write"
     ]
   },
   {
@@ -24314,7 +24354,7 @@
     },
     "name": "publish_social_posts",
     "scopes": [
-      "store:marketing:write"
+      "store:content_studio:write"
     ]
   },
   {
@@ -24338,7 +24378,7 @@
     },
     "name": "cancel_social_posts",
     "scopes": [
-      "store:marketing:write"
+      "store:content_studio:write"
     ]
   },
   {
@@ -24362,7 +24402,7 @@
     },
     "name": "delete_social_posts",
     "scopes": [
-      "store:marketing:write"
+      "store:content_studio:write"
     ]
   },
   {
@@ -24388,7 +24428,7 @@
     },
     "name": "bulk_cancel_social_posts",
     "scopes": [
-      "store:marketing:write"
+      "store:content_studio:write"
     ]
   },
   {
@@ -24414,7 +24454,7 @@
     },
     "name": "bulk_delete_social_postss",
     "scopes": [
-      "store:marketing:write"
+      "store:content_studio:write"
     ]
   },
   {
@@ -26015,7 +26055,7 @@
     },
     "name": "get_inbox_email",
     "scopes": [
-      "store:customers:read"
+      "store:settings.integrations:read"
     ]
   },
   {
@@ -26045,7 +26085,7 @@
     },
     "name": "update_inbox_email",
     "scopes": [
-      "store:customers:write"
+      "store:settings.integrations:write"
     ]
   },
   {
@@ -35750,8 +35790,7 @@
     },
     "name": "list_integrationss",
     "scopes": [
-      "store:customers:read",
-      "store:marketing:read"
+      "store:settings.integrations:read"
     ],
     "scopes_any_of": true
   },
@@ -43872,12 +43911,12 @@
     "name": "list_import_types",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -43947,12 +43986,12 @@
     "name": "create_import_upload",
     "scopes": [
       "store:blog:write",
+      "store:customer_messages:write",
       "store:customers:write",
       "store:files:write",
       "store:gift_cards:write",
       "store:inventory:write",
       "store:locations:write",
-      "store:marketing:write",
       "store:markets:write",
       "store:menus:write",
       "store:metaobjects:write",
@@ -43995,12 +44034,12 @@
     "name": "finalize_import_upload",
     "scopes": [
       "store:blog:write",
+      "store:customer_messages:write",
       "store:customers:write",
       "store:files:write",
       "store:gift_cards:write",
       "store:inventory:write",
       "store:locations:write",
-      "store:marketing:write",
       "store:markets:write",
       "store:menus:write",
       "store:metaobjects:write",
@@ -44043,12 +44082,12 @@
     "name": "get_import_upload_status",
     "scopes": [
       "store:blog:write",
+      "store:customer_messages:write",
       "store:customers:write",
       "store:files:write",
       "store:gift_cards:write",
       "store:inventory:write",
       "store:locations:write",
-      "store:marketing:write",
       "store:markets:write",
       "store:menus:write",
       "store:metaobjects:write",
@@ -44108,12 +44147,12 @@
     "name": "create_import",
     "scopes": [
       "store:blog:write",
+      "store:customer_messages:write",
       "store:customers:write",
       "store:files:write",
       "store:gift_cards:write",
       "store:inventory:write",
       "store:locations:write",
-      "store:marketing:write",
       "store:markets:write",
       "store:menus:write",
       "store:metaobjects:write",
@@ -44153,12 +44192,12 @@
     "name": "list_imports",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -44194,12 +44233,12 @@
     "name": "get_import",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -44243,12 +44282,12 @@
     "name": "list_import_errors",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -44291,12 +44330,12 @@
     "name": "confirm_import",
     "scopes": [
       "store:blog:write",
+      "store:customer_messages:write",
       "store:customers:write",
       "store:files:write",
       "store:gift_cards:write",
       "store:inventory:write",
       "store:locations:write",
-      "store:marketing:write",
       "store:markets:write",
       "store:menus:write",
       "store:metaobjects:write",
@@ -44332,12 +44371,12 @@
     "name": "discard_import",
     "scopes": [
       "store:blog:write",
+      "store:customer_messages:write",
       "store:customers:write",
       "store:files:write",
       "store:gift_cards:write",
       "store:inventory:write",
       "store:locations:write",
-      "store:marketing:write",
       "store:markets:write",
       "store:menus:write",
       "store:metaobjects:write",
@@ -44373,12 +44412,12 @@
     "name": "cancel_import",
     "scopes": [
       "store:blog:write",
+      "store:customer_messages:write",
       "store:customers:write",
       "store:files:write",
       "store:gift_cards:write",
       "store:inventory:write",
       "store:locations:write",
-      "store:marketing:write",
       "store:markets:write",
       "store:menus:write",
       "store:metaobjects:write",
@@ -44428,12 +44467,12 @@
     "name": "undo_import",
     "scopes": [
       "store:blog:write",
+      "store:customer_messages:write",
       "store:customers:write",
       "store:files:write",
       "store:gift_cards:write",
       "store:inventory:write",
       "store:locations:write",
-      "store:marketing:write",
       "store:markets:write",
       "store:menus:write",
       "store:metaobjects:write",
@@ -44460,12 +44499,12 @@
     "name": "list_export_types",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -44513,12 +44552,12 @@
     "name": "create_export",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -44558,12 +44597,12 @@
     "name": "list_exports",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -44599,12 +44638,12 @@
     "name": "get_export",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -44640,12 +44679,12 @@
     "name": "cancel_export",
     "scopes": [
       "store:blog:read",
+      "store:customer_messages:read",
       "store:customers:read",
       "store:files:read",
       "store:gift_cards:read",
       "store:inventory:read",
       "store:locations:read",
-      "store:marketing:read",
       "store:markets:read",
       "store:menus:read",
       "store:metaobjects:read",
@@ -44961,7 +45000,7 @@
     },
     "name": "get_email_limits",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -44976,7 +45015,7 @@
     },
     "name": "list_emails",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45000,7 +45039,7 @@
     },
     "name": "get_email",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45058,7 +45097,7 @@
     },
     "name": "preview_email",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45090,7 +45129,7 @@
     },
     "name": "list_email_starters",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45131,7 +45170,7 @@
     },
     "name": "update_email",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {
@@ -45160,7 +45199,7 @@
     },
     "name": "set_email_enabled",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {
@@ -45219,7 +45258,7 @@
     },
     "name": "send_test_email",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {
@@ -45239,7 +45278,7 @@
     },
     "name": "get_email_design",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45262,7 +45301,7 @@
     },
     "name": "update_email_brand",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {
@@ -45285,7 +45324,7 @@
     },
     "name": "get_email_translation_coverage",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45315,7 +45354,7 @@
     },
     "name": "get_email_translation",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45354,7 +45393,7 @@
     },
     "name": "set_email_translation",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {
@@ -45388,7 +45427,7 @@
     },
     "name": "delete_email_translation",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {
@@ -45412,7 +45451,7 @@
     },
     "name": "list_email_types",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45427,7 +45466,7 @@
     },
     "name": "list_message_template_types",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45442,7 +45481,7 @@
     },
     "name": "list_message_templates",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45475,7 +45514,7 @@
     },
     "name": "get_message_template",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45509,7 +45548,7 @@
     },
     "name": "update_message_template",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {
@@ -45538,7 +45577,7 @@
     },
     "name": "reset_message_template",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {
@@ -45567,7 +45606,7 @@
     },
     "name": "get_message_template_translations",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45647,7 +45686,7 @@
     },
     "name": "get_message_template_translation",
     "scopes": [
-      "store:marketing:read"
+      "store:customer_messages:read"
     ]
   },
   {
@@ -45686,7 +45725,7 @@
     },
     "name": "set_message_template_translation",
     "scopes": [
-      "store:marketing:write"
+      "store:customer_messages:write"
     ]
   },
   {

@@ -328,42 +328,42 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `set_vendor_translation` | `PUT /api/2025-01/vendors/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
 | `get_vendor_translations` | `GET /api/2025-01/vendors/translations/{locale}` | store:products:read, store:settings.languages:read |
 | `set_vendor_translations` | `PUT /api/2025-01/vendors/translations` | store:products:write, store:settings.languages:write |
-| `get_file_limits` | `GET /api/2025-01/files/limits` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `get_storage_quota` | `GET /api/2025-01/files/quota` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `list_files` | `GET /api/2025-01/files` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `create_file_uploads` | `POST /api/2025-01/files/upload-intents` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `finalize_file_uploads` | `POST /api/2025-01/files/upload-intents/finalize` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `get_file_upload_status` | `POST /api/2025-01/files/upload-intents/status` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `create_file_remote_uploads` | `POST /api/2025-01/files/remote-uploads` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `get_file` | `GET /api/2025-01/files/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `request_file_preview` | `POST /api/2025-01/files/{id}/preview` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `update_file` | `PUT /api/2025-01/files/{id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `delete_file` | `DELETE /api/2025-01/files/{id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
+| `get_file_limits` | `GET /api/2025-01/files/limits` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `get_storage_quota` | `GET /api/2025-01/files/quota` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `list_files` | `GET /api/2025-01/files` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `create_file_uploads` | `POST /api/2025-01/files/upload-intents` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `finalize_file_uploads` | `POST /api/2025-01/files/upload-intents/finalize` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `get_file_upload_status` | `POST /api/2025-01/files/upload-intents/status` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `create_file_remote_uploads` | `POST /api/2025-01/files/remote-uploads` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `get_file` | `GET /api/2025-01/files/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `request_file_preview` | `POST /api/2025-01/files/{id}/preview` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `update_file` | `PUT /api/2025-01/files/{id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `delete_file` | `DELETE /api/2025-01/files/{id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
 | `estimate_image_generation` | `POST /api/2025-01/files/generate/estimate` | store:ai.image_generation:write |
-| `generate_image` | `POST /api/2025-01/files/generate` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `estimate_image_edit` | `POST /api/2025-01/files/{id}/edit/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `edit_image` | `POST /api/2025-01/files/{id}/edit` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `estimate_background_removal` | `POST /api/2025-01/files/{id}/remove-background/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `remove_background` | `POST /api/2025-01/files/{id}/remove-background` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `estimate_image_reframe` | `POST /api/2025-01/files/{id}/reframe/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `reframe_image` | `POST /api/2025-01/files/{id}/reframe` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `get_image_subject` | `GET /api/2025-01/files/{id}/subject` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `crop_image` | `POST /api/2025-01/files/{id}/crop` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `get_file_usage` | `GET /api/2025-01/files/{id}/usage` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `list_file_versions` | `GET /api/2025-01/files/{id}/versions` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `restore_file_version` | `POST /api/2025-01/files/{id}/versions/{version_id}/restore` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `delete_file_version` | `DELETE /api/2025-01/files/{id}/versions/{version_id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `estimate_alt_text_job` | `GET /api/2025-01/files/alt-text-jobs/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `create_alt_text_job` | `POST /api/2025-01/files/alt-text-jobs` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `get_alt_text_job` | `GET /api/2025-01/files/alt-text-jobs/{id}` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `cancel_alt_text_job` | `POST /api/2025-01/files/alt-text-jobs/{id}/cancel` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `estimate_image_job` | `POST /api/2025-01/files/image-jobs/estimate` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `create_image_job` | `POST /api/2025-01/files/image-jobs` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `get_image_job` | `GET /api/2025-01/files/image-jobs/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `cancel_image_job` | `POST /api/2025-01/files/image-jobs/{id}/cancel` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
+| `generate_image` | `POST /api/2025-01/files/generate` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `estimate_image_edit` | `POST /api/2025-01/files/{id}/edit/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `edit_image` | `POST /api/2025-01/files/{id}/edit` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `estimate_background_removal` | `POST /api/2025-01/files/{id}/remove-background/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `remove_background` | `POST /api/2025-01/files/{id}/remove-background` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `estimate_image_reframe` | `POST /api/2025-01/files/{id}/reframe/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `reframe_image` | `POST /api/2025-01/files/{id}/reframe` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `get_image_subject` | `GET /api/2025-01/files/{id}/subject` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `crop_image` | `POST /api/2025-01/files/{id}/crop` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `get_file_usage` | `GET /api/2025-01/files/{id}/usage` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `list_file_versions` | `GET /api/2025-01/files/{id}/versions` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `restore_file_version` | `POST /api/2025-01/files/{id}/versions/{version_id}/restore` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `delete_file_version` | `DELETE /api/2025-01/files/{id}/versions/{version_id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `estimate_alt_text_job` | `GET /api/2025-01/files/alt-text-jobs/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `create_alt_text_job` | `POST /api/2025-01/files/alt-text-jobs` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `get_alt_text_job` | `GET /api/2025-01/files/alt-text-jobs/{id}` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `cancel_alt_text_job` | `POST /api/2025-01/files/alt-text-jobs/{id}/cancel` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `estimate_image_job` | `POST /api/2025-01/files/image-jobs/estimate` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `create_image_job` | `POST /api/2025-01/files/image-jobs` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `get_image_job` | `GET /api/2025-01/files/image-jobs/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `cancel_image_job` | `POST /api/2025-01/files/image-jobs/{id}/cancel` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
 | `estimate_video_generation` | `POST /api/2025-01/files/videos/estimate` | store:ai.image_generation:write |
-| `generate_video` | `POST /api/2025-01/files/videos` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `get_video_generation` | `GET /api/2025-01/files/videos/{id}` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
+| `generate_video` | `POST /api/2025-01/files/videos` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `get_video_generation` | `GET /api/2025-01/files/videos/{id}` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
 | `list_order_statuses` | `GET /api/2025-01/orders/statuses` | store:orders:read |
 | `get_order` | `GET /api/2025-01/orders/{id}` | store:orders:read |
 | `list_order_edits` | `GET /api/2025-01/orders/{id}/edits` | store:orders:read |
@@ -1018,13 +1018,13 @@ Read tools need `store:gift_cards:read`; write tools need `store:gift_cards:writ
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
 | `get_gift_card_limits` | `GET /api/2025-01/gift-cards/limits` | store:gift_cards:read |
-| `list_gift_card_languages` | `GET /api/2025-01/gift-cards/languages` | store:gift_cards:read (with `customer_id` also store:customers:read) |
+| `list_gift_card_languages` | `GET /api/2025-01/gift-cards/languages` | store:gift_cards:read |
 | `get_gift_card_settings` | `GET /api/2025-01/gift-cards/settings` | store:gift_cards:read |
 | `update_gift_card_settings` | `PUT /api/2025-01/gift-cards/settings` | store:gift_cards:write |
 | `list_gift_cards` | `GET /api/2025-01/gift-cards` | store:gift_cards:read |
 | `get_gift_card` | `GET /api/2025-01/gift-cards/{id}` | store:gift_cards:read |
 | `list_gift_card_history` | `GET /api/2025-01/gift-cards/{id}/history` | store:gift_cards:read |
-| `issue_gift_card` | `POST /api/2025-01/gift-cards` | store:gift_cards:write (with `recipient_customer_id` also store:customers:read) |
+| `issue_gift_card` | `POST /api/2025-01/gift-cards` | store:gift_cards:write |
 | `update_gift_card` | `PUT /api/2025-01/gift-cards/{id}` | store:gift_cards:write |
 | `set_gift_card_status` | `POST /api/2025-01/gift-cards/{id}/status` | store:gift_cards:write |
 | `bulk_set_gift_card_status` | `POST /api/2025-01/gift-cards/bulk-status` | store:gift_cards:write |
@@ -1063,23 +1063,23 @@ Each tool needs the access of the import or export `type` it works on: read for 
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
-| `list_import_types` | `GET /api/2025-01/imports/types` | The import or export type's read access |
-| `create_import_upload` | `POST /api/2025-01/imports/upload-intents` | The import or export type's write access |
-| `finalize_import_upload` | `POST /api/2025-01/imports/upload-intents/finalize` | The import or export type's write access |
-| `get_import_upload_status` | `POST /api/2025-01/imports/upload-intents/status` | The import or export type's write access |
-| `create_import` | `POST /api/2025-01/imports` | The import or export type's write access |
-| `list_imports` | `GET /api/2025-01/imports` | The import or export type's read access |
-| `get_import` | `GET /api/2025-01/imports/{importId}` | The import or export type's read access |
-| `list_import_errors` | `GET /api/2025-01/imports/{importId}/errors` | The import or export type's read access |
-| `confirm_import` | `POST /api/2025-01/imports/{importId}/confirm` | The import or export type's write access |
-| `discard_import` | `POST /api/2025-01/imports/{importId}/discard` | The import or export type's write access |
-| `cancel_import` | `POST /api/2025-01/imports/{importId}/cancel` | The import or export type's write access |
-| `undo_import` | `POST /api/2025-01/imports/{importId}/undo` | The import or export type's write access |
-| `list_export_types` | `GET /api/2025-01/exports/types` | The import or export type's read access |
-| `create_export` | `POST /api/2025-01/exports` | The import or export type's read access |
-| `list_exports` | `GET /api/2025-01/exports` | The import or export type's read access |
-| `get_export` | `GET /api/2025-01/exports/{exportId}` | The import or export type's read access |
-| `cancel_export` | `POST /api/2025-01/exports/{exportId}/cancel` | The import or export type's read access |
+| `list_import_types` | `GET /api/2025-01/imports/types` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
+| `create_import_upload` | `POST /api/2025-01/imports/upload-intents` | store:blog:write, store:customer_messages:write, store:customers:write, store:files:write, store:gift_cards:write, store:inventory:write, store:locations:write, store:markets:write, store:menus:write, store:metaobjects:write, store:orders:write, store:pages:write, store:products:write, store:online_store.redirects:write, store:reviews:write, store:online_store.storefronts:write, store:settings.languages:write |
+| `finalize_import_upload` | `POST /api/2025-01/imports/upload-intents/finalize` | store:blog:write, store:customer_messages:write, store:customers:write, store:files:write, store:gift_cards:write, store:inventory:write, store:locations:write, store:markets:write, store:menus:write, store:metaobjects:write, store:orders:write, store:pages:write, store:products:write, store:online_store.redirects:write, store:reviews:write, store:online_store.storefronts:write, store:settings.languages:write |
+| `get_import_upload_status` | `POST /api/2025-01/imports/upload-intents/status` | store:blog:write, store:customer_messages:write, store:customers:write, store:files:write, store:gift_cards:write, store:inventory:write, store:locations:write, store:markets:write, store:menus:write, store:metaobjects:write, store:orders:write, store:pages:write, store:products:write, store:online_store.redirects:write, store:reviews:write, store:online_store.storefronts:write, store:settings.languages:write |
+| `create_import` | `POST /api/2025-01/imports` | store:blog:write, store:customer_messages:write, store:customers:write, store:files:write, store:gift_cards:write, store:inventory:write, store:locations:write, store:markets:write, store:menus:write, store:metaobjects:write, store:orders:write, store:pages:write, store:products:write, store:online_store.redirects:write, store:reviews:write, store:online_store.storefronts:write, store:settings.languages:write |
+| `list_imports` | `GET /api/2025-01/imports` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
+| `get_import` | `GET /api/2025-01/imports/{importId}` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
+| `list_import_errors` | `GET /api/2025-01/imports/{importId}/errors` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
+| `confirm_import` | `POST /api/2025-01/imports/{importId}/confirm` | store:blog:write, store:customer_messages:write, store:customers:write, store:files:write, store:gift_cards:write, store:inventory:write, store:locations:write, store:markets:write, store:menus:write, store:metaobjects:write, store:orders:write, store:pages:write, store:products:write, store:online_store.redirects:write, store:reviews:write, store:online_store.storefronts:write, store:settings.languages:write |
+| `discard_import` | `POST /api/2025-01/imports/{importId}/discard` | store:blog:write, store:customer_messages:write, store:customers:write, store:files:write, store:gift_cards:write, store:inventory:write, store:locations:write, store:markets:write, store:menus:write, store:metaobjects:write, store:orders:write, store:pages:write, store:products:write, store:online_store.redirects:write, store:reviews:write, store:online_store.storefronts:write, store:settings.languages:write |
+| `cancel_import` | `POST /api/2025-01/imports/{importId}/cancel` | store:blog:write, store:customer_messages:write, store:customers:write, store:files:write, store:gift_cards:write, store:inventory:write, store:locations:write, store:markets:write, store:menus:write, store:metaobjects:write, store:orders:write, store:pages:write, store:products:write, store:online_store.redirects:write, store:reviews:write, store:online_store.storefronts:write, store:settings.languages:write |
+| `undo_import` | `POST /api/2025-01/imports/{importId}/undo` | store:blog:write, store:customer_messages:write, store:customers:write, store:files:write, store:gift_cards:write, store:inventory:write, store:locations:write, store:markets:write, store:menus:write, store:metaobjects:write, store:orders:write, store:pages:write, store:products:write, store:online_store.redirects:write, store:reviews:write, store:online_store.storefronts:write, store:settings.languages:write |
+| `list_export_types` | `GET /api/2025-01/exports/types` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
+| `create_export` | `POST /api/2025-01/exports` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
+| `list_exports` | `GET /api/2025-01/exports` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
+| `get_export` | `GET /api/2025-01/exports/{exportId}` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
+| `cancel_export` | `POST /api/2025-01/exports/{exportId}/cancel` | store:blog:read, store:customer_messages:read, store:customers:read, store:files:read, store:gift_cards:read, store:inventory:read, store:locations:read, store:markets:read, store:menus:read, store:metaobjects:read, store:orders:read, store:pages:read, store:products:read, store:online_store.redirects:read, store:reviews:read, store:online_store.storefronts:read, store:settings.languages:read |
 
 ## Other catalog, file and market tools
 
@@ -1099,10 +1099,10 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `get_vendor_bulk_operation` | `GET /api/2025-01/vendors/bulk-operations/{operationId}` | store:products:write |
 | `cancel_vendor_bulk_operation` | `POST /api/2025-01/vendors/bulk-operations/{operationId}/cancel` | store:products:write |
 | `acknowledge_vendor_bulk_operation` | `POST /api/2025-01/vendors/bulk-operations/{operationId}/acknowledge` | store:products:write |
-| `bulk_info_file` | `POST /api/2025-01/files/bulk-info` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `get_file_translation` | `GET /api/2025-01/files/{id}/translations/{locale}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:marketing:read (Ad assets) |
-| `set_file_translation` | `PUT /api/2025-01/files/{id}/translations/{locale}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
-| `bulk_delete_files` | `POST /api/2025-01/files/bulk-delete` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:marketing:write (Ad assets) |
+| `bulk_info_file` | `POST /api/2025-01/files/bulk-info` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `get_file_translation` | `GET /api/2025-01/files/{id}/translations/{locale}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `set_file_translation` | `PUT /api/2025-01/files/{id}/translations/{locale}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `bulk_delete_files` | `POST /api/2025-01/files/bulk-delete` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
 | `health_market_duty_country_rule` | `GET /api/2025-01/markets/duty-health` | store:markets:read, store:products:read |
 | `list_orderable_countries` | `GET /api/2025-01/markets/orderable-countries` | store:markets:read, store:orders:write |
 | `bulk_update_page_status` | `POST /api/2025-01/pages/bulk-update-status` | store:pages:write |
@@ -1120,21 +1120,21 @@ An email's code is the whole email, Vascula HTML written like a web page: `{{ va
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
-| `list_email_types` | `GET /api/2025-01/email-types` | store:marketing:read |
-| `list_emails` | `GET /api/2025-01/emails` | store:marketing:read |
-| `get_email` | `GET /api/2025-01/emails/{type}` | store:marketing:read |
-| `update_email` | `PUT /api/2025-01/emails/{type}` | store:marketing:write |
-| `set_email_enabled` | `PUT /api/2025-01/emails/{type}/enabled` | store:marketing:write |
-| `get_email_limits` | `GET /api/2025-01/emails/limits` | store:marketing:read |
-| `preview_email` | `POST /api/2025-01/emails/render` | store:marketing:read |
-| `send_test_email` | `POST /api/2025-01/emails/{type}/send-test` | store:marketing:write |
-| `list_email_starters` | `GET /api/2025-01/email-starters` | store:marketing:read |
-| `get_email_design` | `GET /api/2025-01/email-design` | store:marketing:read |
-| `update_email_brand` | `PUT /api/2025-01/email-design/brand` | store:marketing:write |
-| `get_email_translation_coverage` | `GET /api/2025-01/emails/translations/coverage` | store:marketing:read, store:settings.languages:read |
-| `get_email_translation` | `GET /api/2025-01/emails/{type}/translations/{locale}` | store:marketing:read, store:settings.languages:read |
-| `set_email_translation` | `PUT /api/2025-01/emails/{type}/translations/{locale}` | store:marketing:write, store:settings.languages:write |
-| `delete_email_translation` | `DELETE /api/2025-01/emails/{type}/translations/{locale}` | store:marketing:write, store:settings.languages:write |
+| `list_email_types` | `GET /api/2025-01/email-types` | store:customer_messages:read |
+| `list_emails` | `GET /api/2025-01/emails` | store:customer_messages:read |
+| `get_email` | `GET /api/2025-01/emails/{type}` | store:customer_messages:read |
+| `update_email` | `PUT /api/2025-01/emails/{type}` | store:customer_messages:write |
+| `set_email_enabled` | `PUT /api/2025-01/emails/{type}/enabled` | store:customer_messages:write |
+| `get_email_limits` | `GET /api/2025-01/emails/limits` | store:customer_messages:read |
+| `preview_email` | `POST /api/2025-01/emails/render` | store:customer_messages:read |
+| `send_test_email` | `POST /api/2025-01/emails/{type}/send-test` | store:customer_messages:write |
+| `list_email_starters` | `GET /api/2025-01/email-starters` | store:customer_messages:read |
+| `get_email_design` | `GET /api/2025-01/email-design` | store:customer_messages:read |
+| `update_email_brand` | `PUT /api/2025-01/email-design/brand` | store:customer_messages:write |
+| `get_email_translation_coverage` | `GET /api/2025-01/emails/translations/coverage` | store:customer_messages:read |
+| `get_email_translation` | `GET /api/2025-01/emails/{type}/translations/{locale}` | store:customer_messages:read |
+| `set_email_translation` | `PUT /api/2025-01/emails/{type}/translations/{locale}` | store:customer_messages:write |
+| `delete_email_translation` | `DELETE /api/2025-01/emails/{type}/translations/{locale}` | store:customer_messages:write |
 
 ## Message templates
 
@@ -1142,15 +1142,15 @@ SMS and WhatsApp templates are one row per message type and channel: list them w
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
-| `list_message_template_types` | `GET /api/2025-01/message-templates/types` | store:marketing:read |
-| `list_message_templates` | `GET /api/2025-01/message-templates` | store:marketing:read |
-| `get_message_template` | `GET /api/2025-01/message-templates/{type}` | store:marketing:read |
-| `update_message_template` | `PUT /api/2025-01/message-templates/{type}` | store:marketing:write |
-| `reset_message_template` | `POST /api/2025-01/message-templates/{type}/reset` | store:marketing:write |
-| `get_message_template_translation` | `GET /api/2025-01/message-templates/{id}/translations/{locale}` | store:marketing:read, store:settings.languages:read |
-| `set_message_template_translation` | `PUT /api/2025-01/message-templates/{id}/translations/{locale}` | store:marketing:write, store:settings.languages:write |
-| `get_message_template_translations` | `GET /api/2025-01/message-templates/translations/{locale}` | store:marketing:read, store:settings.languages:read |
-| `set_message_template_translations` | `PUT /api/2025-01/message-templates/translations` | store:marketing:write, store:settings.languages:write |
+| `list_message_template_types` | `GET /api/2025-01/message-templates/types` | store:customer_messages:read |
+| `list_message_templates` | `GET /api/2025-01/message-templates` | store:customer_messages:read |
+| `get_message_template` | `GET /api/2025-01/message-templates/{type}` | store:customer_messages:read |
+| `update_message_template` | `PUT /api/2025-01/message-templates/{type}` | store:customer_messages:write |
+| `reset_message_template` | `POST /api/2025-01/message-templates/{type}/reset` | store:customer_messages:write |
+| `get_message_template_translation` | `GET /api/2025-01/message-templates/{id}/translations/{locale}` | store:customer_messages:read |
+| `set_message_template_translation` | `PUT /api/2025-01/message-templates/{id}/translations/{locale}` | store:customer_messages:write |
+| `get_message_template_translations` | `GET /api/2025-01/message-templates/translations/{locale}` | store:customer_messages:read |
+| `set_message_template_translations` | `PUT /api/2025-01/message-templates/translations` | store:marketing:write |
 
 ## Order and store metafield values
 
@@ -1365,7 +1365,7 @@ Verification tags prove ownership of the store's domains to services such as sea
 | `update_general_settings` | `PUT /api/2025-01/settings/general` | store:settings.general:write |
 | `list_content_checks` | `GET /api/2025-01/content-checks` | store:settings.general:read |
 | `recheck_content_check` | `POST /api/2025-01/content-checks/{id}/recheck` | store:settings.general:write |
-| `list_integrationss` | `GET /api/2025-01/integrations` | store:customers:read, store:marketing:read |
+| `list_integrationss` | `GET /api/2025-01/integrations` | store:settings.integrations:read |
 
 ## Inbox
 
@@ -1377,13 +1377,13 @@ Read and answer the store's customer messages: email, including contact-form mes
 | `list_inbox_messages` | `GET /api/2025-01/inbox/conversations` | store:customers:read |
 | `get_inbox_counts` | `GET /api/2025-01/inbox/conversations/counts` | store:customers:read |
 | `get_inbox_message` | `GET /api/2025-01/inbox/conversations/{id}` | store:customers:read |
-| `update_inbox_message` | `PUT /api/2025-01/inbox/conversations/{id}` | store:customers:write |
-| `bulk_update_inbox_messages` | `POST /api/2025-01/inbox/conversations/bulk-update` | store:customers:write |
+| `update_inbox_message` | `PUT /api/2025-01/inbox/conversations/{id}` | store:customers:read |
+| `bulk_update_inbox_messages` | `POST /api/2025-01/inbox/conversations/bulk-update` | store:customers:read |
 | `reply_to_inbox_message` | `POST /api/2025-01/inbox/conversations/{id}/reply` | store:customers:write |
 | `create_inbox` | `POST /api/2025-01/inbox/conversations` | store:customers:write |
 | `create_inbox_attachments` | `POST /api/2025-01/inbox/attachments` | store:customers:write |
-| `get_inbox_email` | `GET /api/2025-01/inbox/email` | store:customers:read |
-| `update_inbox_email` | `PUT /api/2025-01/inbox/email` | store:customers:write |
+| `get_inbox_email` | `GET /api/2025-01/inbox/email` | store:settings.integrations:read |
+| `update_inbox_email` | `PUT /api/2025-01/inbox/email` | store:settings.integrations:write |
 | `delete_inbox_message` | `DELETE /api/2025-01/inbox/conversations/{id}` | store:customers:write |
 | `bulk_delete_inbox_messages` | `POST /api/2025-01/inbox/conversations/bulk-delete` | store:customers:write |
 | `context_inbox` | `GET /api/2025-01/inbox/conversations/{id}/context` | store:customers:read |
@@ -1394,18 +1394,18 @@ Plan and publish posts to the store's Instagram account and Facebook Page (`inst
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
-| `get_social_posts_limits` | `GET /api/2025-01/social-posts/limits` | store:marketing:read |
-| `channels_social_posts` | `GET /api/2025-01/social-posts/channels` | store:marketing:read |
-| `list_social_postss` | `GET /api/2025-01/social-posts` | store:marketing:read |
-| `get_social_posts` | `GET /api/2025-01/social-posts/{id}` | store:marketing:read |
-| `validate_social_posts` | `POST /api/2025-01/social-posts/validate` | store:marketing:read |
-| `create_social_posts` | `POST /api/2025-01/social-posts` | store:marketing:write |
-| `update_social_posts` | `PUT /api/2025-01/social-posts/{id}` | store:marketing:write |
-| `publish_social_posts` | `POST /api/2025-01/social-posts/{id}/publish` | store:marketing:write |
-| `cancel_social_posts` | `POST /api/2025-01/social-posts/{id}/cancel` | store:marketing:write |
-| `delete_social_posts` | `DELETE /api/2025-01/social-posts/{id}` | store:marketing:write |
-| `bulk_cancel_social_posts` | `POST /api/2025-01/social-posts/bulk-cancel` | store:marketing:write |
-| `bulk_delete_social_postss` | `POST /api/2025-01/social-posts/bulk-delete` | store:marketing:write |
+| `get_social_posts_limits` | `GET /api/2025-01/social-posts/limits` | store:content_studio:read |
+| `channels_social_posts` | `GET /api/2025-01/social-posts/channels` | store:content_studio:read |
+| `list_social_postss` | `GET /api/2025-01/social-posts` | store:content_studio:read |
+| `get_social_posts` | `GET /api/2025-01/social-posts/{id}` | store:content_studio:read |
+| `validate_social_posts` | `POST /api/2025-01/social-posts/validate` | store:content_studio:read |
+| `create_social_posts` | `POST /api/2025-01/social-posts` | store:content_studio:write |
+| `update_social_posts` | `PUT /api/2025-01/social-posts/{id}` | store:content_studio:write |
+| `publish_social_posts` | `POST /api/2025-01/social-posts/{id}/publish` | store:content_studio:write |
+| `cancel_social_posts` | `POST /api/2025-01/social-posts/{id}/cancel` | store:content_studio:write |
+| `delete_social_posts` | `DELETE /api/2025-01/social-posts/{id}` | store:content_studio:write |
+| `bulk_cancel_social_posts` | `POST /api/2025-01/social-posts/bulk-cancel` | store:content_studio:write |
+| `bulk_delete_social_postss` | `POST /api/2025-01/social-posts/bulk-delete` | store:content_studio:write |
 
 ## Support cases
 
