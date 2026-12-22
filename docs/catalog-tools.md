@@ -597,6 +597,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `list_page_metafield_definitions` | `GET /api/2025-01/metafield-definitions` | store:pages:read |
 | `list_blog_metafield_definitions` | `GET /api/2025-01/metafield-definitions` | store:blog:read |
 | `create_order` | `POST /api/2025-01/orders` | store:orders:write |
+| `update_order` | `PATCH /api/2025-01/orders/{id}` | store:orders:write |
 | `get_customer_limits` | `GET /api/2025-01/customers/limits` | store:customers:read |
 | `list_customers` | `GET /api/2025-01/customers` | store:customers:read |
 | `get_customer` | `GET /api/2025-01/customers/{id}` | store:customers:read |
@@ -1379,6 +1380,8 @@ Read and answer the store's customer messages: email, including contact-form mes
 | `get_inbox_message` | `GET /api/2025-01/inbox/conversations/{id}` | store:customers:read |
 | `update_inbox_message` | `PUT /api/2025-01/inbox/conversations/{id}` | store:customers:read |
 | `bulk_update_inbox_messages` | `POST /api/2025-01/inbox/conversations/bulk-update` | store:customers:read |
+| `bulk_update_matching_inbox_messages` | `POST /api/2025-01/inbox/conversations/bulk-matching` | store:customers:read |
+| `get_inbox_bulk_update` | `GET /api/2025-01/inbox/conversations/bulk-matching/{operationId}` | store:customers:read |
 | `reply_to_inbox_message` | `POST /api/2025-01/inbox/conversations/{id}/reply` | store:customers:write |
 | `create_inbox` | `POST /api/2025-01/inbox/conversations` | store:customers:write |
 | `create_inbox_attachments` | `POST /api/2025-01/inbox/attachments` | store:customers:write |

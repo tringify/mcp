@@ -1,5 +1,13 @@
 # Changelog
 
+## Orders: customer messages, account and who ships (23 December 2026)
+
+- `create_order` takes `notify_customer` (default `false`): whether Tringify messages the order's customer, from Order Placed to shipping, returns and refunds. It replaces `order_confirmation`. `show_in_customer_account` defaults to `true`.
+- `update_order` changes both on an existing order, for messages from then on. A sales channel's order can't be changed: the channel handles its buyer.
+- Orders carry `external_checkout` (a sales channel created it; replaces `checkout_mode`), `notify_customer`, `show_in_customer_account`, `fulfillment_mode` (`merchant`, `channel` or `channel_pickup`) and `ship_by`.
+- `list_orders` filters by `notify_customer` and `fulfillment_mode` and sorts by `ship_by`.
+- The [tool inventory](docs/catalog-tools.md) and `docs/tool-catalog.json` list all 1,137 tools.
+
 ## Message template lists are light (22 December 2026)
 
 - `list_message_templates` and `list_message_template_types` no longer carry each row's `data_schema`, which made them too large to return. Read one template with `get_message_template` for its schema, or pass `include: data_schema`.
