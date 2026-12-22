@@ -35719,6 +35719,74 @@
     ]
   },
   {
+    "api_key": "email_unsent.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/email/unsent",
+    "description": "See which customer emails can be resent. When a store has no emails left, its order and account emails are not sent but kept for up to 7 days. `windows` counts the waiting ones by how far back a resend goes (24h, 48h, 7d) and `kinds` by which customer email they are, with a count per window. `left` is how many emails the store has now and `per_day` how many it usually needs, so a resend can leave enough for new orders. Sign-in codes and other expired emails are never listed. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/unsent. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_unsent_emails",
+    "scopes": [
+      "store:settings.email:read"
+    ]
+  },
+  {
+    "api_key": "email_unsent.resend",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/email/unsent/resend",
+    "description": "Send the emails a store had no emails left for. Show Get unsent emails and get approval first: every resent email reaches a customer and uses one of the store's emails. Give `send_id` for one send from the history, or `window` with optional `kinds` for many. Each email goes out exactly as it was written, once, after the store's new emails. A resend that needs more emails than the store has is refused. It runs in the background; follow it in `allowance` of List email history. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/email/unsent/resend. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "kinds": {
+          "description": "Values of kinds[].kind from Get unsent emails; leave out for every kind.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "send_id": {
+          "description": "One not_sent send from the history. Leave out window and kinds.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "window": {
+          "description": "How far back to resend: 24h, 48h or 7d. Required without send_id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "resend_unsent_emails",
+    "scopes": [
+      "store:settings.email:write"
+    ]
+  },
+  {
+    "api_key": "email_unsent.stop",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/email/unsent/stop",
+    "description": "Stop a running resend. Emails already handed over still arrive; the rest stay unsent and can be resent later. Stopping when nothing runs changes nothing. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/email/unsent/stop. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "stop_resending_emails",
+    "scopes": [
+      "store:settings.email:write"
+    ]
+  },
+  {
     "api_key": "email_suppressions.lift",
     "api_method": "POST",
     "api_path": "/api/2025-01/email/suppressions/lift",

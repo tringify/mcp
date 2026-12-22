@@ -583,6 +583,9 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `check_email_domain_removal` | `GET /api/2025-01/email/domains/{domainId}/removal-check` | store:settings.email:read |
 | `check_email_sender_removal` | `GET /api/2025-01/email/senders/{addressId}/removal-check` | store:settings.email:read |
 | `list_email_suppressions` | `GET /api/2025-01/email/suppression-history` | store:settings.email:read |
+| `get_unsent_emails` | `GET /api/2025-01/email/unsent` | store:settings.email:read |
+| `resend_unsent_emails` | `POST /api/2025-01/email/unsent/resend` | store:settings.email:write |
+| `stop_resending_emails` | `POST /api/2025-01/email/unsent/stop` | store:settings.email:write |
 | `lift_email_suppression` | `POST /api/2025-01/email/suppressions/lift` | store:settings.email:write |
 | `request_verification_code` | `POST /api/2025-01/verification-codes` | store:settings.domains:write or store:settings.email:write (the one of the requested action) |
 | `list_store_api_scopes` | `GET /api/2025-01/scopes` | Valid Store connection; no resource scope |
