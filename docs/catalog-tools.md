@@ -1238,7 +1238,7 @@ The cancellation settings decide whether customers can cancel their own orders, 
 
 ## Checkout protection and cart insights
 
-The block list stops chosen shoppers from checking out or limits them to online payment; per-market order rules allow, require online payment for, hold or refuse new orders. A held order waits for `approve_held_order` or `cancel_held_order`. Bulk block changes run as jobs: poll `get_checkout_block_job`. Cart insights count the store's open carts and their value; `remind_expiring_carts` messages known shoppers whose carts expire within 24 hours, on channels they agreed to marketing on.
+The block list stops chosen shoppers from checking out or limits them to online payment; per-market order rules allow, require online payment for, hold or refuse new orders. A rule has groups of conditions, and one matching group is enough; `preview_order_rule` tries a draft on recent orders. A held order waits for `release_order_hold` or `cancel_order`. Bulk block changes run as jobs: poll `get_checkout_block_job`. Cart insights count the store's open carts and their value; `remind_expiring_carts` messages known shoppers whose carts expire within 24 hours, on channels they agreed to marketing on.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
