@@ -3,7 +3,8 @@
 ## Order rules with alternatives, and order holds (24 December 2026)
 
 - An order rule takes `groups` instead of `conditions`: every condition in a group must match, and one matching group is enough. A rule holds up to 5 groups and 10 conditions in all. `list_order_rules` returns `max_groups` and `max_conditions`.
-- `preview_order_rule` counts how many of a market's last 100 online checkout orders a draft rule would have matched. It saves nothing.
+- `preview_order_rule` counts how many of a market's last 100 orders a draft rule would have matched. It saves nothing.
+- Order rules and the block list also check orders created by an app that isn't a sales channel. `create_order` from such an app can be refused with `CHECKOUT_PROTECTION_REFUSED` or `CHECKOUT_PROTECTION_PREPAID_REQUIRED`, or the order can start on hold. An order the app adds as already shipped isn't checked.
 - `list_order_holds` and `release_order_hold` replace `approve_held_order` and `cancel_held_order`. An order goes on hold only as it is created, by an order rule or by the sales channel that brings it. To cancel a held order, use `cancel_order`.
 - Only test orders and imported orders can be deleted.
 - `list_orders` rows carry `imported`.
