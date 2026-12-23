@@ -7,7 +7,9 @@
 - `list_order_holds` and `release_order_hold` replace `approve_held_order` and `cancel_held_order`. An order goes on hold only as it is created, by an order rule or by the sales channel that brings it. To cancel a held order, use `cancel_order`.
 - Only test orders and imported orders can be deleted.
 - `list_orders` rows carry `imported`.
-- The [tool inventory](docs/catalog-tools.md) lists `list_email_history` and `get_email_statistics` again. With `docs/tool-catalog.json` it lists all 1,143 tools.
+- `bulk_update_blocked_shoppers` sets the checkout effect of many block list entries. It and `bulk_unblock_shoppers` take `ids`, or `matching` with the list's own filters (`kind`, `search`, `surface`, `added_from`, `effect`, `expiry`); `matching` replaces `all` and `kind`.
+- Block list entries carry `added_from` (`type`, `id` and `label`): by hand, an order, a customer, an import, an app, or a comment, review or message marked as spam. It replaces `source_surface` and `source_id`. A page holds up to 500 entries.
+- The [tool inventory](docs/catalog-tools.md) lists `list_email_history` and `get_email_statistics` again. With `docs/tool-catalog.json` it lists all 1,144 tools.
 
 ## Orders: customer messages, account and who ships (23 December 2026)
 

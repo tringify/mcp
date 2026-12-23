@@ -1249,6 +1249,7 @@ The block list stops chosen shoppers from checking out or limits them to online 
 | `unblock_shopper` | `DELETE /api/2025-01/checkout-protection/blocks/{blockId}` | store:orders:write |
 | `bulk_block_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk` | store:orders:write |
 | `bulk_unblock_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk-delete` | store:orders:write |
+| `bulk_update_blocked_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk-update` | store:orders:write |
 | `get_checkout_block_job` | `GET /api/2025-01/checkout-protection/jobs/{jobId}` | store:orders:read |
 | `cancel_checkout_block_job` | `POST /api/2025-01/checkout-protection/jobs/{jobId}/cancel` | store:orders:write |
 | `get_checkout_protection_settings` | `GET /api/2025-01/checkout-protection/settings` | store:orders:read |

@@ -19141,8 +19141,20 @@
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "added_from": {
+          "description": "Only entries added from there: store_admin, order, customer, import, app, comments, reviews or contact.",
+          "type": "string"
+        },
         "cursor": {
           "description": "next_cursor of the previous page.",
+          "type": "string"
+        },
+        "effect": {
+          "description": "refuse or prepaid_only: entries with that effect at checkout.",
+          "type": "string"
+        },
+        "expiry": {
+          "description": "permanent (no end), temporary (ends later) or expired.",
           "type": "string"
         },
         "kind": {
@@ -19155,6 +19167,10 @@
         },
         "search": {
           "description": "Part of the value or note.",
+          "type": "string"
+        },
+        "surface": {
+          "description": "Only entries that apply there: checkout, comments, reviews, contact, newsletter, restock, accounts, portals or votes.",
           "type": "string"
         }
       },
@@ -19351,15 +19367,8 @@
     "input_schema": {
       "additionalProperties": false,
       "properties": {
-        "all": {
-          "description": "Remove every entry (of kind, when given).",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
         "ids": {
-          "description": "Entries to remove.",
+          "description": "Entries to change, up to limits.bulk_max_entries.",
           "items": {
             "type": "string"
           },
@@ -19368,8 +19377,15 @@
             "null"
           ]
         },
-        "kind": {
-          "description": "With all: only this kind.",
+        "matching": {
+          "description": "Every entry the list returns for these filters: kind, search, surface, added_from, effect and expiry, all optional.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "surface": {
+          "description": "Lift the restriction only there (for example checkout) and keep the entry wherever else it applies.",
           "type": [
             "string",
             "null"
@@ -19384,10 +19400,50 @@
     ]
   },
   {
+    "api_key": "checkout_protection.blocks.bulk_update",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/checkout-protection/blocks/bulk-update",
+    "description": "Set the checkout effect of many entries in one background job. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/checkout-protection/blocks/bulk-update. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "description": "refuse or prepaid_only.",
+          "type": "string"
+        },
+        "ids": {
+          "description": "Entries to change, up to limits.bulk_max_entries.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "matching": {
+          "description": "Every entry the list returns for these filters: kind, search, surface, added_from, effect and expiry, all optional.",
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "effect"
+      ],
+      "type": "object"
+    },
+    "name": "bulk_update_blocked_shoppers",
+    "scopes": [
+      "store:orders:write"
+    ]
+  },
+  {
     "api_key": "checkout_protection.jobs.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/checkout-protection/jobs/{jobId}",
-    "description": "Progress and errors of a bulk add or remove. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/checkout-protection/jobs/{jobId}. Only the connected store is accessible.",
+    "description": "Progress and errors of a bulk add, change or remove. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/checkout-protection/jobs/{jobId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -19411,7 +19467,7 @@
     "api_key": "checkout_protection.jobs.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/checkout-protection/jobs/{jobId}/cancel",
-    "description": "Stop a bulk add or remove. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/checkout-protection/jobs/{jobId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Stop a bulk add, change or remove. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/checkout-protection/jobs/{jobId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
