@@ -19150,7 +19150,7 @@
           "type": "string"
         },
         "effect": {
-          "description": "refuse or prepaid_only: entries with that effect at checkout.",
+          "description": "refuse, prepaid_only or hold: entries with that effect at checkout.",
           "type": "string"
         },
         "expiry": {
@@ -19207,7 +19207,7 @@
           ]
         },
         "effect": {
-          "description": "refuse (default) or prepaid_only.",
+          "description": "refuse (default), prepaid_only or hold.",
           "type": [
             "string",
             "null"
@@ -19278,7 +19278,7 @@
           ]
         },
         "effect": {
-          "description": "refuse or prepaid_only.",
+          "description": "refuse, prepaid_only or hold.",
           "type": [
             "string",
             "null"
@@ -19408,7 +19408,7 @@
       "additionalProperties": false,
       "properties": {
         "effect": {
-          "description": "refuse or prepaid_only.",
+          "description": "refuse, prepaid_only or hold.",
           "type": "string"
         },
         "ids": {

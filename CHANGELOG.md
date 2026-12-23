@@ -6,6 +6,7 @@
 - `preview_order_rule` counts how many of a market's last 100 orders a draft rule would have matched. It saves nothing.
 - Order rules and the block list also check orders created by an app that isn't a sales channel. `create_order` from such an app can be refused with `CHECKOUT_PROTECTION_REFUSED` or `CHECKOUT_PROTECTION_PREPAID_REQUIRED`, or the order can start on hold. An order the app adds as already shipped isn't checked.
 - `list_order_holds` and `release_order_hold` replace `approve_held_order` and `cancel_held_order`. An order goes on hold only as it is created, by an order rule or by the sales channel that brings it. To cancel a held order, use `cancel_order`.
+- A block list entry's `effect` can be `hold`: the shopper can order, and the order is created on hold. When several entries match, `refuse` wins, then `prepaid_only`, then `hold`.
 - Only test orders and imported orders can be deleted.
 - `list_orders` rows carry `imported`.
 - `bulk_update_blocked_shoppers` sets the checkout effect of many block list entries. It and `bulk_unblock_shoppers` take `ids`, or `matching` with the list's own filters (`kind`, `search`, `surface`, `added_from`, `effect`, `expiry`); `matching` replaces `all` and `kind`.
