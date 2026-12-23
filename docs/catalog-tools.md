@@ -583,6 +583,8 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `check_email_domain_removal` | `GET /api/2025-01/email/domains/{domainId}/removal-check` | store:settings.email:read |
 | `check_email_sender_removal` | `GET /api/2025-01/email/senders/{addressId}/removal-check` | store:settings.email:read |
 | `list_email_suppressions` | `GET /api/2025-01/email/suppression-history` | store:settings.email:read |
+| `list_email_history` | `GET /api/2025-01/email/history` | store:settings.email:read |
+| `get_email_statistics` | `GET /api/2025-01/email/statistics` | store:settings.email:read |
 | `get_unsent_emails` | `GET /api/2025-01/email/unsent` | store:settings.email:read |
 | `resend_unsent_emails` | `POST /api/2025-01/email/unsent/resend` | store:settings.email:write |
 | `stop_resending_emails` | `POST /api/2025-01/email/unsent/stop` | store:settings.email:write |
@@ -1188,6 +1190,8 @@ Fake Pay is a simulator and moves no real money. Use `get_order` and the ordinar
 | --- | --- | --- |
 | `list_orders` | `GET /api/2025-01/orders` | store:orders:read |
 | `cancel_order` | `POST /api/2025-01/orders/{id}/cancel` | store:orders:write |
+| `list_order_holds` | `GET /api/2025-01/orders/{id}/holds` | store:orders:read |
+| `release_order_hold` | `POST /api/2025-01/orders/{id}/holds/{holdId}/release` | store:orders:write |
 | `get_order_refund_options` | `GET /api/2025-01/orders/{id}/refund-options` | store:orders:read |
 | `refund_order` | `POST /api/2025-01/orders/{id}/refunds` | store:orders:write |
 | `retry_order_refunds` | `POST /api/2025-01/orders/{id}/refunds/{refund_id}/retry` | store:orders:write |
@@ -1253,8 +1257,7 @@ The block list stops chosen shoppers from checking out or limits them to online 
 | `create_order_rule` | `POST /api/2025-01/markets/{marketId}/order-rules` | store:markets:write |
 | `update_order_rule` | `PUT /api/2025-01/markets/{marketId}/order-rules/{ruleId}` | store:markets:write |
 | `delete_order_rule` | `DELETE /api/2025-01/markets/{marketId}/order-rules/{ruleId}` | store:markets:write |
-| `approve_held_order` | `POST /api/2025-01/orders/{id}/protection/approve` | store:orders:write |
-| `cancel_held_order` | `POST /api/2025-01/orders/{id}/protection/cancel` | store:orders:write |
+| `preview_order_rule` | `POST /api/2025-01/markets/{marketId}/order-rules/preview` | store:markets:read |
 | `get_open_carts` | `GET /api/2025-01/cart-insights` | store:orders:read |
 | `remind_expiring_carts` | `POST /api/2025-01/cart-insights/reminders` | store:orders:write |
 | `get_cart_reminder` | `GET /api/2025-01/cart-insights/reminders/{reminderId}` | store:orders:read |

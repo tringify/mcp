@@ -2259,7 +2259,7 @@
           "type": "integer"
         },
         "title": {
-          "description": "Optional title for the copy. Defaults to `Copy of <source title>`.",
+          "description": "Optional title for the copy. Defaults to `Copy of \u003csource title\u003e`.",
           "type": [
             "string",
             "null"
@@ -3705,7 +3705,7 @@
           "type": "string"
         },
         "namespace": {
-          "description": "Metafield definition namespace. URL-encode reserved path characters; for example `app:<app-id>` is sent as `app%3A<app-id>`.",
+          "description": "Metafield definition namespace. URL-encode reserved path characters; for example `app:\u003capp-id\u003e` is sent as `app%3A\u003capp-id\u003e`.",
           "minLength": 1,
           "type": "string"
         }
@@ -3752,7 +3752,7 @@
           "type": "string"
         },
         "namespace": {
-          "description": "Metafield definition namespace. URL-encode reserved path characters; for example `app:<app-id>` is sent as `app%3A<app-id>`.",
+          "description": "Metafield definition namespace. URL-encode reserved path characters; for example `app:\u003capp-id\u003e` is sent as `app%3A\u003capp-id\u003e`.",
           "minLength": 1,
           "type": "string"
         },
@@ -6638,7 +6638,7 @@
     "api_key": "pages.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/pages",
-    "description": "Create a page. Creates a Page. `title` is required. Omitted `status` defaults to `draft`. `slug` is optional on create; when omitted or empty, the backend generates it from the title. Optional SEO, content, social image and template fields follow the Page resource contract; an omitted, null or empty optional field is stored as null, and `content` with no text and no image or other media (for example `<p> </p>`) counts as empty. A non-empty `social_image_id` must reference an uploaded image in this store and also requires `read_files`. Unknown or wrongly typed body properties are refused. Send a UUID Idempotency-Key header. Exact retries replay the original response, including `data.content_warnings`, for seven days without creating another page; reusing a key with different content returns 409. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Create a page. Creates a Page. `title` is required. Omitted `status` defaults to `draft`. `slug` is optional on create; when omitted or empty, the backend generates it from the title. Optional SEO, content, social image and template fields follow the Page resource contract; an omitted, null or empty optional field is stored as null, and `content` with no text and no image or other media (for example `\u003cp\u003e \u003c/p\u003e`) counts as empty. A non-empty `social_image_id` must reference an uploaded image in this store and also requires `read_files`. Unknown or wrongly typed body properties are refused. Send a UUID Idempotency-Key header. Exact retries replay the original response, including `data.content_warnings`, for seven days without creating another page; reusing a key with different content returns 409. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6724,7 +6724,7 @@
     "api_key": "pages.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/pages/{id}",
-    "description": "Update a page. Updates provided Page fields. Supply `expected_revision` from the latest Get response; a missing or stale revision returns `CONTENT_REVISION_CONFLICT` (409), even when the request would change nothing. Omitted fields are left unchanged. Send null or an empty string to clear `content`, `seo_title`, `seo_description` or `social_image_id`; `content` with no text and no image or other media (for example `<p> </p>`) also clears it, and a cleared field is stored as null. A source field that has translations cannot be cleared (`TRANSLATION_SOURCE_FIELD_HAS_TRANSLATIONS`). `title`, `slug`, `status`, `robots`, `template_handle` and `create_redirect` cannot be null. When `slug` is supplied it must be non-empty and valid. Slugs are generated from the title only during create. A successful change increments `revision`. Unknown or wrongly typed body properties are refused. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/pages/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update a page. Updates provided Page fields. Supply `expected_revision` from the latest Get response; a missing or stale revision returns `CONTENT_REVISION_CONFLICT` (409), even when the request would change nothing. Omitted fields are left unchanged. Send null or an empty string to clear `content`, `seo_title`, `seo_description` or `social_image_id`; `content` with no text and no image or other media (for example `\u003cp\u003e \u003c/p\u003e`) also clears it, and a cleared field is stored as null. A source field that has translations cannot be cleared (`TRANSLATION_SOURCE_FIELD_HAS_TRANSLATIONS`). `title`, `slug`, `status`, `robots`, `template_handle` and `create_redirect` cannot be null. When `slug` is supplied it must be non-empty and valid. Slugs are generated from the title only during create. A successful change increments `revision`. Unknown or wrongly typed body properties are refused. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/pages/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6823,7 +6823,7 @@
     "api_key": "pages.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/pages/{id}",
-    "description": "Delete a page. Deletes a Page, its custom-data values, all related translations and the redirects Tringify created when its URL changed (in every language) atomically; each removed redirect sends `redirects/delete`. Value and translation deletion webhooks are queued before the Page deletion event. If menus link to the Page or theme sections use it, the first request returns `CONFIRMATION_REQUIRED`, listing the menu links and the storefront places that go empty; repeat it with the returned token to delete the Page and durably queue removal of those menu links. Redirects you created yourself are kept. Custom data values on other items that point to the page (a page reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the page from them in the same transaction: a list keeps its other items, a value that named only this page is removed, and each changed value sends its owner's metafield webhook (`<owner>_metafields/update` when a list keeps items, `<owner>_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/pages/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete a page. Deletes a Page, its custom-data values, all related translations and the redirects Tringify created when its URL changed (in every language) atomically; each removed redirect sends `redirects/delete`. Value and translation deletion webhooks are queued before the Page deletion event. If menus link to the Page or theme sections use it, the first request returns `CONFIRMATION_REQUIRED`, listing the menu links and the storefront places that go empty; repeat it with the returned token to delete the Page and durably queue removal of those menu links. Redirects you created yourself are kept. Custom data values on other items that point to the page (a page reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the page from them in the same transaction: a list keeps its other items, a value that named only this page is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/pages/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -6861,7 +6861,7 @@
     "api_key": "pages.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/pages/bulk-delete",
-    "description": "Delete multiple pages. Deletes the existing requested Pages in one transaction, with their translations, custom-data values and the redirects Tringify created when their URLs changed, and reports each id it did not delete in `failed` (`id`, `code`, `reason`, and `title` when known). If menus link to any requested Page or theme sections use one, the first request returns `CONFIRMATION_REQUIRED`, listing the menu links and the storefront places that go empty; repeat it with the returned token to continue and durably queue removal of those menu links. The request is capped by the Page bulk contract (`bulk_max`). Custom data values on other items that point to any requested page (a page reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted pages from them in the same transaction: a list keeps its other items, a value that named only deleted pages is removed, and each changed value sends its owner's metafield webhook (`<owner>_metafields/update` when a list keeps items, `<owner>_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete multiple pages. Deletes the existing requested Pages in one transaction, with their translations, custom-data values and the redirects Tringify created when their URLs changed, and reports each id it did not delete in `failed` (`id`, `code`, `reason`, and `title` when known). If menus link to any requested Page or theme sections use one, the first request returns `CONFIRMATION_REQUIRED`, listing the menu links and the storefront places that go empty; repeat it with the returned token to continue and durably queue removal of those menu links. The request is capped by the Page bulk contract (`bulk_max`). Custom data values on other items that point to any requested page (a page reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted pages from them in the same transaction: a list keeps its other items, a value that named only deleted pages is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -7291,7 +7291,7 @@
     "api_key": "policies.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/policies/{type}",
-    "description": "Update one policy by type. Updates provided fields on the existing fixed Policy row. Supply `expected_revision` from the latest Get response; a missing or stale revision returns `CONTENT_REVISION_CONFLICT` (409), even when the request would change nothing. Omitted fields are left unchanged. Send null or an empty string to clear `content`, `seo_title`, `seo_description` or `social_image_id`; `content` with no text and no image or other media (for example `<p> </p>`) also clears it, and a cleared field is stored as null. A source field that has translations cannot be cleared (`TRANSLATION_SOURCE_FIELD_HAS_TRANSLATIONS`). `title`, `slug`, `status`, `robots` and `create_redirect` cannot be null. A non-empty `social_image_id` must reference an uploaded image in this store and also requires `read_files`. An empty `slug` resets to the default slug for the policy type. When `slug` changes, `create_redirect` controls whether the old policy URL redirects to the new one and defaults to true; with `false`, redirects Tringify created earlier toward the old URL are moved to the new URL, so none ends on a missing page. A policy that the consent banner or the checkout footer shows must stay published with readable text; content that is only an image or other media is refused there (`POLICY_LOCKED_BY_CONSENT_BANNER`, `POLICY_LOCKED_BY_CHECKOUT`). A successful change increments `revision`. Unknown or wrongly typed body properties are refused. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/policies/{type}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update one policy by type. Updates provided fields on the existing fixed Policy row. Supply `expected_revision` from the latest Get response; a missing or stale revision returns `CONTENT_REVISION_CONFLICT` (409), even when the request would change nothing. Omitted fields are left unchanged. Send null or an empty string to clear `content`, `seo_title`, `seo_description` or `social_image_id`; `content` with no text and no image or other media (for example `\u003cp\u003e \u003c/p\u003e`) also clears it, and a cleared field is stored as null. A source field that has translations cannot be cleared (`TRANSLATION_SOURCE_FIELD_HAS_TRANSLATIONS`). `title`, `slug`, `status`, `robots` and `create_redirect` cannot be null. A non-empty `social_image_id` must reference an uploaded image in this store and also requires `read_files`. An empty `slug` resets to the default slug for the policy type. When `slug` changes, `create_redirect` controls whether the old policy URL redirects to the new one and defaults to true; with `false`, redirects Tringify created earlier toward the old URL are moved to the new URL, so none ends on a missing page. A policy that the consent banner or the checkout footer shows must stay published with readable text; content that is only an image or other media is refused there (`POLICY_LOCKED_BY_CONSENT_BANNER`, `POLICY_LOCKED_BY_CHECKOUT`). A successful change increments `revision`. Unknown or wrongly typed body properties are refused. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/policies/{type}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -8217,7 +8217,7 @@
     "api_key": "blog_posts.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/blog/posts/{id}",
-    "description": "Delete a blog post. Deletes a Blog Post together with its category/tag assignments, comments, and translations. Each cascaded comment emits `blog_comments/delete`. Menu references require confirmation and are removed after the confirmed delete. A post with more than 100 comments is archived at once (sending `blog_posts/update` with `changed_fields: [\"status\"]` unless it was already archived) and a background job removes its comments, 100 at a time, then the post: the response code is then `BLOG_POST_DELETION_QUEUED` and `data.lifecycle` holds the job (`id`, `kind`, `status`, `processed`, `total`, `message`). Custom data values on other items that point to the blog post (a blog post reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the blog post from them in the same transaction: a list keeps its other items, a value that named only this blog post is removed, and each changed value sends its owner's metafield webhook (`<owner>_metafields/update` when a list keeps items, `<owner>_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/blog/posts/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete a blog post. Deletes a Blog Post together with its category/tag assignments, comments, and translations. Each cascaded comment emits `blog_comments/delete`. Menu references require confirmation and are removed after the confirmed delete. A post with more than 100 comments is archived at once (sending `blog_posts/update` with `changed_fields: [\"status\"]` unless it was already archived) and a background job removes its comments, 100 at a time, then the post: the response code is then `BLOG_POST_DELETION_QUEUED` and `data.lifecycle` holds the job (`id`, `kind`, `status`, `processed`, `total`, `message`). Custom data values on other items that point to the blog post (a blog post reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the blog post from them in the same transaction: a list keeps its other items, a value that named only this blog post is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/blog/posts/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -8255,7 +8255,7 @@
     "api_key": "blog_posts.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/posts/bulk-delete",
-    "description": "Delete multiple blog posts. Deletes multiple Blog Posts in one request together with their assignments, comments, and translations. Each cascaded comment emits `blog_comments/delete`. Menu references require confirmation and are removed after the confirmed delete. The request is capped by the Blog Post bulk contract. When the selected posts hold more than 100 comments together, every selected post is archived at once (sending `blog_posts/update` with `changed_fields: [\"status\"]` for each one not already archived) and deleted by a background job, one per post: the response code is then `BLOG_POSTS_DELETION_QUEUED`, `data.deleted` is 0, `data.queued` counts the posts, and `data.lifecycle` lists the jobs. Custom data values on other items that point to any requested blog post (a blog post reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted blog posts from them in the same transaction: a list keeps its other items, a value that named only deleted blog posts is removed, and each changed value sends its owner's metafield webhook (`<owner>_metafields/update` when a list keeps items, `<owner>_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete multiple blog posts. Deletes multiple Blog Posts in one request together with their assignments, comments, and translations. Each cascaded comment emits `blog_comments/delete`. Menu references require confirmation and are removed after the confirmed delete. The request is capped by the Blog Post bulk contract. When the selected posts hold more than 100 comments together, every selected post is archived at once (sending `blog_posts/update` with `changed_fields: [\"status\"]` for each one not already archived) and deleted by a background job, one per post: the response code is then `BLOG_POSTS_DELETION_QUEUED`, `data.deleted` is 0, `data.queued` counts the posts, and `data.lifecycle` lists the jobs. Custom data values on other items that point to any requested blog post (a blog post reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted blog posts from them in the same transaction: a list keeps its other items, a value that named only deleted blog posts is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -16466,10 +16466,45 @@
     "api_key": "orders.update",
     "api_method": "PATCH",
     "api_path": "/api/2025-01/orders/{id}",
-    "description": "Change whether Tringify messages an order's customer, whether it shows in their account, or a channel order's ship-by date. Send only what changes. `notify_customer` and `show_in_customer_account` apply to the store's own orders; a sales channel's order is refused with ORDER_CHANNEL_BUYER_LOCKED. `notify_customer` affects messages from now on: nothing the customer missed is sent, and Order Placed can then be sent with Resend the order confirmation. `ship_by` applies to a sales channel's order, and null clears it. An app changes only orders it created; a store-admin token and a connected AI tool change any order. The order's history records each change and who made it, and `orders/update` fires. Returns the order. Uses the documented Store API fields, validation and permissions for PATCH /api/2025-01/orders/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Change whether Tringify messages an order's customer, whether it shows in their account, or a channel order's ship-by date and buyer details. Send only what changes. `notify_customer` and `show_in_customer_account` apply to the store's own orders; a sales channel's order is refused with ORDER_CHANNEL_BUYER_LOCKED. `notify_customer` affects messages from now on: nothing the customer missed is sent, and Order Placed can then be sent with Resend the order confirmation. `ship_by` applies to a sales channel's order, and null clears it. `shipping_address`, `billing_address` and the `customer_` fields give a sales channel's order its buyer's final details, for a channel that shares them only once it confirms the order. They change only while the order is on hold, so set them before you release it; the country stays the same, and the prices, tax and shipping the channel charged are kept. An app changes only orders it created; a store-admin token and a connected AI tool change any order. The order's history records each change and who made it, and `orders/update` fires. Returns the order. Uses the documented Store API fields, validation and permissions for PATCH /api/2025-01/orders/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "billing_address": {
+          "description": "A sales channel order's final billing address, complete.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "customer_email": {
+          "description": "The channel buyer's email. On a test order, which every order of a development or transfer store is, it must be the email of someone on the store's team (`ORDER_TEST_EMAIL_REFUSED`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "customer_first_name": {
+          "description": "The channel buyer's first name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "customer_last_name": {
+          "description": "The channel buyer's last name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "customer_phone": {
+          "description": "The channel buyer's phone. On a test order it, and any phone in the addresses, must be one of the store's test phone numbers (`ORDER_TEST_PHONE_REFUSED`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "id": {
           "description": "Order id.",
           "minLength": 1,
@@ -16484,6 +16519,13 @@
         },
         "ship_by": {
           "description": "When the channel wants the order shipped by (RFC 3339 with an offset), or null for no date."
+        },
+        "shipping_address": {
+          "description": "A sales channel order's final delivery address, complete, by the same rules as Create an order. The country can't change.",
+          "type": [
+            "object",
+            "null"
+          ]
         },
         "show_in_customer_account": {
           "description": "Whether the order appears in the customer's storefront account.",
@@ -16522,7 +16564,7 @@
     "api_key": "orders.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/orders",
-    "description": "List store orders. Returns active orders by default; archived=true returns archived orders. `delivery_outcome` is set when parcels of an order did not reach the customer: when none did, returned, return_in_progress, lost, damaged or destroyed (the shipment status that says so); when only some did not, partially_returned or partially_undelivered. `fulfillment_status_display` then names it (Returned to sender, Partly returned to sender, Lost…) instead of Fulfilled, while `fulfillment_status` stays the fulfilled quantities. pickup_location_name names the location a pickup order is collected from (absent for a delivery order). hold_status is where an order rule's hold stands: held, approved or cancelled, named in English as hold_status_display (absent when no rule held the order). returns_status is the order's returns and exchanges at a glance: its most pressing open request (requested, then received, in transit, approved), else its latest closed one, as <kind>_<status> (return_requested ... exchange_closed; <kind>_partial when what came back is only some of the order's units), named in English as returns_status_display; absent when it has none. Cursors are bound to the store, filters, search and sort. Restart without a cursor after changing that query. Each order names financial_status, payment_status and channel_type in English as financial_status_display, payment_status_display and channel_type_display (null without a channel). status_name is the order's status for status_slug in English (a system status in Tringify's wording, one of the store's own statuses by its translation in that language, else by its own name) and status_color its colour from Order Settings. Raw grand_total is a canonical decimal string in currency_code; formatted_grand_total is written in English with the currency's rules, independently of merchant General preferences. Use raw amounts for calculations. is_archived identifies archive state. tags lists the order's Order Tags (id, name, slug), sorted by name; `tag` filters by a tag name, ignoring capitalization. Fetch an order for fulfillment plans and line details. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders. Only the connected store is accessible.",
+    "description": "List store orders. Returns active orders by default; archived=true returns archived orders. `delivery_outcome` is set when parcels of an order did not reach the customer: when none did, returned, return_in_progress, lost, damaged or destroyed (the shipment status that says so); when only some did not, partially_returned or partially_undelivered. `fulfillment_status_display` then names it (Returned to sender, Partly returned to sender, Lost…) instead of Fulfilled, while `fulfillment_status` stays the fulfilled quantities. pickup_location_name names the location a pickup order is collected from (absent for a delivery order). on_hold is true while a hold keeps the order from shipping; hold_status is then on_hold, named in English as hold_status_display (both absent otherwise). List order holds says who placed each hold and why. returns_status is the order's returns and exchanges at a glance: its most pressing open request (requested, then received, in transit, approved), else its latest closed one, as \u003ckind\u003e_\u003cstatus\u003e (return_requested ... exchange_closed; \u003ckind\u003e_partial when what came back is only some of the order's units), named in English as returns_status_display; absent when it has none. Cursors are bound to the store, filters, search and sort. Restart without a cursor after changing that query. Each order names financial_status, payment_status and channel_type in English as financial_status_display, payment_status_display and channel_type_display (null without a channel). status_name is the order's status for status_slug in English (a system status in Tringify's wording, one of the store's own statuses by its translation in that language, else by its own name) and status_color its colour from Order Settings. Raw grand_total is a canonical decimal string in currency_code; formatted_grand_total is written in English with the currency's rules, independently of merchant General preferences. Use raw amounts for calculations. is_archived identifies archive state. tags lists the order's Order Tags (id, name, slug), sorted by name; `tag` filters by a tag name, ignoring capitalization. Fetch an order for fulfillment plans and line details. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -16585,6 +16627,10 @@
           "description": "Set true to return orders placed through hosted checkout without signing in, or false to return every other order.",
           "type": "boolean"
         },
+        "is_test": {
+          "description": "Set true to return only test orders, or false to leave them out.",
+          "type": "boolean"
+        },
         "limit": {
           "description": "Rows per page, 1 to 500; default 25.",
           "type": "integer"
@@ -16620,7 +16666,7 @@
           "type": "boolean"
         },
         "returns": {
-          "description": "Comma-separated return or exchange states, as <kind>_<status>: return_requested, return_approved, return_in_transit, return_received, return_closed, return_partial (closed, bringing back only some of the order's units), and the same for exchange. Returns orders with a return or exchange in one of them.",
+          "description": "Comma-separated return or exchange states, as \u003ckind\u003e_\u003cstatus\u003e: return_requested, return_approved, return_in_transit, return_received, return_closed, return_partial (closed, bringing back only some of the order's units), and the same for exchange. Returns orders with a return or exchange in one of them.",
           "type": "string"
         },
         "search": {
@@ -16712,7 +16758,7 @@
           "type": "string"
         },
         "customer_email": {
-          "description": "Customer email snapshot. Identity and current customer details resolve from customer_id.",
+          "description": "Customer email snapshot. Identity and current customer details resolve from customer_id. On a test order, which every order of a development or transfer store is, it must be the email of someone on the store's team (`ORDER_TEST_EMAIL_REFUSED`).",
           "type": [
             "string",
             "null"
@@ -16744,7 +16790,7 @@
           ]
         },
         "customer_phone": {
-          "description": "Optional phone snapshot; the existing customer record is authoritative.",
+          "description": "Optional phone snapshot; the existing customer record is authoritative. On a test order it, and any phone in the addresses, must be one of the store's test phone numbers (`ORDER_TEST_PHONE_REFUSED`).",
           "type": [
             "string",
             "null"
@@ -16792,6 +16838,13 @@
           "description": "Sales channel apps only: who ships this order. merchant (default): the store ships it like any other order, and its shipping app gets it. channel: the channel ships it from its own warehouse; the store's stock is never held, deducted or returned for it, whatever is cancelled, refunded or sent back. channel_pickup: the store packs it from its own stock and the channel's courier collects it. In the last two no shipping app ever receives the order; your app records the shipment and its tracking on the order's fulfillment orders. Fixed once the order is created. Refused on any other order with ORDER_CHANNEL_ONLY_FIELD.",
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "hold": {
+          "description": "Sales channel apps only (`external_checkout`): create the order on hold: `{\"reason\": \"Waiting for the marketplace to confirm\"}`, up to 200 characters. It keeps its stock but doesn't ship, and no shipping app hears of it, until the hold is released (Release an order hold). Only your app can release it, until it is uninstalled. An order can't be put on hold later. Refused with ORDER_CHANNEL_ONLY_FIELD for any other order, and with ORDER_HOLD_CHANNEL_SHIPS when `fulfillment_mode` is channel.",
+          "type": [
+            "object",
             "null"
           ]
         },
@@ -16926,7 +16979,7 @@
           ]
         },
         "send_payment_link": {
-          "description": "Email the customer a link to pay this order on the store's hosted payment page, through the store's payment providers for the order's market (test providers on development and transfer stores). Requires a customer email and at least one payment provider for that market. Cannot be combined with payment.",
+          "description": "Email the customer a link to pay this order on the store's hosted payment page, through the store's payment providers for the order's market. Not available on development and transfer stores, which answer `ORDER_PAYMENT_LINK_TEST_STORE`. Requires a customer email and at least one payment provider for that market. Cannot be combined with payment.",
           "type": [
             "boolean",
             "null"
@@ -17026,7 +17079,7 @@
     "api_key": "orders.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/orders/{id}",
-    "description": "Fetch one order with fulfillment plans. `delivery_outcome` and `fulfillment_status_display` work as in List orders. Tringify moves `status_slug` to completed once nothing is left to do: every shipment delivered or picked up, or came back (or was lost, damaged or destroyed) and was refunded or closed, with no delivery problem, returned shipment or return open; a parcel sent again counts once the new one is delivered. `base_currency_rate` and each payment and refund `exchange_rate` are exact; `base_currency_rate_display` and `exchange_rate_display` are the same rates for showing to people, rounded to six significant digits like currency `conversion_rate_display`. Never calculate with the display values. Each payment's `transaction_id` is the payment provider's ID of the transaction that took it (the Transaction ID the customer sees on their order), null for gift cards, Store Credit, cash on delivery and manual payments; each refund's `provider_refund_id` is the Refund ID the customer sees. A line an exchange added after checkout (the replacement shipped for a returned line) carries `exchange`: `return_id`, `return_number` and `replaces_order_item_id`, the line it replaces; checkout lines have no `exchange`. Replacement lines are outside the order's checkout totals: `subtotal`, `total_items`, `grand_total` and `pricing_snapshot` describe the checkout lines only. Order numbers are assigned using the merchant’s numbering settings and store timezone. They are immutable identifiers, not money-formatted values. Do not assume a gapless sequence or predict the next identifier. Period resets use the configured starting number; random mode does not consume the sequential counter. Tax is split across `items[].tax_lines`, `shipping_tax_lines`, `cod_fee_tax_lines`, `duty_tax_lines` and `checkout_fee_lines[].tax_lines`; these amounts sum to `tax_total`. Each `checkout_fee_lines` entry carries `calculation` when checkout showed how the fee was worked out: `kind` (`per_item` or `percent`), `unit_amount` and `quantity` or `rate` and `base`, and `text`, the line the shopper read in the order's language; it is absent for a fixed per-order fee, a fee set to hide it, and a fee whose amount staff overrode. A percentage fee with a cap adds `cap`, the most it could be, and `capped`, true when the cap set the amount. A fee that asked the shopper for text, such as a gift message, carries `customer_text`, what the shopper wrote, and `text_prompt`, the prompt they answered in the order's language; show them under the fee name as `text_prompt: customer_text`. Both are absent when the fee asked for no text or the shopper left it empty, and an order edit keeps them with the unchanged fee. `status_name` is the order's status for `status_slug` in English (a system status in Tringify's wording, one of the store's own statuses by its translation in that language, else by its own name) and `status_color` its colour from Order Settings. The order names its codes in English beside them: `financial_status_display`, `payment_status_display` (empty while the order has no payment), `channel_type_display` (null without a channel), `tax_exemption_source_display`, and `attribution_status.status_display` with `reason_display`. Each payment carries `status_display`, and `provider_label` with the gateway name an app or import sent when it is not one of Tringify's own; each refund carries `method_display`, and where they apply `provider_status_display`, `gift_card_status_display` and `store_credit_status_display` (the Store Credit progress, with the reason when it failed). Refunds expose `goods_total`, `tax_total` and `components` (actual returned amount, goods_amount, tax_amount, original tax_lines and item or charge identity). Item refunds also expose goods_amount, tax_amount and tax_lines. Components include amount-only allocations; quantities of zero do not return stock. Tax is prorated from the saved tax lines over remaining units or charge amounts, with the final unit taking the remainder, capped at collected tax less active refund reservations. Smaller refund amounts reduce tax proportionally. Money above selected units and charges is allocated across the remaining order without returning additional units. A component key identifies its source and can repeat for selected-unit and additional monetary allocations. Surplus money that was never sale value has no tax. Only completed refunds reduce tax reports. Base refund goods and tax consume each item's or charge's saved base allocations cumulatively, including its final remainder. Fully refunded products have zero net goods revenue. The signed base_rounding_amount reconciles settled cash with base_goods_amount plus base_tax_amount without moving revenue or tax between products. Snapshot items carry an immutable allocation_key, preserved when imports replace database IDs; supplied sale allocations and original refund evidence are validated and retained. Historical order CSV exports preserve refunds (per-refund components and original tax_lines), line_id and base_refunded_total. Imports reject missing or inconsistent refund evidence with ORDER_IMPORT_REFUND_EVIDENCE_INVALID; they never estimate taxable refund history from refunded_total. Returns the order-time pricing, tax, fee, and duty snapshot plus owner-generated fulfillment_orders, their fixed locations and package snapshots, remaining line quantities, and actual fulfillments. `customer_tax_id` and `customer_tax_id_type` record the normalized, offline-validated ID and never prove registration or exemption. `tax_exemption_source` is tax_id (a valid tax ID in a zone with effect exempt) or none, and `tax_id_state_mismatch` flags a GSTIN whose state differs from the Indian tax address. The ID is the one entered for this order; customers keep no saved tax ID. `tax_exempt` and `invoice_only` are server-computed outcomes. `is_tax_included` records whether the order's prices include tax, and `tax_basis_applied` which address taxed it (`shipping` or `billing`). `display_tax_included` records whether the shopper saw prices with tax included: the market's Storefront prices setting when the order was placed, which an edit keeps. When it differs from `is_tax_included`, `pricing_snapshot.display` holds what the shopper saw: `lines` (each item's line before discounts by order item id, as `total`, with `compare_total` when it has a compare-at price), `subtotal`, `discount_total`, `discounts` and `checkout_fees` (in the snapshot's own order), `shipping` and `cod_fee`. Each figure carries its own tax (shown with tax) or leaves it out (shown before tax); tax amounts, duties and `grand_total` are the order's. The order status page, the customer's account and order emails show these figures; every other amount in the order is on the basis prices are entered on. For example, a 100.00 price entered without 18% tax and shown with tax displays as 118.00, with 18.00 tax included and the same 118.00 total. Each item's `tax_lines` list its taxes with `name`, `rate`, `amount`, `base_amount` (the amount in the store's base currency), `jurisdiction` (the ISO 3166-2 subdivision of the matched state zone, such as `IN-UP`, otherwise the tax country, such as `IN`) and `jurisdiction_type` (`subdivision` or `country`). Inclusive checkout shows VAT on duty as a separate added amount: 120 goods + 12 duty + 2.40 duty VAT = 134.40, with only 20 goods VAT labelled included. The item's `tax_rate` is the sum of its tax lines' rates (4% state tax + 4.5% county tax is 8.5), on create and edit alike. Tax is calculated at full precision on discounted amounts across the order; `tax_total` is rounded once to currency precision (half to even), then allocated across item lines, shipping, COD, duty tax and checkout fees by largest remainder, so line amounts always add up. Cart and checkout use each line's allocated tax for display. Thus 100 separate exclusive 0.25 lines at 19% have 4.75 tax: 75 lines receive 0.05 and 25 receive 0.04, displaying 75 times 0.30 plus 25 times 0.29 = 29.75, exactly the amount charged, with zero savings. A single 100-unit line also has 4.75 tax and 29.75 payable. When an exempt order is placed in a tax-inclusive market, every amount is charged without its included tax: `tax_exempt` is `true`, `is_tax_included` stays `true` and `tax_total` is 0. An item's `duty_customs_value` is its value after discounts without the tax its price includes, plus its share of shipping (when the country rule includes shipping) and of checkout fees that count toward customs value. When duty is collected at checkout, the import VAT on it is part of `tax_total` and listed in `pricing_snapshot.tax.duty_tax_lines`. `duty_collection_mode` records who pays import duties on an international shipment and is empty for domestic orders. When it is `collect_at_checkout`, `duty_total` is collected and included in `grand_total`. When it is `pay_on_delivery`, `duty_total` plus `duty_tax_estimate` is the customer's estimate, outside `grand_total`. When it is `included_in_price`, they are the merchant's estimated duty cost, outside `grand_total` and not revenue. Estimates come from the merchant's rules; carriers and customs may charge differently. Apps must fulfill beneath one open plan and cannot choose another location. Item properties are order-time snapshots of cart-line values, filtered by the token’s access to each definition. Declaring an order-item metafield with the same key does not copy an ordinary property into it. Artifact IDs do not grant access to private files. `version` starts at 1 and increases by one every time the merchant or an app edits the order's items; send it as order_version with writes that depend on the order's contents. Each entry in `discounts` lists its `allocations`: the part of that discount that reduced each order item (`order_item_id`, the `quantity` of units it reduced, `amount`, and `is_free` when it made those units free). A discount's allocations sum to its amount and an item's allocations sum to its `discount_amount`; an order-level manual discount is split in proportion to what each item has left after the other discounts. Quantity edits preserve discount shares consumed or reserved by refunds and prorate only the remaining aggregate discount over the remaining units; the saved allocations and pricing totals reconcile to those shares. Orders saved without pricing evidence have none. Each refund item reports `amount`, the refunded units at the item's unit price less their share of its discounts, and `discount_allocations`, each discount's share: the remaining aggregate line discount is prorated over the remaining units and rounded once, then distributed between discounts with each share capped at its remaining allocation. Successful and pending refunds consume shares; failed provider refunds release them. The final available units receive the unconsumed discount. Item amounts always subtract the authoritative line discount, even if historical per-discount allocations are unavailable. Historical refund breakdowns are reconstructed deterministically from the saved line allocations. The refund's own amount is what was returned and can differ from its items. An item that does not require shipping has no fulfillment: its `fulfillment_status` becomes `fulfilled` and `fulfilled_quantity` equals its quantity when captured payments cover the order total plus any returned surplus and the order is not cancelled. Refund status alone never fulfills a line. The order's `fulfillment_status` counts every item, so an unpaid order of only such items is `unfulfilled`. Each fulfillment order's `amount_due_on_delivery` (and the order's, in order webhooks) is what the carrier or the pickup counter collects: the remaining balance of a cash on delivery order that is not cancelled, and 0 for every other order, whose balance is paid online. A pickup order carries `pickup_location`: the store location the customer collects it from, as chosen at checkout (`id`, `name`, address fields, `phone`, `ready_in`, `instructions`, `hours`); it is null for a delivery order. A pickup order's fulfillments move `pending` → `ready_for_pickup` → `picked_up` (or `cancelled`), with `ready_for_pickup_at` and `picked_up_at`; `picked_up` counts as delivered. When a pickup becomes `ready_for_pickup` it gets a 6-digit pickup code, which only the customer sees (in the Ready for Pickup message and on their order page); the order never returns it. `pickup_code_required` on such a fulfillment is true while marking it collected asks for that code (Order settings `pickup_code_required`). A delivery order never takes a pickup status, and a pickup order never a delivery one. `checkout_answers` lists the shopper's answers to the store's checkout questions in the order they were asked, frozen when the order was placed: `block_id`, `kind` (`text`, `textarea`, `checkbox`, `choice` or `date`), `label` (the question in the store's default language), `value` (what the shopper entered: `yes` for a ticked checkbox, the option's label for a choice, the day as `YYYY-MM-DD` for a date), `slot` (a date's time slot label, present only when the question offers time slots), `locale` (the shopper's checkout language) and `value_display` (the answer as people read it in English: a date with its weekday and slot, a ticked checkbox as Yes); it is empty when checkout asked nothing. Nobody can change answers after the order exists. Each entry in `payments` carries `label`, the payment method's name in English: a payment app's payment is named by the app that collected it, the platform's own methods by their name (for example Gift card or Cash on Delivery), and any other recorded method reads Other payment method. Show `label`; `method` stays the recorded identifier. While `can_create_refund` is true, `refund_destinations` lists where a refund can go back to: `method` (`original_payment` when a payment app collected money, `gift_card` once per Gift Card that paid, with the tender's id as `reference_id`, `store_credit` and `manual`), `label` in English (a Gift Card's shows its masked code, such as Original Gift Card **** 7K9P), `available`, `available_amount` (the most that destination can take now) and, when `available` is false, `unavailable_reason` saying why (for example, a guest checkout can't take Store Credit). An order paid more than one way (payment apps and Gift Cards) also lists `original_payment_methods` first: the refund goes back to every payment, each getting a share in proportion to what it still holds and never more than it paid, as one refund per payment. Its `sources` list each payment with `source`, `method`, `reference_id`, `label`, `available`, `available_amount` and, when it can't take money back, `unavailable_reason`; that share then goes to Store Credit or Manual, as the merchant chooses. Destinations are listed in the order Store Admin suggests them: the original payment methods, the original payment, then each Gift Card that paid, then Store Credit and Manual. A fulfillment order that sends again units that came back undelivered has `resend_of_fulfillment_order_id` (the fulfillment order they came from) and `delivery_corrections` (the phone, address lines and courier note the customer corrected after a failed delivery, when they did); a fulfillment order whose units all went to such a resend has `status` `returned`. A fulfillment order an app turned down (Reject a fulfillment order) has `rejected_at`, `rejection_reason` (out_of_stock, incorrect_address, undeliverable_destination, ineligible_product or other), `rejection_reason_display` in English, `rejection_message` (the app's note, or null) and `rejected_by_app_id`/`rejected_by_app_name`; it is no longer assigned to any app (`provider_app_id` is absent) and waits for the merchant. Those fields are absent on a fulfillment order that was never rejected. `review_requests` says whether a review can be requested now (Request a review): `available`, `reason` with `reason_display` when it is not (a refusal reason of that endpoint, `too_soon` or `limit_reached`), `count` requests sent by hand and `max`, `last_at` (the last request, automatic or by hand), `next_available_at` and `next_available_display` while waiting, `needs_consent_confirmation` (the email would go to a customer who never agreed to marketing email), and per channel `email` and `message`: `available`, `consent` and `consent_display` (email: `subscribed`, `pending_confirmation`, `unsubscribed` or `not_subscribed`; text: `active`, `withdrawn` or `none`). `customer_summary` is the order's customer as the order page shows them (null without one): `email_marketing` and `text_marketing` with their `_display`, `account_status`, `status`, `customer_since`, `orders_count`, `lifetime_spend` with `lifetime_spend_display`, and `store_credit` with `store_credit_display` (null when they hold none). `confirmation_resends` says whether the Order Placed notification can be resent (Resend the Order Placed notification): `count` resends so far, `max` and `remaining`, `last_at`, `next_available_at` (when a channel that is waiting can be resent; null when none is waiting), and per channel `email` and `message`: `available`, `reason` with `reason_display` when it is not (a refusal reason of that endpoint, or `too_soon` or `limit_reached`), `last_at` and `next_available_at`. `client_details` is where an online checkout placed the order from, kept for fraud review: `ip_address`, `ip_country` (the address's country, with `ip_country_name` in the request language), `network` (the address's network operator), `country_matches_shipping` (false when the address's country differs from the shipping address's; absent without either), `browser` and `system` (named from the user agent) and `user_agent`. It is absent for an order placed without a checkout, and cleared 18 months after the order is placed. Order webhooks never carry it. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/{id}. Only the connected store is accessible.",
+    "description": "Fetch one order with fulfillment plans. `delivery_outcome` and `fulfillment_status_display` work as in List orders. `on_hold` is true while a hold keeps the order from shipping, and `holds` lists every hold it has had, newest first, as List order holds returns them. Tringify moves `status_slug` to completed once nothing is left to do: every shipment delivered or picked up, or came back (or was lost, damaged or destroyed) and was refunded or closed, with no delivery problem, returned shipment or return open; a parcel sent again counts once the new one is delivered. `base_currency_rate` and each payment and refund `exchange_rate` are exact; `base_currency_rate_display` and `exchange_rate_display` are the same rates for showing to people, rounded to six significant digits like currency `conversion_rate_display`. Never calculate with the display values. Each payment's `transaction_id` is the payment provider's ID of the transaction that took it (the Transaction ID the customer sees on their order), null for gift cards, Store Credit, cash on delivery and manual payments; each refund's `provider_refund_id` is the Refund ID the customer sees. A line an exchange added after checkout (the replacement shipped for a returned line) carries `exchange`: `return_id`, `return_number` and `replaces_order_item_id`, the line it replaces; checkout lines have no `exchange`. Replacement lines are outside the order's checkout totals: `subtotal`, `total_items`, `grand_total` and `pricing_snapshot` describe the checkout lines only. Order numbers are assigned using the merchant’s numbering settings and store timezone. They are immutable identifiers, not money-formatted values. Do not assume a gapless sequence or predict the next identifier. Period resets use the configured starting number; random mode does not consume the sequential counter. Tax is split across `items[].tax_lines`, `shipping_tax_lines`, `cod_fee_tax_lines`, `duty_tax_lines` and `checkout_fee_lines[].tax_lines`; these amounts sum to `tax_total`. Each `checkout_fee_lines` entry carries `calculation` when checkout showed how the fee was worked out: `kind` (`per_item` or `percent`), `unit_amount` and `quantity` or `rate` and `base`, and `text`, the line the shopper read in the order's language; it is absent for a fixed per-order fee, a fee set to hide it, and a fee whose amount staff overrode. A percentage fee with a cap adds `cap`, the most it could be, and `capped`, true when the cap set the amount. A fee that asked the shopper for text, such as a gift message, carries `customer_text`, what the shopper wrote, and `text_prompt`, the prompt they answered in the order's language; show them under the fee name as `text_prompt: customer_text`. Both are absent when the fee asked for no text or the shopper left it empty, and an order edit keeps them with the unchanged fee. `status_name` is the order's status for `status_slug` in English (a system status in Tringify's wording, one of the store's own statuses by its translation in that language, else by its own name) and `status_color` its colour from Order Settings. The order names its codes in English beside them: `financial_status_display`, `payment_status_display` (empty while the order has no payment), `channel_type_display` (null without a channel), `tax_exemption_source_display`, and `attribution_status.status_display` with `reason_display`. Each payment carries `status_display`, and `provider_label` with the gateway name an app or import sent when it is not one of Tringify's own; each refund carries `method_display`, and where they apply `provider_status_display`, `gift_card_status_display` and `store_credit_status_display` (the Store Credit progress, with the reason when it failed). Refunds expose `goods_total`, `tax_total` and `components` (actual returned amount, goods_amount, tax_amount, original tax_lines and item or charge identity). Item refunds also expose goods_amount, tax_amount and tax_lines. Components include amount-only allocations; quantities of zero do not return stock. Tax is prorated from the saved tax lines over remaining units or charge amounts, with the final unit taking the remainder, capped at collected tax less active refund reservations. Smaller refund amounts reduce tax proportionally. Money above selected units and charges is allocated across the remaining order without returning additional units. A component key identifies its source and can repeat for selected-unit and additional monetary allocations. Surplus money that was never sale value has no tax. Only completed refunds reduce tax reports. Base refund goods and tax consume each item's or charge's saved base allocations cumulatively, including its final remainder. Fully refunded products have zero net goods revenue. The signed base_rounding_amount reconciles settled cash with base_goods_amount plus base_tax_amount without moving revenue or tax between products. Snapshot items carry an immutable allocation_key, preserved when imports replace database IDs; supplied sale allocations and original refund evidence are validated and retained. Historical order CSV exports preserve refunds (per-refund components and original tax_lines), line_id and base_refunded_total. Imports reject missing or inconsistent refund evidence with ORDER_IMPORT_REFUND_EVIDENCE_INVALID; they never estimate taxable refund history from refunded_total. Returns the order-time pricing, tax, fee, and duty snapshot plus owner-generated fulfillment_orders, their fixed locations and package snapshots, remaining line quantities, and actual fulfillments. `customer_tax_id` and `customer_tax_id_type` record the normalized, offline-validated ID and never prove registration or exemption. `tax_exemption_source` is tax_id (a valid tax ID in a zone with effect exempt) or none, and `tax_id_state_mismatch` flags a GSTIN whose state differs from the Indian tax address. The ID is the one entered for this order; customers keep no saved tax ID. `tax_exempt` and `invoice_only` are server-computed outcomes. `is_tax_included` records whether the order's prices include tax, and `tax_basis_applied` which address taxed it (`shipping` or `billing`). `display_tax_included` records whether the shopper saw prices with tax included: the market's Storefront prices setting when the order was placed, which an edit keeps. When it differs from `is_tax_included`, `pricing_snapshot.display` holds what the shopper saw: `lines` (each item's line before discounts by order item id, as `total`, with `compare_total` when it has a compare-at price), `subtotal`, `discount_total`, `discounts` and `checkout_fees` (in the snapshot's own order), `shipping` and `cod_fee`. Each figure carries its own tax (shown with tax) or leaves it out (shown before tax); tax amounts, duties and `grand_total` are the order's. The order status page, the customer's account and order emails show these figures; every other amount in the order is on the basis prices are entered on. For example, a 100.00 price entered without 18% tax and shown with tax displays as 118.00, with 18.00 tax included and the same 118.00 total. Each item's `tax_lines` list its taxes with `name`, `rate`, `amount`, `base_amount` (the amount in the store's base currency), `jurisdiction` (the ISO 3166-2 subdivision of the matched state zone, such as `IN-UP`, otherwise the tax country, such as `IN`) and `jurisdiction_type` (`subdivision` or `country`). Inclusive checkout shows VAT on duty as a separate added amount: 120 goods + 12 duty + 2.40 duty VAT = 134.40, with only 20 goods VAT labelled included. The item's `tax_rate` is the sum of its tax lines' rates (4% state tax + 4.5% county tax is 8.5), on create and edit alike. Tax is calculated at full precision on discounted amounts across the order; `tax_total` is rounded once to currency precision (half to even), then allocated across item lines, shipping, COD, duty tax and checkout fees by largest remainder, so line amounts always add up. Cart and checkout use each line's allocated tax for display. Thus 100 separate exclusive 0.25 lines at 19% have 4.75 tax: 75 lines receive 0.05 and 25 receive 0.04, displaying 75 times 0.30 plus 25 times 0.29 = 29.75, exactly the amount charged, with zero savings. A single 100-unit line also has 4.75 tax and 29.75 payable. When an exempt order is placed in a tax-inclusive market, every amount is charged without its included tax: `tax_exempt` is `true`, `is_tax_included` stays `true` and `tax_total` is 0. An item's `duty_customs_value` is its value after discounts without the tax its price includes, plus its share of shipping (when the country rule includes shipping) and of checkout fees that count toward customs value. When duty is collected at checkout, the import VAT on it is part of `tax_total` and listed in `pricing_snapshot.tax.duty_tax_lines`. `duty_collection_mode` records who pays import duties on an international shipment and is empty for domestic orders. When it is `collect_at_checkout`, `duty_total` is collected and included in `grand_total`. When it is `pay_on_delivery`, `duty_total` plus `duty_tax_estimate` is the customer's estimate, outside `grand_total`. When it is `included_in_price`, they are the merchant's estimated duty cost, outside `grand_total` and not revenue. Estimates come from the merchant's rules; carriers and customs may charge differently. Apps must fulfill beneath one open plan and cannot choose another location. Item properties are order-time snapshots of cart-line values, filtered by the token’s access to each definition. Declaring an order-item metafield with the same key does not copy an ordinary property into it. Artifact IDs do not grant access to private files. `version` starts at 1 and increases by one every time the merchant or an app edits the order's items; send it as order_version with writes that depend on the order's contents. Each entry in `discounts` lists its `allocations`: the part of that discount that reduced each order item (`order_item_id`, the `quantity` of units it reduced, `amount`, and `is_free` when it made those units free). A discount's allocations sum to its amount and an item's allocations sum to its `discount_amount`; an order-level manual discount is split in proportion to what each item has left after the other discounts. Quantity edits preserve discount shares consumed or reserved by refunds and prorate only the remaining aggregate discount over the remaining units; the saved allocations and pricing totals reconcile to those shares. Orders saved without pricing evidence have none. Each refund item reports `amount`, the refunded units at the item's unit price less their share of its discounts, and `discount_allocations`, each discount's share: the remaining aggregate line discount is prorated over the remaining units and rounded once, then distributed between discounts with each share capped at its remaining allocation. Successful and pending refunds consume shares; failed provider refunds release them. The final available units receive the unconsumed discount. Item amounts always subtract the authoritative line discount, even if historical per-discount allocations are unavailable. Historical refund breakdowns are reconstructed deterministically from the saved line allocations. The refund's own amount is what was returned and can differ from its items. An item that does not require shipping has no fulfillment: its `fulfillment_status` becomes `fulfilled` and `fulfilled_quantity` equals its quantity when captured payments cover the order total plus any returned surplus and the order is not cancelled. Refund status alone never fulfills a line. The order's `fulfillment_status` counts every item, so an unpaid order of only such items is `unfulfilled`. Each fulfillment order's `amount_due_on_delivery` (and the order's, in order webhooks) is what the carrier or the pickup counter collects: the remaining balance of a cash on delivery order that is not cancelled, and 0 for every other order, whose balance is paid online. A pickup order carries `pickup_location`: the store location the customer collects it from, as chosen at checkout (`id`, `name`, address fields, `phone`, `ready_in`, `instructions`, `hours`); it is null for a delivery order. A pickup order's fulfillments move `pending` → `ready_for_pickup` → `picked_up` (or `cancelled`), with `ready_for_pickup_at` and `picked_up_at`; `picked_up` counts as delivered. When a pickup becomes `ready_for_pickup` it gets a 6-digit pickup code, which only the customer sees (in the Ready for Pickup message and on their order page); the order never returns it. `pickup_code_required` on such a fulfillment is true while marking it collected asks for that code (Order settings `pickup_code_required`). A delivery order never takes a pickup status, and a pickup order never a delivery one. `checkout_answers` lists the shopper's answers to the store's checkout questions in the order they were asked, frozen when the order was placed: `block_id`, `kind` (`text`, `textarea`, `checkbox`, `choice` or `date`), `label` (the question in the store's default language), `value` (what the shopper entered: `yes` for a ticked checkbox, the option's label for a choice, the day as `YYYY-MM-DD` for a date), `slot` (a date's time slot label, present only when the question offers time slots), `locale` (the shopper's checkout language) and `value_display` (the answer as people read it in English: a date with its weekday and slot, a ticked checkbox as Yes); it is empty when checkout asked nothing. Nobody can change answers after the order exists. Each entry in `payments` carries `label`, the payment method's name in English: a payment app's payment is named by the app that collected it, the platform's own methods by their name (for example Gift card or Cash on Delivery), and any other recorded method reads Other payment method. Show `label`; `method` stays the recorded identifier. While `can_create_refund` is true, `refund_destinations` lists where a refund can go back to: `method` (`original_payment` when a payment app collected money, `gift_card` once per Gift Card that paid, with the tender's id as `reference_id`, `store_credit` and `manual`), `label` in English (a Gift Card's shows its masked code, such as Original Gift Card **** 7K9P), `available`, `available_amount` (the most that destination can take now) and, when `available` is false, `unavailable_reason` saying why (for example, a guest checkout can't take Store Credit). An order paid more than one way (payment apps and Gift Cards) also lists `original_payment_methods` first: the refund goes back to every payment, each getting a share in proportion to what it still holds and never more than it paid, as one refund per payment. Its `sources` list each payment with `source`, `method`, `reference_id`, `label`, `available`, `available_amount` and, when it can't take money back, `unavailable_reason`; that share then goes to Store Credit or Manual, as the merchant chooses. Destinations are listed in the order Store Admin suggests them: the original payment methods, the original payment, then each Gift Card that paid, then Store Credit and Manual. A fulfillment order that sends again units that came back undelivered has `resend_of_fulfillment_order_id` (the fulfillment order they came from) and `delivery_corrections` (the phone, address lines and courier note the customer corrected after a failed delivery, when they did); a fulfillment order whose units all went to such a resend has `status` `returned`. A fulfillment order an app turned down (Reject a fulfillment order) has `rejected_at`, `rejection_reason` (out_of_stock, incorrect_address, undeliverable_destination, ineligible_product or other), `rejection_reason_display` in English, `rejection_message` (the app's note, or null) and `rejected_by_app_id`/`rejected_by_app_name`; it is no longer assigned to any app (`provider_app_id` is absent) and waits for the merchant. Those fields are absent on a fulfillment order that was never rejected. `review_requests` says whether a review can be requested now (Request a review): `available`, `reason` with `reason_display` when it is not (a refusal reason of that endpoint, `too_soon` or `limit_reached`), `count` requests sent by hand and `max`, `last_at` (the last request, automatic or by hand), `next_available_at` and `next_available_display` while waiting, `needs_consent_confirmation` (the email would go to a customer who never agreed to marketing email), and per channel `email` and `message`: `available`, `consent` and `consent_display` (email: `subscribed`, `pending_confirmation`, `unsubscribed` or `not_subscribed`; text: `active`, `withdrawn` or `none`). `customer_summary` is the order's customer as the order page shows them (null without one): `email_marketing` and `text_marketing` with their `_display`, `account_status`, `status`, `customer_since`, `orders_count`, `lifetime_spend` with `lifetime_spend_display`, and `store_credit` with `store_credit_display` (null when they hold none). `confirmation_resends` says whether the Order Placed notification can be resent (Resend the Order Placed notification): `count` resends so far, `max` and `remaining`, `last_at`, `next_available_at` (when a channel that is waiting can be resent; null when none is waiting), and per channel `email` and `message`: `available`, `reason` with `reason_display` when it is not (a refusal reason of that endpoint, or `too_soon` or `limit_reached`), `last_at` and `next_available_at`. `client_details` is where an online checkout placed the order from, kept for fraud review: `ip_address`, `ip_country` (the address's country, with `ip_country_name` in the request language), `network` (the address's network operator), `country_matches_shipping` (false when the address's country differs from the shipping address's; absent without either), `browser` and `system` (named from the user agent) and `user_agent`. It is absent for an order placed without a checkout, and cleared 18 months after the order is placed. Order webhooks never carry it. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/{id}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -17171,7 +17224,7 @@
       "additionalProperties": false,
       "properties": {
         "balance_collection": {
-          "description": "How a balance the edit leaves is collected. payment_link emails the customer a link to pay it; none leaves it open on the order. Omit it to use payment_link when the total changes and the order already has a captured payment; otherwise the default is none. Ignored when nothing is owed.",
+          "description": "How a balance the edit leaves is collected. payment_link emails the customer a link to pay it; none leaves it open on the order. Omit it to use payment_link when the total changes and the order already has a captured payment; otherwise the default is none. Development and transfer stores have no payment links: the default is none, and payment_link answers `ORDER_PAYMENT_LINK_TEST_STORE`. Ignored when nothing is owed.",
           "type": [
             "string",
             "null"
@@ -17309,7 +17362,7 @@
       "additionalProperties": false,
       "properties": {
         "balance_collection": {
-          "description": "How a balance the edit leaves is collected. payment_link emails the customer a link to pay it; none leaves it open on the order. Omit it to use payment_link when the total changes and the order already has a captured payment; otherwise the default is none. Ignored when nothing is owed.",
+          "description": "How a balance the edit leaves is collected. payment_link emails the customer a link to pay it; none leaves it open on the order. Omit it to use payment_link when the total changes and the order already has a captured payment; otherwise the default is none. Development and transfer stores have no payment links: the default is none, and payment_link answers `ORDER_PAYMENT_LINK_TEST_STORE`. Ignored when nothing is owed.",
           "type": [
             "string",
             "null"
@@ -17447,7 +17500,7 @@
       "additionalProperties": false,
       "properties": {
         "balance_collection": {
-          "description": "How a balance the edit leaves is collected. payment_link emails the customer a link to pay it; none leaves it open on the order. Omit it to use payment_link when the total changes and the order already has a captured payment; otherwise the default is none. Ignored when nothing is owed.",
+          "description": "How a balance the edit leaves is collected. payment_link emails the customer a link to pay it; none leaves it open on the order. Omit it to use payment_link when the total changes and the order already has a captured payment; otherwise the default is none. Development and transfer stores have no payment links: the default is none, and payment_link answers `ORDER_PAYMENT_LINK_TEST_STORE`. Ignored when nothing is owed.",
           "type": [
             "string",
             "null"
@@ -17587,7 +17640,7 @@
     "api_key": "orders.cancel",
     "api_method": "POST",
     "api_path": "/api/2025-01/orders/{id}/cancel",
-    "description": "Cancel an order, with or without refunding it. Cancels the order through the same transaction Store Admin uses: open fulfillment plans are cancelled, reserved stock is released and discount uses are returned. An order with a captured payment that is not fully refunded needs a money decision: `refund_action` `refund` cancels and refunds every such payment back where it came from, `none` cancels without a refund (for fraud or a test). Shipped or delivered orders can't be cancelled; refund them instead. The customer is notified under the store's notification settings. The cancellation is recorded on the order timeline and in the audit log under your app or user, and sends orders/cancelled. Returns the cancelled order. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Cancel an order, with or without refunding it. Cancels the order through the same transaction Store Admin uses: open fulfillment plans are cancelled, reserved stock is released and discount uses are returned. An order with a captured payment that is not fully refunded needs a money decision: `refund_action` `refund` cancels and refunds every such payment back where it came from, `none` cancels without a refund (for fraud or a test). Shipped or delivered orders can't be cancelled; refund them instead. A sales channel's order is cancelled by its own app; anyone else can cancel it only after that app is uninstalled. The customer is notified under the store's notification settings. The cancellation is recorded on the order timeline and in the audit log under your app or user, and sends orders/cancelled. Returns the cancelled order. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -17703,7 +17756,7 @@
                 "type": "string"
               },
               "source": {
-                "description": "The payment, as `original_payment:<payment id>` or `gift_card:<tender id>`.",
+                "description": "The payment, as `original_payment:\u003cpayment id\u003e` or `gift_card:\u003ctender id\u003e`.",
                 "type": "string"
               }
             },
@@ -18314,7 +18367,7 @@
     "api_key": "orders.fulfillments.events.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/events",
-    "description": "Append an idempotent carrier tracking event. Records one event on an existing fulfillment timeline. source_event_id is unique per app and fulfillment, so retrying the same provider callback does not duplicate history. Derive that id from every field of the event that can change: repeating an identical event is acknowledged as a duplicate, but reusing an id whose recorded content differs is refused with 409 CONFLICT. A caller that varies its payload under a stable id blocks its own shipment rather than being silently accepted, so hash the whole event. Treat refusals you cannot fix by retrying as terminal: invalid input, a fulfillment that no longer exists or belongs to another app, and a cancelled order all fail the same way every time. Only transport failures, rate limits, and 5xx responses are retryable. The authenticated app is recorded as the source; callers cannot impersonate another source. Acceptance records the event durably; shipment projection is asynchronous. Older scans remain in history without regressing current state. Informational or invalid-transition scans do not block an older applicable scan. A first delivered scan may advance Pending directly to Delivered after inventory processing. A shipment that previously moved cannot be cancelled by changing it to Failed first. Returned and cancelled shipments cannot be changed to Delivered. Post-delivery customer returns use the separate return workflow. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/events. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. For a pickup order, send event_type ready_for_pickup when it is ready to collect and customer_picked_up when the customer has collected it, with source_event_id \"<event_type>:<fulfillment_id>\" and happened_at the current time. Delivery events such as in_transit and delivered apply only to delivery orders.",
+    "description": "Append an idempotent carrier tracking event. Records one event on an existing fulfillment timeline. source_event_id is unique per app and fulfillment, so retrying the same provider callback does not duplicate history. Derive that id from every field of the event that can change: repeating an identical event is acknowledged as a duplicate, but reusing an id whose recorded content differs is refused with 409 CONFLICT. A caller that varies its payload under a stable id blocks its own shipment rather than being silently accepted, so hash the whole event. Treat refusals you cannot fix by retrying as terminal: invalid input, a fulfillment that no longer exists or belongs to another app, and a cancelled order all fail the same way every time. Only transport failures, rate limits, and 5xx responses are retryable. The authenticated app is recorded as the source; callers cannot impersonate another source. Acceptance records the event durably; shipment projection is asynchronous. Older scans remain in history without regressing current state. Informational or invalid-transition scans do not block an older applicable scan. A first delivered scan may advance Pending directly to Delivered after inventory processing. A shipment that previously moved cannot be cancelled by changing it to Failed first. Returned and cancelled shipments cannot be changed to Delivered. Post-delivery customer returns use the separate return workflow. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/events. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. For a pickup order, send event_type ready_for_pickup when it is ready to collect and customer_picked_up when the customer has collected it, with source_event_id \"\u003cevent_type\u003e:\u003cfulfillment_id\u003e\" and happened_at the current time. Delivery events such as in_transit and delivered apply only to delivery orders.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -18816,6 +18869,60 @@
     "name": "get_order_settings_limits",
     "scopes": [
       "store:orders:read"
+    ]
+  },
+  {
+    "api_key": "orders.holds.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/orders/{id}/holds",
+    "description": "Every hold placed on an order, newest first. `on_hold` is true while any hold stands; the order ships once the last is released. A hold starts only as the order is created: by an order rule (`source` `rule`) or by the sales channel's app that brings the order (`channel`; it becomes `app` once that app is uninstalled). Older holds can also show `team`. `status` is `held`, `released` or `cancelled` (the order was cancelled while on hold). `can_release` says whether the team may release it: false for a standing `channel` hold and once a hold has ended. An app releases the holds whose `app_id` is its own. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/{id}/holds. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Order id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "list_order_holds",
+    "scopes": [
+      "store:orders:read"
+    ]
+  },
+  {
+    "api_key": "orders.holds.release",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/orders/{id}/holds/{holdId}/release",
+    "description": "Remove one hold from an order. When no hold is left the order ships as normal and shipping apps get a new `fulfillment_orders/create`; `on_hold` in the answer says whether others remain. An app releases only its own holds. The team, and tools acting for a team member, release every hold except a sales channel's. Fires `orders/released`. To end a held order instead, cancel it. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/holds/{holdId}/release. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "hold_id": {
+          "description": "Hold id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "description": "Order id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "hold_id"
+      ],
+      "type": "object"
+    },
+    "name": "release_order_hold",
+    "scopes": [
+      "store:orders:write"
     ]
   },
   {
@@ -19366,7 +19473,7 @@
     "api_key": "checkout_protection.rules.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/markets/{marketId}/order-rules",
-    "description": "A market's order rules, in the order they run. Rules run by ascending priority (oldest first on ties) when an order is placed; the first rule whose conditions all match decides, and allow stops checking. Every count is this store's own: placed, uncancelled orders and returned-to-sender orders by the shopper's email or phone, and orders already placed in the last hour or day by phone, email or IP. order_total is compared in the store's base currency. When a velocity count can't be read, a condition on it doesn't match. `reason` is the one-line reason stored on orders the rule decides. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/markets/{marketId}/order-rules. Only the connected store is accessible.",
+    "description": "A market's order rules, in the order they run. Rules run by ascending priority (oldest first on ties) when an order is placed; the first rule with a matching group decides, and allow stops checking. A group matches when all its conditions do. Every count is this store's own: placed, uncancelled orders and returned-to-sender orders by the shopper's email or phone, and orders already placed in the last hour or day by phone, email or IP. order_total is compared in the store's base currency. When a velocity count can't be read, a condition on it doesn't match. `reason` words the whole rule; an order the rule holds keeps only the group that matched. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/markets/{marketId}/order-rules. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -19390,16 +19497,16 @@
     "api_key": "checkout_protection.rules.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/markets/{marketId}/order-rules",
-    "description": "Allow, require online payment, hold or refuse orders that match. Send the complete rule. A held order is created and its stock committed as usual, but it isn't released to fulfilment until approved; it fires `orders/held`. A refused order is never created, and the shopper sees the store's CHECKOUT_PROTECTION_REFUSED storefront message; require_prepaid takes cash on delivery and other pay-later methods away at checkout (CHECKOUT_PROTECTION_PREPAID_REQUIRED if the shopper still tries to pay that way). Reword both under storefront messages; neither ever says why. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/markets/{marketId}/order-rules. Only the connected store is accessible. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Allow, require online payment, hold or refuse orders that match. Send the complete rule. A held order is created and its stock committed as usual, but it is on hold and doesn't ship until the team releases it; it fires `orders/held`. A refused order is never created, and the shopper sees the store's CHECKOUT_PROTECTION_REFUSED storefront message; require_prepaid takes cash on delivery and other pay-later methods away at checkout (CHECKOUT_PROTECTION_PREPAID_REQUIRED if the shopper still tries to pay that way). Reword both under storefront messages; neither ever says why. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/markets/{marketId}/order-rules. Only the connected store is accessible. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "action": {
-          "description": "allow (stop checking), require_prepaid (no cash on delivery or other pay-later method), hold (create the order but keep it from fulfilment until approved) or refuse.",
+          "description": "allow (stop checking), require_prepaid (no cash on delivery or other pay-later method), hold (create the order on hold: it doesn't ship until the team releases it) or refuse.",
           "type": "string"
         },
-        "conditions": {
-          "description": "1 to limits.conditions_max_per_rule conditions, all of which must match. Each has field, operator and value; orders_last_hour and orders_last_day also take by (phone, email or ip); postcode with in_list takes values (up to limits.postcode_list_max postcodes). Fields: order_total (the order's total in the store's base currency), payment_method (cod or prepaid), customer_order_count and customer_rto_count (this store's orders by the shopper's email or phone), orders_last_hour, orders_last_day, postcode, is_guest (true or false), item_quantity, customer_group (is_member / is_not_member) and the product fields tag, category, vendor, brand and title as COD rules use them.",
+        "groups": {
+          "description": "1 to limits.groups_max_per_rule groups, each `{\"conditions\": [...]}`. Every condition in a group must match; one matching group is enough, so groups are alternatives (or). A rule holds up to limits.conditions_max_per_rule conditions across its groups. Each condition has field, operator and value; orders_last_hour and orders_last_day also take by (phone, email or ip); postcode with in_list takes values (up to limits.postcode_list_max postcodes). Fields: order_total (the order's total in the store's base currency), payment_method (cod or prepaid), customer_order_count and customer_rto_count (this store's orders by the shopper's email or phone), orders_last_hour, orders_last_day, postcode, is_guest (true or false), item_quantity, customer_group (is_member / is_not_member) and the product fields tag, category, vendor, brand and title as COD rules use them.",
           "items": {
             "type": "object"
           },
@@ -19419,7 +19526,7 @@
         "market_id",
         "priority",
         "action",
-        "conditions"
+        "groups"
       ],
       "type": "object"
     },
@@ -19432,16 +19539,16 @@
     "api_key": "checkout_protection.rules.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/markets/{marketId}/order-rules/{ruleId}",
-    "description": "Replace a rule's conditions, action and priority. Send the complete rule. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/markets/{marketId}/order-rules/{ruleId}. Only the connected store is accessible. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Replace a rule's groups, action and priority. Send the complete rule. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/markets/{marketId}/order-rules/{ruleId}. Only the connected store is accessible. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "action": {
-          "description": "allow (stop checking), require_prepaid (no cash on delivery or other pay-later method), hold (create the order but keep it from fulfilment until approved) or refuse.",
+          "description": "allow (stop checking), require_prepaid (no cash on delivery or other pay-later method), hold (create the order on hold: it doesn't ship until the team releases it) or refuse.",
           "type": "string"
         },
-        "conditions": {
-          "description": "1 to limits.conditions_max_per_rule conditions, all of which must match. Each has field, operator and value; orders_last_hour and orders_last_day also take by (phone, email or ip); postcode with in_list takes values (up to limits.postcode_list_max postcodes). Fields: order_total (the order's total in the store's base currency), payment_method (cod or prepaid), customer_order_count and customer_rto_count (this store's orders by the shopper's email or phone), orders_last_hour, orders_last_day, postcode, is_guest (true or false), item_quantity, customer_group (is_member / is_not_member) and the product fields tag, category, vendor, brand and title as COD rules use them.",
+        "groups": {
+          "description": "1 to limits.groups_max_per_rule groups, each `{\"conditions\": [...]}`. Every condition in a group must match; one matching group is enough, so groups are alternatives (or). A rule holds up to limits.conditions_max_per_rule conditions across its groups. Each condition has field, operator and value; orders_last_hour and orders_last_day also take by (phone, email or ip); postcode with in_list takes values (up to limits.postcode_list_max postcodes). Fields: order_total (the order's total in the store's base currency), payment_method (cod or prepaid), customer_order_count and customer_rto_count (this store's orders by the shopper's email or phone), orders_last_hour, orders_last_day, postcode, is_guest (true or false), item_quantity, customer_group (is_member / is_not_member) and the product fields tag, category, vendor, brand and title as COD rules use them.",
           "items": {
             "type": "object"
           },
@@ -19467,13 +19574,45 @@
         "rule_id",
         "priority",
         "action",
-        "conditions"
+        "groups"
       ],
       "type": "object"
     },
     "name": "update_order_rule",
     "scopes": [
       "store:markets:write"
+    ]
+  },
+  {
+    "api_key": "checkout_protection.rules.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/markets/{marketId}/order-rules/preview",
+    "description": "Count how many recent orders a draft rule would have matched. Saves nothing. The draft is checked against the market's latest `max_orders` orders placed through online checkout, test orders included: the orders rules judge. The shopper's counts are taken as they stood when each order was placed. The draft is tested on its own, without the market's other rules. `orders_checked` is lower when the market has fewer orders. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/markets/{marketId}/order-rules/preview. Only the connected store is accessible. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "description": "1 to limits.groups_max_per_rule groups, each `{\"conditions\": [...]}`. Every condition in a group must match; one matching group is enough, so groups are alternatives (or). A rule holds up to limits.conditions_max_per_rule conditions across its groups. Each condition has field, operator and value; orders_last_hour and orders_last_day also take by (phone, email or ip); postcode with in_list takes values (up to limits.postcode_list_max postcodes). Fields: order_total (the order's total in the store's base currency), payment_method (cod or prepaid), customer_order_count and customer_rto_count (this store's orders by the shopper's email or phone), orders_last_hour, orders_last_day, postcode, is_guest (true or false), item_quantity, customer_group (is_member / is_not_member) and the product fields tag, category, vendor, brand and title as COD rules use them.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "market_id": {
+          "description": "Market id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "market_id",
+        "groups"
+      ],
+      "type": "object"
+    },
+    "name": "preview_order_rule",
+    "scopes": [
+      "store:markets:read"
     ]
   },
   {
@@ -19504,54 +19643,6 @@
     "name": "delete_order_rule",
     "scopes": [
       "store:markets:write"
-    ]
-  },
-  {
-    "api_key": "checkout_protection.holds.approve",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/orders/{id}/protection/approve",
-    "description": "Release an order held for review to fulfilment. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/protection/approve. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "description": "Order id.",
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "id"
-      ],
-      "type": "object"
-    },
-    "name": "approve_held_order",
-    "scopes": [
-      "store:orders:write"
-    ]
-  },
-  {
-    "api_key": "checkout_protection.holds.cancel",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/orders/{id}/protection/cancel",
-    "description": "Cancel an order held for review and refund it. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders/{id}/protection/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "description": "Order id.",
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "id"
-      ],
-      "type": "object"
-    },
-    "name": "cancel_held_order",
-    "scopes": [
-      "store:orders:write"
     ]
   },
   {
@@ -23575,7 +23666,7 @@
           "type": "string"
         },
         "currency_code": {
-          "description": "ISO 4217 currency code: the store's base currency or another currency enabled in Settings > Currencies.",
+          "description": "ISO 4217 currency code: the store's base currency or another currency enabled in Settings \u003e Currencies.",
           "type": "string"
         },
         "delivery_method": {
@@ -35326,7 +35417,7 @@
           ]
         },
         "tag": {
-          "description": "The whole <meta> tag the service shows, instead of provider and token.",
+          "description": "The whole \u003cmeta\u003e tag the service shows, instead of provider and token.",
           "type": [
             "string",
             "null"
@@ -35719,74 +35810,6 @@
     ]
   },
   {
-    "api_key": "email_unsent.get",
-    "api_method": "GET",
-    "api_path": "/api/2025-01/email/unsent",
-    "description": "See which customer emails can be resent. When a store has no emails left, its order and account emails are not sent but kept for up to 7 days. `windows` counts the waiting ones by how far back a resend goes (24h, 48h, 7d) and `kinds` by which customer email they are, with a count per window. `left` is how many emails the store has now and `per_day` how many it usually needs, so a resend can leave enough for new orders. Sign-in codes and other expired emails are never listed. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/unsent. Only the connected store is accessible.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {},
-      "type": "object"
-    },
-    "name": "get_unsent_emails",
-    "scopes": [
-      "store:settings.email:read"
-    ]
-  },
-  {
-    "api_key": "email_unsent.resend",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/email/unsent/resend",
-    "description": "Send the emails a store had no emails left for. Show Get unsent emails and get approval first: every resent email reaches a customer and uses one of the store's emails. Give `send_id` for one send from the history, or `window` with optional `kinds` for many. Each email goes out exactly as it was written, once, after the store's new emails. A resend that needs more emails than the store has is refused. It runs in the background; follow it in `allowance` of List email history. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/email/unsent/resend. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "kinds": {
-          "description": "Values of kinds[].kind from Get unsent emails; leave out for every kind.",
-          "items": {},
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "send_id": {
-          "description": "One not_sent send from the history. Leave out window and kinds.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "window": {
-          "description": "How far back to resend: 24h, 48h or 7d. Required without send_id.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "type": "object"
-    },
-    "name": "resend_unsent_emails",
-    "scopes": [
-      "store:settings.email:write"
-    ]
-  },
-  {
-    "api_key": "email_unsent.stop",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/email/unsent/stop",
-    "description": "Stop a running resend. Emails already handed over still arrive; the rest stay unsent and can be resent later. Stopping when nothing runs changes nothing. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/email/unsent/stop. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {},
-      "type": "object"
-    },
-    "name": "stop_resending_emails",
-    "scopes": [
-      "store:settings.email:write"
-    ]
-  },
-  {
     "api_key": "email_suppressions.lift",
     "api_method": "POST",
     "api_path": "/api/2025-01/email/suppressions/lift",
@@ -35837,7 +35860,7 @@
     "api_key": "email_domains.mail_from",
     "api_method": "PUT",
     "api_path": "/api/2025-01/email/domains/{domainId}/mail-from",
-    "description": "Choose the subdomain bounces return to (MAIL FROM). Every sending domain has one, `bounce.<domain>` by default. Use an unused subdomain of the sending domain; its MX and SPF records then appear in setup.records (Tringify writes them in DNS it hosts). Never replace the root MX/SPF. Missing bounce records never stop sending. An empty mail_from_domain restores `bounce.<domain>`. Needs a verification code: request it with request_verification_code (POST /api/2025-01/verification-codes) using action `email_mail_from`, target_type `email_identity` and target_id storeId|domainId|mail_from_domain: the store id, the sending domain id and the MAIL FROM subdomain trimmed, lowercased and without a trailing dot (empty when restoring the default), joined with |. Tringify emails the code to the token's member; ask them for it and send it as otp_code. A code works once, only for this action and target, until it expires. A missing or rejected code returns an error whose `details.next_action` is this exact request_verification_code call (`details.verification` holds the binding). Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/email/domains/{domainId}/mail-from. Only the connected store is accessible. Show the returned message and the sending domain's setup steps, records (host and value to copy, and what public DNS shows), next_action and issue text as given, then follow next_action (its tool and arguments). Do not call verify_email_domain in a loop: Tringify keeps checking in the background and notifies the merchant; look again with get_email_domain after next_action.after. Never name the sending provider to the merchant.",
+    "description": "Choose the subdomain bounces return to (MAIL FROM). Every sending domain has one, `bounce.\u003cdomain\u003e` by default. Use an unused subdomain of the sending domain; its MX and SPF records then appear in setup.records (Tringify writes them in DNS it hosts). Never replace the root MX/SPF. Missing bounce records never stop sending. An empty mail_from_domain restores `bounce.\u003cdomain\u003e`. Needs a verification code: request it with request_verification_code (POST /api/2025-01/verification-codes) using action `email_mail_from`, target_type `email_identity` and target_id storeId|domainId|mail_from_domain: the store id, the sending domain id and the MAIL FROM subdomain trimmed, lowercased and without a trailing dot (empty when restoring the default), joined with |. Tringify emails the code to the token's member; ask them for it and send it as otp_code. A code works once, only for this action and target, until it expires. A missing or rejected code returns an error whose `details.next_action` is this exact request_verification_code call (`details.verification` holds the binding). Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/email/domains/{domainId}/mail-from. Only the connected store is accessible. Show the returned message and the sending domain's setup steps, records (host and value to copy, and what public DNS shows), next_action and issue text as given, then follow next_action (its tool and arguments). Do not call verify_email_domain in a loop: Tringify keeps checking in the background and notifies the merchant; look again with get_email_domain after next_action.after. Never name the sending provider to the merchant.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -35847,7 +35870,7 @@
           "type": "string"
         },
         "mail_from_domain": {
-          "description": "Dedicated unused subdomain, or empty for `bounce.<domain>`.",
+          "description": "Dedicated unused subdomain, or empty for `bounce.\u003cdomain\u003e`.",
           "type": "string"
         },
         "otp_code": {
@@ -35950,6 +35973,154 @@
       "type": "object"
     },
     "name": "check_email_sender_removal",
+    "scopes": [
+      "store:settings.email:read"
+    ]
+  },
+  {
+    "api_key": "email_history.list",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/email/history",
+    "description": "List the store's sent email, newest first. Use has_more and next_cursor; never derive navigation from totals. History is retained for 90 days. Times are RFC 3339 in the store's timezone, with its offset. Each send has submission_state (not_admitted, submitting, ready, accepted, rejected, unknown or no_provider_record) and submission_label, the backend text to show for it; no_provider_record is an email handled before Tringify recorded sending results, with no result left to derive it from. Unknown submissions must not be automatically resent. Each send also carries type_display and status_display, its type and status worded by the API; type_options and status_options list the filter values as value with a label. kind and kind_display say which customer email a send is (order_confirmation, `Order placed`), for sends since 23 December 2026. A send with status not_sent had no emails left when it was due: note says so, or that it expired, and can_resend is true while Resend unsent emails can still send it; a resent send has the note Resent. allowance is the store's order and account emails: left, total, state (low, empty, unsent_ready, resending, resent, or an empty string), and title, message and action (buy, resend, stop or see_failed) worded by the API. markers give where emails ran out: each stands above the send before_id. Each page also carries total (the sends every filter matches), status_counts (sends per status for the other filters), page_size_options (the page sizes accepted) and search_max_length. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/history. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "description": "Opaque next_cursor from the preceding history page; omit for first page.",
+          "type": "string"
+        },
+        "date_from": {
+          "description": "Store-local calendar date YYYY-MM-DD; the day is included.",
+          "type": "string"
+        },
+        "date_to": {
+          "description": "Store-local calendar date YYYY-MM-DD; the whole day is included.",
+          "type": "string"
+        },
+        "limit": {
+          "description": "History page size; at most the returned service limit.",
+          "type": "integer"
+        },
+        "search": {
+          "description": "Part of the recipient address or the subject, any case; at most search_max_length characters.",
+          "type": "string"
+        },
+        "status": {
+          "description": "A value from status_options returned with history.",
+          "type": "string"
+        },
+        "type": {
+          "description": "A value from type_options returned with history.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_email_history",
+    "scopes": [
+      "store:settings.email:read"
+    ]
+  },
+  {
+    "api_key": "email_unsent.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/email/unsent",
+    "description": "See which customer emails can be resent. When a store has no emails left, its order and account emails are not sent but kept for up to 7 days. `windows` counts the waiting ones by how far back a resend goes (24h, 48h, 7d) and `kinds` by which customer email they are, with a count per window. `left` is how many emails the store has now and `per_day` how many it usually needs, so a resend can leave enough for new orders. Sign-in codes and other expired emails are never listed. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/unsent. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_unsent_emails",
+    "scopes": [
+      "store:settings.email:read"
+    ]
+  },
+  {
+    "api_key": "email_unsent.resend",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/email/unsent/resend",
+    "description": "Send the emails a store had no emails left for. Show Get unsent emails and get approval first: every resent email reaches a customer and uses one of the store's emails. Give `send_id` for one send from the history, or `window` with optional `kinds` for many. Each email goes out exactly as it was written, once, after the store's new emails. A resend that needs more emails than the store has is refused. It runs in the background; follow it in `allowance` of List email history. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/email/unsent/resend. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "kinds": {
+          "description": "Values of kinds[].kind from Get unsent emails; leave out for every kind.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "send_id": {
+          "description": "One not_sent send from the history. Leave out window and kinds.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "window": {
+          "description": "How far back to resend: 24h, 48h or 7d. Required without send_id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "resend_unsent_emails",
+    "scopes": [
+      "store:settings.email:write"
+    ]
+  },
+  {
+    "api_key": "email_unsent.stop",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/email/unsent/stop",
+    "description": "Stop a running resend. Emails already handed over still arrive; the rest stay unsent and can be resent later. Stopping when nothing runs changes nothing. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/email/unsent/stop. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "stop_resending_emails",
+    "scopes": [
+      "store:settings.email:write"
+    ]
+  },
+  {
+    "api_key": "email_statistics.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/email/statistics",
+    "description": "Get delivery totals for the filtered history. Uses the same type/status/search/date filters as history. Sent means sent+bounced+complained; delivered means recipient server acceptance; delivery_rate is delivered divided by sent, as a percentage. as_of is when the totals were counted (RFC 3339, store timezone); they may be up to a minute old. Failed statistics must be displayed as unavailable. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/email/statistics. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "date_from": {
+          "description": "Store-local calendar date YYYY-MM-DD; the day is included.",
+          "type": "string"
+        },
+        "date_to": {
+          "description": "Store-local calendar date YYYY-MM-DD; the whole day is included.",
+          "type": "string"
+        },
+        "search": {
+          "description": "Part of the recipient address or the subject, as in history.",
+          "type": "string"
+        },
+        "status": {
+          "description": "A value from status_options returned with history.",
+          "type": "string"
+        },
+        "type": {
+          "description": "A value from type_options returned with history.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "get_email_statistics",
     "scopes": [
       "store:settings.email:read"
     ]
@@ -37270,12 +37441,12 @@
     "api_key": "custom_pixels.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/custom-pixels",
-    "description": "Add a custom pixel to a storefront. Every field is required. `name` is 1 to `name_max_length` characters (80) and `code` at most `code_max_length` characters (65536), both counted in Unicode code points after leading and trailing spaces are removed. The code is JavaScript only: it runs in a hidden sandboxed frame without access to the store page, its cookies or storage, where `tringify.pixel.subscribe(callback)` delivers the events the visitor's consent allows and `tringify.pixel.context()` returns the page context. Code containing a `<script>` tag (an HTML install snippet) is refused with `CUSTOM_PIXEL_CODE_INVALID`; paste the JavaScript inside it instead. Vendor scripts that need the store's cookies or page do not work there. `consent_category` decides which visitors run the pixel. A storefront has at most `custom_pixels.max_per_storefront` custom pixels (Storefront limits), disabled ones included; one more is refused with `CUSTOM_PIXEL_LIMIT_REACHED`. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/storefronts/{storefrontId}/custom-pixels. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Use only code the merchant supplied or approved; never write tracking code on your own. Show the merchant the code and the consent category before saving.",
+    "description": "Add a custom pixel to a storefront. Every field is required. `name` is 1 to `name_max_length` characters (80) and `code` at most `code_max_length` characters (65536), both counted in Unicode code points after leading and trailing spaces are removed. The code is JavaScript only: it runs in a hidden sandboxed frame without access to the store page, its cookies or storage, where `tringify.pixel.subscribe(callback)` delivers the events the visitor's consent allows and `tringify.pixel.context()` returns the page context. Code containing a `\u003cscript\u003e` tag (an HTML install snippet) is refused with `CUSTOM_PIXEL_CODE_INVALID`; paste the JavaScript inside it instead. Vendor scripts that need the store's cookies or page do not work there. `consent_category` decides which visitors run the pixel. A storefront has at most `custom_pixels.max_per_storefront` custom pixels (Storefront limits), disabled ones included; one more is refused with `CUSTOM_PIXEL_LIMIT_REACHED`. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/storefronts/{storefrontId}/custom-pixels. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Use only code the merchant supplied or approved; never write tracking code on your own. Show the merchant the code and the consent category before saving.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "code": {
-          "description": "The pixel's JavaScript, at most `code_max_length` characters (65536). JavaScript only: no `<script>` tags and no HTML snippets.",
+          "description": "The pixel's JavaScript, at most `code_max_length` characters (65536). JavaScript only: no `\u003cscript\u003e` tags and no HTML snippets.",
           "type": "string"
         },
         "consent_category": {
@@ -37287,7 +37458,7 @@
           "type": "boolean"
         },
         "name": {
-          "description": "Name shown in Online Store > Pixels, 1 to `name_max_length` characters (80).",
+          "description": "Name shown in Online Store \u003e Pixels, 1 to `name_max_length` characters (80).",
           "type": "string"
         },
         "storefront_id": {
@@ -37314,12 +37485,12 @@
     "api_key": "custom_pixels.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/custom-pixels/{pixelId}",
-    "description": "Replace a custom pixel's name, code, consent category and enabled state. Send every field: the pixel is replaced as sent. `name` is 1 to `name_max_length` characters (80) and `code` at most `code_max_length` characters (65536), both counted in Unicode code points after leading and trailing spaces are removed. The code is JavaScript only: it runs in a hidden sandboxed frame without access to the store page, its cookies or storage, where `tringify.pixel.subscribe(callback)` delivers the events the visitor's consent allows and `tringify.pixel.context()` returns the page context. Code containing a `<script>` tag (an HTML install snippet) is refused with `CUSTOM_PIXEL_CODE_INVALID`; paste the JavaScript inside it instead. Vendor scripts that need the store's cookies or page do not work there. `consent_category` decides which visitors run the pixel. Disabling keeps the code; pages already open in a browser keep running the pixel until they are reloaded. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefronts/{storefrontId}/custom-pixels/{pixelId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Use only code the merchant supplied or approved; never write tracking code on your own. Show the merchant the code and the consent category before saving.",
+    "description": "Replace a custom pixel's name, code, consent category and enabled state. Send every field: the pixel is replaced as sent. `name` is 1 to `name_max_length` characters (80) and `code` at most `code_max_length` characters (65536), both counted in Unicode code points after leading and trailing spaces are removed. The code is JavaScript only: it runs in a hidden sandboxed frame without access to the store page, its cookies or storage, where `tringify.pixel.subscribe(callback)` delivers the events the visitor's consent allows and `tringify.pixel.context()` returns the page context. Code containing a `\u003cscript\u003e` tag (an HTML install snippet) is refused with `CUSTOM_PIXEL_CODE_INVALID`; paste the JavaScript inside it instead. Vendor scripts that need the store's cookies or page do not work there. `consent_category` decides which visitors run the pixel. Disabling keeps the code; pages already open in a browser keep running the pixel until they are reloaded. The change is recorded in the store's activity log. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefronts/{storefrontId}/custom-pixels/{pixelId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically. Use only code the merchant supplied or approved; never write tracking code on your own. Show the merchant the code and the consent category before saving.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "code": {
-          "description": "The pixel's JavaScript, at most `code_max_length` characters (65536). JavaScript only: no `<script>` tags and no HTML snippets.",
+          "description": "The pixel's JavaScript, at most `code_max_length` characters (65536). JavaScript only: no `\u003cscript\u003e` tags and no HTML snippets.",
           "type": "string"
         },
         "consent_category": {
@@ -37331,7 +37502,7 @@
           "type": "boolean"
         },
         "name": {
-          "description": "Name shown in Online Store > Pixels, 1 to `name_max_length` characters (80).",
+          "description": "Name shown in Online Store \u003e Pixels, 1 to `name_max_length` characters (80).",
           "type": "string"
         },
         "pixel_id": {
@@ -37723,7 +37894,7 @@
     "api_key": "fonts.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/fonts",
-    "description": "List the store's own fonts, the limits and the licence statement. Returns every font family the store uploaded, oldest first, each with its faces (weight, style and stored size in bytes). `handle` is the value a theme's `font_picker` setting and the checkout font take (`store:<id>`); the library fonts keep their own handles. `limits` are store-wide: at most `max_families` families, `max_faces` faces per family and `max_file_bytes` per uploaded file. `licence` is the statement the merchant confirms on every upload, in English, with its `version`. Each font also carries `preview_url`, the root-relative path of Get a font preview for it, and `used_in`, where the font is selected (`kind` `theme` with the theme's name, or `checkout`; empty when nowhere, so the font can be deleted). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/fonts. Only the connected store is accessible.",
+    "description": "List the store's own fonts, the limits and the licence statement. Returns every font family the store uploaded, oldest first, each with its faces (weight, style and stored size in bytes). `handle` is the value a theme's `font_picker` setting and the checkout font take (`store:\u003cid\u003e`); the library fonts keep their own handles. `limits` are store-wide: at most `max_families` families, `max_faces` faces per family and `max_file_bytes` per uploaded file. `licence` is the statement the merchant confirms on every upload, in English, with its `version`. Each font also carries `preview_url`, the root-relative path of Get a font preview for it, and `used_in`, where the font is selected (`kind` `theme` with the theme's name, or `checkout`; empty when nowhere, so the font can be deleted). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/fonts. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -37808,7 +37979,7 @@
     "api_key": "fonts.update",
     "api_method": "PATCH",
     "api_path": "/api/2025-01/fonts/{fontId}",
-    "description": "Change the name a font shows in pickers. Only `display_name` changes. The storefront's CSS names the font by its id (`tf-<id>`), never by either name, so pages look the same; theme and checkout pickers show the new name right away. Uses the documented Store API fields, validation and permissions for PATCH /api/2025-01/fonts/{fontId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Change the name a font shows in pickers. Only `display_name` changes. The storefront's CSS names the font by its id (`tf-\u003cid\u003e`), never by either name, so pages look the same; theme and checkout pickers show the new name right away. Uses the documented Store API fields, validation and permissions for PATCH /api/2025-01/fonts/{fontId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -41237,6 +41408,10 @@
           "description": "Filter to one visible location.",
           "type": "string"
         },
+        "on_hold": {
+          "description": "`true` lists only stock of orders that are on hold.",
+          "type": "boolean"
+        },
         "source_id": {
           "description": "Item id: the numeric product or variant id, or the inventory group UUID.",
           "type": "string"
@@ -43446,7 +43621,7 @@
           "type": "string"
         },
         "stock_action": {
-          "description": "What to do with stock still on hand: `{\"mode\": \"move\", \"target_location_id\": \"<id>\"}` moves every unit to another active merchant location; `{\"mode\": \"clear\"}` sets it to zero. It is checked whenever it is sent, even when there is no stock (`LOCATION_STOCK_ACTION_INVALID`, `LOCATION_STOCK_TARGET_INVALID`). Send the same value on the confirmation retry. The stock is moved or cleared by a background job (`202`, `data.deletion`).",
+          "description": "What to do with stock still on hand: `{\"mode\": \"move\", \"target_location_id\": \"\u003cid\u003e\"}` moves every unit to another active merchant location; `{\"mode\": \"clear\"}` sets it to zero. It is checked whenever it is sent, even when there is no stock (`LOCATION_STOCK_ACTION_INVALID`, `LOCATION_STOCK_TARGET_INVALID`). Send the same value on the confirmation retry. The stock is moved or cleared by a background job (`202`, `data.deletion`).",
           "type": [
             "object",
             "null"
@@ -45105,7 +45280,7 @@
           "type": "string"
         },
         "namespace": {
-          "description": "Metafield definition namespace. URL-encode `:` in app namespaces such as `app:<slug>`.",
+          "description": "Metafield definition namespace. URL-encode `:` in app namespaces such as `app:\u003cslug\u003e`.",
           "minLength": 1,
           "type": "string"
         }
@@ -45146,7 +45321,7 @@
           "type": "string"
         },
         "namespace": {
-          "description": "Metafield definition namespace. URL-encode `:` in app namespaces such as `app:<slug>`.",
+          "description": "Metafield definition namespace. URL-encode `:` in app namespaces such as `app:\u003cslug\u003e`.",
           "minLength": 1,
           "type": "string"
         },
@@ -45257,7 +45432,7 @@
     "api_key": "emails.render",
     "api_method": "POST",
     "api_path": "/api/2025-01/emails/render",
-    "description": "Render unsaved email code with sample data. Renders the code exactly as a send would, without saving or sending, with the sample data of `email_type`; no customer or order records are read. `sample_variant` picks one of the type's `sample_variants` (email-types.list), for example `minimal` (only the values every send has, to check empty fields), `cod`, `pickup` or `many_items`; omitted uses `full`. `locale` renders the email's translation in that language. Returns the rendered `subject` and `html`, the `issues` (severity `error` stops a save and a send; `warning` does not) and `compat`, the email-client compatibility warnings. Problems are returned as issues with whatever could be rendered, never as a failed request. Subjects and code are Vascula, the template language of themes: `{{ order.number }}` prints a value, `{{ order.totals.total | money }}` filters it, `{% if order.note %}…{% endif %}` decides; an email reads only the values in its type's `data_schema` (email-types.list) and `brand`, and a value that may be empty takes `| default: \"…\"`. A save is checked like a send: code that does not compile or reads an unknown value is refused with MARKETING_TEMPLATE_INVALID and its `issues`, each with its `code`, `line`, `col` and `message`; warnings come back in the saved email's `issues`. Preview with emails.render before saving. Code can also name the store's files, products and collections with a quoted value: `{{ '<file id>' | media_url }}` (a Media file's or Site Asset's address), `{% assign p = 'leg-warmers' | product %}`, `{% assign c = 'new-arrivals' | collection %}` and `{% assign items = 'new-arrivals' | collection_products: 4 %}` (cards, as marketing-campaigns.create describes); one the store does not have renders as nothing and is a warning `unknown_reference` with its line. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/emails/render. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Render unsaved email code with sample data. Renders the code exactly as a send would, without saving or sending, with the sample data of `email_type`; no customer or order records are read. `sample_variant` picks one of the type's `sample_variants` (email-types.list), for example `minimal` (only the values every send has, to check empty fields), `cod`, `pickup` or `many_items`; omitted uses `full`. `locale` renders the email's translation in that language. Returns the rendered `subject` and `html`, the `issues` (severity `error` stops a save and a send; `warning` does not) and `compat`, the email-client compatibility warnings. Problems are returned as issues with whatever could be rendered, never as a failed request. Subjects and code are Vascula, the template language of themes: `{{ order.number }}` prints a value, `{{ order.totals.total | money }}` filters it, `{% if order.note %}…{% endif %}` decides; an email reads only the values in its type's `data_schema` (email-types.list) and `brand`, and a value that may be empty takes `| default: \"…\"`. A save is checked like a send: code that does not compile or reads an unknown value is refused with MARKETING_TEMPLATE_INVALID and its `issues`, each with its `code`, `line`, `col` and `message`; warnings come back in the saved email's `issues`. Preview with emails.render before saving. Code can also name the store's files, products and collections with a quoted value: `{{ '\u003cfile id\u003e' | media_url }}` (a Media file's or Site Asset's address), `{% assign p = 'leg-warmers' | product %}`, `{% assign c = 'new-arrivals' | collection %}` and `{% assign items = 'new-arrivals' | collection_products: 4 %}` (cards, as marketing-campaigns.create describes); one the store does not have renders as nothing and is a warning `unknown_reference` with its line. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/emails/render. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -45347,7 +45522,7 @@
     "api_key": "emails.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/emails/{type}",
-    "description": "Replace an email's subject, preview text and code. Send the complete `subject` and `code` (and `preview_text`, empty for none). The code is Vascula HTML: a whole email document, written like a web page, with the `brand` values (the store's logo, accent colour and typography from email-design.get) for its styles. `{% render 'header' %}`, `{% render 'items' %}`, `{% render 'order_details' %}`, `{% render 'tax_details' %}`, `{% render 'progress', stage: 'shipped' %}`, `{% render 'shipment' %}`, `{% render 'access_code' %}`, `{% render 'gift_card' %}`, `{% render 'product', item: product %}`, `{% render 'button', label: 'View your order', url: order.status_url %}` and `{% render 'footer' %}` add the library's parts; email-design.get lists each snippet with its `params`. Nothing is added to the code for you: what it prints is what is sent. A promotional email (`type_info.category` `promotional`) must print `{{ email.unsubscribe_url }}` (an `unsubscribe_missing` issue otherwise), and the newsletter confirmation must print `{{ newsletter.confirmation_url }}`. A text keeps its translations while its wording is unchanged. Subjects and code are Vascula, the template language of themes: `{{ order.number }}` prints a value, `{{ order.totals.total | money }}` filters it, `{% if order.note %}…{% endif %}` decides; an email reads only the values in its type's `data_schema` (email-types.list) and `brand`, and a value that may be empty takes `| default: \"…\"`. A save is checked like a send: code that does not compile or reads an unknown value is refused with MARKETING_TEMPLATE_INVALID and its `issues`, each with its `code`, `line`, `col` and `message`; warnings come back in the saved email's `issues`. Preview with emails.render before saving. Code can also name the store's files, products and collections with a quoted value: `{{ '<file id>' | media_url }}` (a Media file's or Site Asset's address), `{% assign p = 'leg-warmers' | product %}`, `{% assign c = 'new-arrivals' | collection %}` and `{% assign items = 'new-arrivals' | collection_products: 4 %}` (cards, as marketing-campaigns.create describes); one the store does not have renders as nothing and is a warning `unknown_reference` with its line. Your save never reaches customers directly: it is your pending change of the email, returned with `review` (`id`, `status` `awaiting_review`, `url` and `message`), and customers keep receiving the live email until the merchant publishes it. `review.url` opens Store Admin's Canvas view of the change next to the live email, where the merchant publishes or discards it: give the merchant that link when the change is ready. Saving again replaces your pending change; another tool's change of the same email waits on its own. When the merchant publishes, your change replaces the live email as it is then, so read the email again before a new change. To return to the platform's default, send the code of the type's starter (email-starters.list). Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/emails/{type}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Replace an email's subject, preview text and code. Send the complete `subject` and `code` (and `preview_text`, empty for none). The code is Vascula HTML: a whole email document, written like a web page, with the `brand` values (the store's logo, accent colour and typography from email-design.get) for its styles. `{% render 'header' %}`, `{% render 'items' %}`, `{% render 'order_details' %}`, `{% render 'tax_details' %}`, `{% render 'progress', stage: 'shipped' %}`, `{% render 'shipment' %}`, `{% render 'access_code' %}`, `{% render 'gift_card' %}`, `{% render 'product', item: product %}`, `{% render 'button', label: 'View your order', url: order.status_url %}` and `{% render 'footer' %}` add the library's parts; email-design.get lists each snippet with its `params`. Nothing is added to the code for you: what it prints is what is sent. A promotional email (`type_info.category` `promotional`) must print `{{ email.unsubscribe_url }}` (an `unsubscribe_missing` issue otherwise), and the newsletter confirmation must print `{{ newsletter.confirmation_url }}`. A text keeps its translations while its wording is unchanged. Subjects and code are Vascula, the template language of themes: `{{ order.number }}` prints a value, `{{ order.totals.total | money }}` filters it, `{% if order.note %}…{% endif %}` decides; an email reads only the values in its type's `data_schema` (email-types.list) and `brand`, and a value that may be empty takes `| default: \"…\"`. A save is checked like a send: code that does not compile or reads an unknown value is refused with MARKETING_TEMPLATE_INVALID and its `issues`, each with its `code`, `line`, `col` and `message`; warnings come back in the saved email's `issues`. Preview with emails.render before saving. Code can also name the store's files, products and collections with a quoted value: `{{ '\u003cfile id\u003e' | media_url }}` (a Media file's or Site Asset's address), `{% assign p = 'leg-warmers' | product %}`, `{% assign c = 'new-arrivals' | collection %}` and `{% assign items = 'new-arrivals' | collection_products: 4 %}` (cards, as marketing-campaigns.create describes); one the store does not have renders as nothing and is a warning `unknown_reference` with its line. Your save never reaches customers directly: it is your pending change of the email, returned with `review` (`id`, `status` `awaiting_review`, `url` and `message`), and customers keep receiving the live email until the merchant publishes it. `review.url` opens Store Admin's Canvas view of the change next to the live email, where the merchant publishes or discards it: give the merchant that link when the change is ready. Saving again replaces your pending change; another tool's change of the same email waits on its own. When the merchant publishes, your change replaces the live email as it is then, so read the email again before a new change. To return to the platform's default, send the code of the type's starter (email-starters.list). Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/emails/{type}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -45542,7 +45717,7 @@
     "api_key": "emails.translation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/emails/{type}/translations/{locale}",
-    "description": "Read every text of an email in one language. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.<fingerprint>`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Returns `fields`: one per text, with its `key`, `kind`, the `source` text, the translated `value` (empty when untranslated), its `status` (`translated`, `outdated` or `missing`), the `variables` the translation must keep, `max_length` and whether it is `multiline`. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible.",
+    "description": "Read every text of an email in one language. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.\u003cfingerprint\u003e`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Returns `fields`: one per text, with its `key`, `kind`, the `source` text, the translated `value` (empty when untranslated), its `status` (`translated`, `outdated` or `missing`), the `variables` the translation must keep, `max_length` and whether it is `multiline`. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -45572,7 +45747,7 @@
     "api_key": "emails.translation.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/emails/{type}/translations/{locale}",
-    "description": "Save translated texts of an email by key. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.<fingerprint>`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Send `values`, an object of text key to translated text, with the keys emails.translation.get returns; texts not sent keep their current translation. A translation must keep every value in the text's `variables` (`{{ order.number }}`) and stay within `max_length`. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Save translated texts of an email by key. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.\u003cfingerprint\u003e`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Send `values`, an object of text key to translated text, with the keys emails.translation.get returns; texts not sent keep their current translation. A translation must keep every value in the text's `variables` (`{{ order.number }}`) and stay within `max_length`. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -45611,7 +45786,7 @@
     "api_key": "emails.translation.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/emails/{type}/translations/{locale}",
-    "description": "Remove an email's translation in one language. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.<fingerprint>`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Afterwards the email goes out in the store's default language to customers who use this one. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Remove an email's translation in one language. An email is translated text by text: its subject (`subject`), preview text (`preview_text`) and each text of its code (`text.\u003cfingerprint\u003e`: the words between two tags, or a snippet's quoted `label`, `heading`, `button_label` or `text`, keyed by a fingerprint of its wording) have a key. A customer whose language has a translation gets it; a missing text falls back to the default language's. `locale` is one of the store's languages other than its default. Afterwards the email goes out in the store's default language to customers who use this one. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/emails/{type}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -46116,7 +46291,7 @@
     "api_method": "GET",
     "api_path": "/api/v1/support/tickets",
     "connector": "store",
-    "description": "List the store's support requests the merchant can see (their own, and the team's when they hold Support): cases with app and theme developers (C-<n>) and requests to Tringify (T-<n>), each with display_status. Makes no changes.",
+    "description": "List the store's support requests the merchant can see (their own, and the team's when they hold Support): cases with app and theme developers (C-\u003cn\u003e) and requests to Tringify (T-\u003cn\u003e), each with display_status. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -46297,7 +46472,7 @@
     "api_method": "GET",
     "api_path": "/api/v1/support/cases",
     "connector": "developer",
-    "description": "List the support cases merchants opened about the organization's apps and themes, newest change first, with counts of cases needing a reply, waiting for the merchant and with Tringify. Filter by status (needs_reply, waiting_for_merchant, with_tringify, solved, closed, active, all), about_kind/about_id, assignee (an account id, me or unassigned), store_id, search (subject, store name or C-<n>) or updated_since. Makes no changes.",
+    "description": "List the support cases merchants opened about the organization's apps and themes, newest change first, with counts of cases needing a reply, waiting for the merchant and with Tringify. Filter by status (needs_reply, waiting_for_merchant, with_tringify, solved, closed, active, all), about_kind/about_id, assignee (an account id, me or unassigned), store_id, search (subject, store name or C-\u003cn\u003e) or updated_since. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -46386,7 +46561,7 @@
     "api_method": "POST",
     "api_path": "/api/v1/support/cases/{caseId}/messages",
     "connector": "developer",
-    "description": "Reply to the merchant on a case as the connected member (signed \"<member> · <organization>\"; emailed to the merchant). Set status_after solved to mark it solved with the reply. Send only text a person on the team approved.",
+    "description": "Reply to the merchant on a case as the connected member (signed \"\u003cmember\u003e · \u003corganization\u003e\"; emailed to the merchant). Set status_after solved to mark it solved with the reply. Send only text a person on the team approved.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
