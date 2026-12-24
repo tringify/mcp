@@ -16810,6 +16810,13 @@
             "null"
           ]
         },
+        "erase_buyer_after_days": {
+          "description": "Sales channel apps only: 1 to 365. Send it when the channel requires stores to delete its buyers' personal data. This many days after the order is delivered or cancelled, or after your app is uninstalled if that comes first, Tringify erases the buyer's name, email, phone, address and notes from it for good. The items, amounts, taxes, country and state stay. `orders/update` then carries `buyer_erased_at`. Omitted, nothing is erased.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "excluded_discount_ids": {
           "description": "Automatic discounts to omit, up to 250 identifiers. These exclusions apply when the order is priced and saved.",
           "items": {
@@ -16829,6 +16836,13 @@
         },
         "external_order_id": {
           "description": "Stable source order id. Required for app tokens; omit for a store-admin token creating a manual order.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "external_order_url": {
+          "description": "Sales channel apps only: the https address of this order on the channel, at most 2,000 characters. Store Admin links to it, because the merchant cancels, refunds and changes your orders there.",
           "type": [
             "string",
             "null"
