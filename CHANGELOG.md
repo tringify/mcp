@@ -4,6 +4,7 @@
 
 - `list_dns_zones` takes `search`, as `list_domains` does.
 - The README lists the Domains and DNS tools.
+- `delete_domain` refuses a missing or wrong code with `DANGEROUS_CODE_REQUIRED` or `DANGEROUS_CODE_INVALID`, as every other tool that takes `otp_code`.
 
 ## Order rules with alternatives, and order holds (24 December 2026)
 

@@ -861,7 +861,7 @@ Removing a domain, setting up hosted DNS, DNS record changes, unassigning a doma
 3. Tell the merchant where the code went and ask them for it. Never guess, reuse or invent a code.
 4. Call the tool with `otp_code` before `expires_at`.
 
-A code works once, only for the action and target it was requested for. A missing code is refused with `DANGEROUS_CODE_REQUIRED` (`DOMAIN_REMOVAL_OTP_REQUIRED` for `delete_domain`) and a wrong, expired or mismatched one with `DANGEROUS_CODE_INVALID` (`DOMAIN_REMOVAL_OTP_INVALID`); both carry `details.next_action`, the exact `request_verification_code` call to make. Request a new one, after `resend_available_at` for the same action and target. Requests are limited per merchant and per store. The tool is listed while the connection holds `store:settings.domains:write` or `store:settings.email:write`; each call needs the one of its action. Connected tools get the code by email only; passkey confirmation is for Store Admin. Every request is recorded in the store's activity log.
+A code works once, only for the action and target it was requested for. A missing code is refused with `DANGEROUS_CODE_REQUIRED` and a wrong, expired or mismatched one with `DANGEROUS_CODE_INVALID`; both carry `details.next_action`, the exact `request_verification_code` call to make. Request a new one, after `resend_available_at` for the same action and target. Requests are limited per merchant and per store. The tool is listed while the connection holds `store:settings.domains:write` or `store:settings.email:write`; each call needs the one of its action. Connected tools get the code by email only; passkey confirmation is for Store Admin. Every request is recorded in the store's activity log.
 
 ## Online Store: storefronts
 
