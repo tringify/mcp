@@ -16718,7 +16718,7 @@
     "api_key": "orders.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/orders",
-    "description": "Create an operational order. Order numbers are assigned automatically. Supplying order_number or order_number_seq, including null or an empty value, returns ORDER_NUMBER_READ_ONLY (400). Use external_order_id for the source system’s identifier. Creates an order through the same pricing, tax, duty, inventory, fulfillment, audit, and webhook pipeline as Store Admin. When duty applies and an item cannot be rated (no HS code, no country of origin, no weight for a per-kg rate, no rate for its origin, or a duty rule in another currency), creation is refused with the matching `ORDER_DUTY_*` error (422) naming the product, with `details.product_id`, `details.variant_id` (for a variant), `details.cause` and `details.unrated_lines` listing every such item (each with its `cause`, a worded `message`, `product_id`, `variant_id`, `origin` where one is involved, and `client_key`, the key Tringify gave the line in this request); fix the product or the duty rule, or send `duty_override` with the duties override scope. Hosted checkout charges no duty on such items instead. `ORDER_DUTY_CALCULATION_FAILED` (503) means duty rules could not be read; nothing was created, so the same request can be retried. When tax pricing needs a recognised state, creation returns `ORDER_TAX_ZONE_NEEDS_STATE` with `details.tax_zone_needs_state: true` and `details.tax_basis_applied`; supply that state and preview again before creating a payable order. A preview with unresolved state and zero tax is not a final zero-tax quote. Inclusive exemption settles commercial rules once before removing included tax: 120 less a fixed 12 discount at 20% becomes 90, while a separately resolved 10% fee of 12 becomes 10. Exemption rounds line amounts rather than unit amounts: 100 units at 1 including 20% gives a line of 83.33. Stored line totals are authoritative, including rounding remainders. The pricing snapshot retains each item's `commercial_unit_price`, `commercial_line_total` and `commercial_discount_total`, and discounts' `commercial_amount` and allocation `commercial_total_discount`, before exemption. Edits use this commercial evidence while unchanged lines keep their settled tax and net amounts. The tax snapshot preserves `zone_needs_state` independently of `zone_unmatched`. All create requests must send `Idempotency-Key`. App tokens must also send a stable `external_order_id`. A store-admin token scopes its retry key to that user and store. Repeating the same request returns the existing order; reusing the key for different details returns 409. Sales-channel attribution is derived from the app installation. Ordinary apps and store-admin tokens create channel-less orders. The store's block list and the market's order rules check an ordinary app's order as they check one placed at checkout: it can be refused (`CHECKOUT_PROTECTION_REFUSED` or `CHECKOUT_PROTECTION_PREPAID_REQUIRED`, nothing is created) or created on hold (`on_hold` is true and `holds` says why; don't ship it until `orders/released`). It counts as cash on delivery when `payment.method` is `cod`, and as pay at pickup when it is `pay_at_pickup`. An order created with status_slug `processed`, `partially_completed` or `completed` has already shipped and is not checked, nor are orders from sales channels or store-admin tokens. Do not send channel or creator fields. checkout_id, source_cart_id and source_cart_version_id are checkout-owned and rejected here. Historical CSV imports use a separate archival workflow and do not trigger operational order webhooks, inventory, fulfillment, or customer messages. The sample request creates an unpaid custom-item order. Replace the customer ID and address with values from your store. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Create an operational order. Order numbers are assigned automatically. Supplying order_number or order_number_seq, including null or an empty value, returns ORDER_NUMBER_READ_ONLY (400). Use external_order_id for the source system’s identifier. Creates an order through the same pricing, tax, duty, inventory, fulfillment, audit, and webhook pipeline as Store Admin. When duty applies and an item cannot be rated (no HS code, no country of origin, no weight for a per-kg rate, no rate for its origin, or a duty rule in another currency), creation is refused with the matching `ORDER_DUTY_*` error (422) naming the product, with `details.product_id`, `details.variant_id` (for a variant), `details.cause` and `details.unrated_lines` listing every such item (each with its `cause`, a worded `message`, `product_id`, `variant_id`, `origin` where one is involved, and `client_key`, the key Tringify gave the line in this request); fix the product or the duty rule, or send `duty_override` with the duties override scope. Hosted checkout charges no duty on such items instead. `ORDER_DUTY_CALCULATION_FAILED` (503) means duty rules could not be read; nothing was created, so the same request can be retried. When tax pricing needs a recognised state, creation returns `ORDER_TAX_ZONE_NEEDS_STATE` with `details.tax_zone_needs_state: true` and `details.tax_basis_applied`; supply that state and preview again before creating a payable order. A preview with unresolved state and zero tax is not a final zero-tax quote. Inclusive exemption settles commercial rules once before removing included tax: 120 less a fixed 12 discount at 20% becomes 90, while a separately resolved 10% fee of 12 becomes 10. Exemption rounds line amounts rather than unit amounts: 100 units at 1 including 20% gives a line of 83.33. Stored line totals are authoritative, including rounding remainders. The pricing snapshot retains each item's `commercial_unit_price`, `commercial_line_total` and `commercial_discount_total`, and discounts' `commercial_amount` and allocation `commercial_total_discount`, before exemption. Edits use this commercial evidence while unchanged lines keep their settled tax and net amounts. The tax snapshot preserves `zone_needs_state` independently of `zone_unmatched`. All create requests must send `Idempotency-Key`. App tokens must also send a stable `external_order_id`. A store-admin token scopes its retry key to that user and store. Repeating the same request returns the existing order; reusing the key for different details returns 409. Sales-channel attribution is derived from the app installation. Ordinary apps and store-admin tokens create channel-less orders. The store's block list and the market's order rules check an ordinary app's order as they check one placed at checkout: it can be refused (`CHECKOUT_PROTECTION_REFUSED` or `CHECKOUT_PROTECTION_PREPAID_REQUIRED`, nothing is created) or created on hold (`on_hold` is true and `holds` says why; don't ship it until `orders/released`). It counts as cash on delivery when `payment.method` is `cod`, and as pay at pickup when it is `pay_at_pickup`. An order created with status_slug `processed`, `partially_completed` or `completed` has already shipped and is not checked, nor are orders from sales channels or store-admin tokens. Do not send channel or creator fields. checkout_id, source_cart_id and source_cart_version_id are checkout-owned and rejected here. Historical CSV imports use a separate archival workflow and do not trigger operational order webhooks, inventory, fulfillment, or customer messages. **A sales channel app's order** is a sale the channel already made, so it is recorded exactly as you send it: Tringify adds no tax, duty, fee or discount, and does not check stock, order limits, markets or currencies. Marketplace and Social Commerce apps work the same way. The sample request creates an unpaid custom-item order. Replace the customer ID and address with values from your store. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/orders. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -16754,11 +16754,11 @@
           ]
         },
         "currency_code": {
-          "description": "Requested presentment currency. It must match the resolved market for the address country.",
+          "description": "Requested presentment currency. It must match the resolved market for the address country. A sales channel app sends the currency the channel charged, whether or not the store sells in it; the store's reports convert it at that day's rate.",
           "type": "string"
         },
         "customer_email": {
-          "description": "Customer email snapshot. Identity and current customer details resolve from customer_id. On a test order, which every order of a development or transfer store is, it must be the email of someone on the store's team (`ORDER_TEST_EMAIL_REFUSED`).",
+          "description": "Customer email snapshot. Leave out, on a sales channel app's order, any buyer detail the channel hides: email, phone and last name are optional there. Identity and current customer details resolve from customer_id. On a test order, which every order of a development or transfer store is, it must be the email of someone on the store's team (`ORDER_TEST_EMAIL_REFUSED`).",
           "type": [
             "string",
             "null"
@@ -16828,7 +16828,7 @@
           ]
         },
         "expected_total": {
-          "description": "Optional reviewed grand total in the order currency, before Store Credit or gift-card payment. Creation recalculates current prices and returns ORDER_TOTAL_CHANGED (409) if the total has changed. Review the new total before submitting a new request.",
+          "description": "Optional reviewed grand total in the order currency, before Store Credit or gift-card payment. Creation recalculates current prices and returns ORDER_TOTAL_CHANGED (409) if the total has changed. Review the new total before submitting a new request. Required from a sales channel app: what the buyer paid. The order's amounts must add up to it (`ORDER_CHANNEL_TOTAL_MISMATCH`).",
           "type": [
             "string",
             "null"
@@ -16868,13 +16868,24 @@
           "minLength": 1,
           "type": "string"
         },
+        "is_tax_included": {
+          "description": "Sales channel apps only: true when the prices and shipping charge you send already include the tax in `tax_lines` and `shipping_tax_lines`; false (default) when the tax comes on top. The market decides for every other order.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "items": {
-          "description": "Order lines. product_id and variant_id are integer JSON numbers, not strings. A variable product requires an exact variant. Catalog prices and snapshots are resolved at creation; supplied prices cannot override a catalog price, except on an order a sales channel app creates (`external_checkout` true): there `unit_price` is the price the channel sold the line at, and `tax_lines` (each `name`, `rate`, `amount` and optional `jurisdiction`) is the tax the channel charged on it, kept as sent; `tax_lines` needs that line's `unit_price` and no `manual_discount`, and a line whose tax does not match its price and quantity is refused. A product with `price_on_request` has no catalog price: send its `unit_price` (the price you quoted) or the line is refused. For a custom line omit both IDs, provide title, quantity, unit_price, taxable and requires_shipping, and provide weight with weight_unit (g, kg, oz or lb), harmonized_code and country_of_origin when needed by shipping or duty rules. Custom unit_price is a non-negative plain decimal string, including zero, with no currency symbol, grouping or exponent. Non-zero digits beyond the currency scale return ORDER_AMOUNT_TOO_PRECISE. Each line may include manual_discount with type fixed or percentage, positive decimal-string value and optional name (100 characters). Percentage values are capped at 100 with at most two decimal places. Fixed values fit the currency scale.",
+          "description": "Order lines. product_id and variant_id are integer JSON numbers, not strings. A variable product requires an exact variant. Catalog prices and snapshots are resolved at creation; supplied prices cannot override a catalog price, except on an order a sales channel app creates (`external_checkout` true): there `unit_price` is the price the channel sold the line at, and `tax_lines` (each `name`, `rate`, `amount` and optional `jurisdiction`) is the tax the channel charged on it, kept as sent; on catalog and custom lines alike. Such an order needs `unit_price` on every line, takes the channel's own line ID as `external_id`, and accepts products that are out of stock or not active; units the store does not have come back as `stock_short_quantity`. A product with `price_on_request` has no catalog price: send its `unit_price` (the price you quoted) or the line is refused. For a custom line omit both IDs, provide title, quantity, unit_price, taxable and requires_shipping, and provide weight with weight_unit (g, kg, oz or lb), harmonized_code and country_of_origin when needed by shipping or duty rules. Custom unit_price is a non-negative plain decimal string, including zero, with no currency symbol, grouping or exponent. Non-zero digits beyond the currency scale return ORDER_AMOUNT_TOO_PRECISE. Each line may include manual_discount with type fixed or percentage, positive decimal-string value and optional name (100 characters). Percentage values are capped at 100 with at most two decimal places. Fixed values fit the currency scale.",
           "items": {
             "additionalProperties": false,
             "properties": {
               "country_of_origin": {
                 "description": "A custom line's country of origin.",
+                "type": "string"
+              },
+              "external_id": {
+                "description": "Sales channel apps: the channel's own ID of the line.",
                 "type": "string"
               },
               "harmonized_code": {
@@ -16901,6 +16912,11 @@
                 "description": "Whether a custom line is shipped.",
                 "type": "boolean"
               },
+              "tax_lines": {
+                "description": "Sales channel apps: the tax the channel charged on the line, each {name, rate, amount, jurisdiction}.",
+                "items": {},
+                "type": "array"
+              },
               "taxable": {
                 "description": "Whether a custom line is taxed.",
                 "type": "boolean"
@@ -16910,7 +16926,7 @@
                 "type": "string"
               },
               "unit_price": {
-                "description": "A custom line's unit price.",
+                "description": "A custom line's unit price; on a sales channel app's order, the price every line was sold at.",
                 "type": "string"
               },
               "variant_id": {
@@ -17003,14 +17019,14 @@
           "description": "Sales channel apps only: when the channel wants the order shipped by (RFC 3339 with an offset). Shown to the merchant on the order and in the orders list, where it can be sorted. Your app can change it later (Update an order)."
         },
         "shipping_address": {
-          "description": "Shipping address snapshot (the platform address shape). Its country selects the market when present and must be one an active market serves (`GET /markets/orderable-countries`). Fields follow `GET /reference/address-format/{country_code}`: its `required` fields must be present, `province_code` is a code from `province.options` (`SUBDIVISION_INVALID` otherwise), `postal_code` must match `postal` and is stored in its standard form (`POSTAL_CODE_INVALID`), `district` only where the layout has it. Reads add `province_name` and `country_name` in English.",
+          "description": "Shipping address snapshot (the platform address shape). Its country selects the market when present and must be one an active market serves (`GET /markets/orderable-countries`). Fields follow `GET /reference/address-format/{country_code}`: its `required` fields must be present, `province_code` is a code from `province.options` (`SUBDIVISION_INVALID` otherwise), `postal_code` must match `postal` and is stored in its standard form (`POSTAL_CODE_INVALID`), `district` only where the layout has it. Reads add `province_name` and `country_name` in English. A sales channel app's order takes any country and keeps the address as the buyer wrote it; only `country_code` and `province_code` must be valid codes. When the channel hides the address, send what you have, at least `country_code`, create the order on `hold`, and add the rest with Update an order before you release the hold (`ORDER_CHANNEL_ADDRESS_INCOMPLETE` otherwise). An order the channel ships or collects never needs one.",
           "type": [
             "object",
             "null"
           ]
         },
         "shipping_amount": {
-          "description": "Final shipping charge in currency_code as a plain decimal string; 0 for free shipping. Used only when shipping_override is true. It is taxed like the market shipping: the tax class and code of simple shipping, or the one every zone rate for the address shares.",
+          "description": "Final shipping charge in currency_code as a plain decimal string; 0 for free shipping. Used only when shipping_override is true. It is taxed like the market shipping: the tax class and code of simple shipping, or the one every zone rate for the address shares. On a sales channel app's order it is what the channel charged, taxed only by `shipping_tax_lines`; shipping_override and shipping_method are not needed.",
           "type": [
             "string",
             "null"
@@ -17034,6 +17050,16 @@
           "description": "Set true when the connected sales channel supplies the final shipping charge instead of selecting a store shipping option.",
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "shipping_tax_lines": {
+          "description": "Sales channel apps only: the tax the channel charged on shipping, in the same shape as an item's `tax_lines`. Kept as sent.",
+          "items": {
+            "type": "object"
+          },
+          "type": [
+            "array",
             "null"
           ]
         },
