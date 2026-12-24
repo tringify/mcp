@@ -17678,7 +17678,7 @@
     "api_key": "orders.refunds.options",
     "api_method": "GET",
     "api_path": "/api/2025-01/orders/{id}/refund-options",
-    "description": "Read what can be refunded on an order. Returns each line's refundable quantity, whether it restocks automatically and the locations it can restock to, the charges that can be refunded (shipping, cash on delivery fee, checkout fees, duty) with their refundable amounts, the store's refund reasons, and `can_cancel_order` — whether the order can also be cancelled with a refund that covers every remaining unshipped unit (nothing has shipped and the order is not already cancelled). Where the money can go, and how much each destination can take, is the order's `refund_destinations` (Get an order). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/{id}/refund-options. Only the connected store is accessible.",
+    "description": "Read what can be refunded on an order. Returns each line's refundable quantity, how many of those units go back to stock automatically (`automatic_restock_quantity`) or already came back with a return (`already_restocked_quantity`: `restock` never adds them again), the locations it can restock to, the charges that can be refunded (shipping, cash on delivery fee, checkout fees, duty) with their refundable amounts, the store's refund reasons, and `can_cancel_order` — whether the order can also be cancelled with a refund that covers every remaining unshipped unit (nothing has shipped and the order is not already cancelled). Where the money can go, and how much each destination can take, is the order's `refund_destinations` (Get an order). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/orders/{id}/refund-options. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -17827,7 +17827,7 @@
                 "type": "integer"
               },
               "restock": {
-                "description": "Put shipped units back into stock.",
+                "description": "Put shipped units back into stock. Units a return already put back are never added again.",
                 "type": "boolean"
               },
               "restock_location_id": {
