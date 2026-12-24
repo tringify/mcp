@@ -16,6 +16,7 @@
 - `list_orders` rows carry `can_cancel` and `can_create_refund`.
 - A pickup order's items are returned and exchanged at the store: `create_order_return` uses `shipping_mode` `in_store` for them, and a customer's own request is refused with `RETURN_IN_STORE_ONLY`. Its fulfillment orders have `package_snapshot.status` `not_shipped`.
 - A pickup order paid in cash when it is collected has the payment method `pay_at_pickup` (it read `cod`); filter orders by it with `payment_method`.
+- When the fulfillment app handling an order can't take changes (`accepts_edits` false on the fulfillment order in `get_order`), `apply_order_edit` is refused with `ORDER_EDIT_FULFILLMENT_LOCKED` and `refund_order` for part of its unshipped items with `ORDER_REFUND_FULFILLMENT_LOCKED`.
 - The [tool inventory](docs/catalog-tools.md) lists `list_email_history` and `get_email_statistics` again. With `docs/tool-catalog.json` it lists all 1,144 tools.
 
 ## Orders: customer messages, account and who ships (23 December 2026)

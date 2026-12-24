@@ -17003,7 +17003,7 @@
           ]
         },
         "shipping_method": {
-          "description": "Customer-facing shipping method name. Required when shipping_override is true.",
+          "description": "Customer-facing shipping method name, up to 255 characters. Required when shipping_override is true.",
           "type": [
             "string",
             "null"
