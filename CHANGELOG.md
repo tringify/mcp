@@ -12,6 +12,8 @@
 - `list_orders` rows carry `imported`.
 - `bulk_update_blocked_shoppers` sets the checkout effect of many block list entries. It and `bulk_unblock_shoppers` take `ids`, or `matching` with the list's own filters (`kind`, `search`, `surface`, `added_from`, `effect`, `expiry`); `matching` replaces `all` and `kind`.
 - Block list entries carry `added_from` (`type`, `id` and `label`): by hand, an order, a customer, an import, an app, or a comment, review or message marked as spam. It replaces `source_surface` and `source_id`. A page holds up to 500 entries.
+- Order settings carry `pay_at_pickup`: checkout offers Pay at pickup on pickup orders, separately from cash on delivery. An order rule's `payment_method` can be `pay_at_pickup`.
+- `list_orders` rows carry `can_cancel` and `can_create_refund`.
 - The [tool inventory](docs/catalog-tools.md) lists `list_email_history` and `get_email_statistics` again. With `docs/tool-catalog.json` it lists all 1,144 tools.
 
 ## Orders: customer messages, account and who ships (23 December 2026)
