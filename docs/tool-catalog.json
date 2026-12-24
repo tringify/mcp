@@ -34522,6 +34522,10 @@
         "per_page": {
           "description": "Page size, bounded by the returned limits.",
           "type": "integer"
+        },
+        "search": {
+          "description": "Search domain names.",
+          "type": "string"
         }
       },
       "type": "object"

@@ -1,5 +1,10 @@
 # Changelog
 
+## Find a DNS zone by domain (25 December 2026)
+
+- `list_dns_zones` takes `search`, as `list_domains` does.
+- The README lists the Domains and DNS tools.
+
 ## Order rules with alternatives, and order holds (24 December 2026)
 
 - An order rule takes `groups` instead of `conditions`: every condition in a group must match, and one matching group is enough. A rule holds up to 5 groups and 10 conditions in all. `list_order_rules` returns `max_groups` and `max_conditions`.
