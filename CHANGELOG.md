@@ -1,5 +1,21 @@
 # Changelog
 
+## Clearer tool names and allowed values (25 December 2026)
+
+- Ten tools have corrected names. Reconnect to load them:
+  - `bulk_delete_social_postss` is now `bulk_delete_social_posts`
+  - `list_file_videoss` is now `list_file_videos`
+  - `list_integrationss` is now `list_integrations`
+  - `list_inventory_commitment_activitys` is now `list_inventory_commitment_activities`
+  - `list_inventory_group_commitment_activitys` is now `list_inventory_group_commitment_activities`
+  - `list_inventory_low_stocks` is now `list_inventory_low_stock`
+  - `list_location_fulfillment_providerss` is now `list_location_fulfillment_providers`
+  - `list_product_deleteds` is now `list_deleted_products`
+  - `list_social_postss` is now `list_social_posts`
+  - `list_variant_deleteds` is now `list_deleted_variants`
+- Tools list the allowed values of the fields they send in the request body, such as `action`, `status`, `save_to` and `aspect_ratio`, as an `enum`.
+- `request_verification_code` has a shorter description and lists its actions and target types as an `enum`.
+
 ## Find a DNS zone by domain (25 December 2026)
 
 - `list_dns_zones` takes `search`, as `list_domains` does.

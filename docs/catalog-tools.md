@@ -736,9 +736,9 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `get_inventory_limits` | `GET /api/2025-01/inventory/limits` | store:inventory:read |
 | `list_inventory_levels` | `GET /api/2025-01/inventory/levels` | store:inventory:read |
 | `list_inventory_movements` | `GET /api/2025-01/inventory/movements` | store:inventory:read |
-| `list_inventory_low_stocks` | `GET /api/2025-01/inventory/low-stock` | store:inventory:read |
+| `list_inventory_low_stock` | `GET /api/2025-01/inventory/low-stock` | store:inventory:read |
 | `list_inventory_commitments` | `GET /api/2025-01/inventory/commitments` | store:inventory:read |
-| `list_inventory_commitment_activitys` | `GET /api/2025-01/inventory/commitment-activity` | store:inventory:read |
+| `list_inventory_commitment_activities` | `GET /api/2025-01/inventory/commitment-activity` | store:inventory:read |
 | `create_inventory_sync_jobs_upload_intents` | `POST /api/2025-01/inventory/sync-jobs/upload-intents` | store:inventory:write |
 | `finalize_inventory_sync_jobs_upload_intents` | `POST /api/2025-01/inventory/sync-jobs/upload-intents/finalize` | store:inventory:write |
 | `status_inventory_sync_jobs_upload_intents` | `POST /api/2025-01/inventory/sync-jobs/upload-intents/status` | store:inventory:write |
@@ -775,7 +775,7 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `set_inventory_group_threshold` | `POST /api/2025-01/inventory-groups/{groupId}/set-threshold` | store:inventory:write |
 | `list_inventory_group_movements` | `GET /api/2025-01/inventory-groups/{groupId}/movements` | store:inventory:read |
 | `list_inventory_group_commitments` | `GET /api/2025-01/inventory-groups/{groupId}/commitments` | store:inventory:read |
-| `list_inventory_group_commitment_activitys` | `GET /api/2025-01/inventory-groups/{groupId}/commitment-activity` | store:inventory:read |
+| `list_inventory_group_commitment_activities` | `GET /api/2025-01/inventory-groups/{groupId}/commitment-activity` | store:inventory:read |
 | `list_inventory_group_stocks` | `GET /api/2025-01/inventory-groups/{groupId}/stock` | store:inventory:read |
 | `bulk_add_inventory_group_stocks` | `POST /api/2025-01/inventory-groups/{groupId}/stock/bulk` | store:inventory:write |
 | `bulk_mutate_inventory_group_stock` | `POST /api/2025-01/inventory-groups/{groupId}/stock/bulk-mutate` | store:inventory:write |
@@ -794,7 +794,7 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `reorder_locations` | `POST /api/2025-01/locations/reorder` | store:locations:write |
 | `get_location_fulfillment_settings` | `GET /api/2025-01/locations/fulfillment-settings` | store:locations:read |
 | `update_location_fulfillment_settings` | `PUT /api/2025-01/locations/fulfillment-settings` | store:locations:write |
-| `list_location_fulfillment_providerss` | `GET /api/2025-01/locations/fulfillment-providers` | store:locations:read |
+| `list_location_fulfillment_providers` | `GET /api/2025-01/locations/fulfillment-providers` | store:locations:read |
 | `candidates_location_fulfillment_providers` | `GET /api/2025-01/locations/fulfillment-providers/candidates` | store:locations:read |
 | `set_location_fulfillment_providers` | `PUT /api/2025-01/locations/{id}/fulfillment-provider` | store:locations:write |
 | `clear_location_fulfillment_providers` | `DELETE /api/2025-01/locations/{id}/fulfillment-provider` | store:locations:write |
@@ -1116,7 +1116,7 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `get_metaobject_theme_samples` | `GET /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:read |
 | `add_metaobject_theme_samples` | `POST /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:write |
 | `bulk_file_usage` | `POST /api/2025-01/files/usage` | store:files:read |
-| `list_file_videoss` | `GET /api/2025-01/files/videos` | store:ai.image_generation:write, store:files:read |
+| `list_file_videos` | `GET /api/2025-01/files/videos` | store:ai.image_generation:write, store:files:read |
 
 ## Customer emails
 
@@ -1356,12 +1356,12 @@ Verification tags prove ownership of the store's domains to services such as sea
 
 ## Deleted products, bulk metafield values and other tools
 
-`list_product_deleteds` and `list_variant_deleteds` list recently deleted products and variants so an integration can remove them on its side.
+`list_deleted_products` and `list_deleted_variants` list recently deleted products and variants so an integration can remove them on its side.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
-| `list_product_deleteds` | `GET /api/2025-01/products/deleted` | store:products:read |
-| `list_variant_deleteds` | `GET /api/2025-01/variants/deleted` | store:products:read |
+| `list_deleted_products` | `GET /api/2025-01/products/deleted` | store:products:read |
+| `list_deleted_variants` | `GET /api/2025-01/variants/deleted` | store:products:read |
 | `bulk_set_product_metafield` | `PUT /api/2025-01/products/metafields` | store:products:write |
 | `bulk_set_product_variant_metafield` | `PUT /api/2025-01/products/variants/metafields` | store:products:write |
 | `delete_review_photo` | `DELETE /api/2025-01/reviews/{id}/images/{imageId}` | store:reviews:write |
@@ -1373,7 +1373,7 @@ Verification tags prove ownership of the store's domains to services such as sea
 | `update_general_settings` | `PUT /api/2025-01/settings/general` | store:settings.general:write |
 | `list_content_checks` | `GET /api/2025-01/content-checks` | store:settings.general:read |
 | `recheck_content_check` | `POST /api/2025-01/content-checks/{id}/recheck` | store:settings.general:write |
-| `list_integrationss` | `GET /api/2025-01/integrations` | store:settings.integrations:read |
+| `list_integrations` | `GET /api/2025-01/integrations` | store:settings.integrations:read |
 
 ## Inbox
 
@@ -1406,7 +1406,7 @@ Plan and publish posts to the store's Instagram account and Facebook Page (`inst
 | --- | --- | --- |
 | `get_social_posts_limits` | `GET /api/2025-01/social-posts/limits` | store:content_studio:read |
 | `channels_social_posts` | `GET /api/2025-01/social-posts/channels` | store:content_studio:read |
-| `list_social_postss` | `GET /api/2025-01/social-posts` | store:content_studio:read |
+| `list_social_posts` | `GET /api/2025-01/social-posts` | store:content_studio:read |
 | `get_social_posts` | `GET /api/2025-01/social-posts/{id}` | store:content_studio:read |
 | `validate_social_posts` | `POST /api/2025-01/social-posts/validate` | store:content_studio:read |
 | `create_social_posts` | `POST /api/2025-01/social-posts` | store:content_studio:write |
@@ -1415,7 +1415,7 @@ Plan and publish posts to the store's Instagram account and Facebook Page (`inst
 | `cancel_social_posts` | `POST /api/2025-01/social-posts/{id}/cancel` | store:content_studio:write |
 | `delete_social_posts` | `DELETE /api/2025-01/social-posts/{id}` | store:content_studio:write |
 | `bulk_cancel_social_posts` | `POST /api/2025-01/social-posts/bulk-cancel` | store:content_studio:write |
-| `bulk_delete_social_postss` | `POST /api/2025-01/social-posts/bulk-delete` | store:content_studio:write |
+| `bulk_delete_social_posts` | `POST /api/2025-01/social-posts/bulk-delete` | store:content_studio:write |
 
 ## Support cases
 

@@ -1452,7 +1452,7 @@
       },
       "type": "object"
     },
-    "name": "list_product_deleteds",
+    "name": "list_deleted_products",
     "scopes": [
       "store:products:read"
     ]
@@ -1480,7 +1480,7 @@
       },
       "type": "object"
     },
-    "name": "list_variant_deleteds",
+    "name": "list_deleted_variants",
     "scopes": [
       "store:products:read"
     ]
@@ -5212,6 +5212,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -5882,6 +5885,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "filter": {
@@ -6914,6 +6920,10 @@
         },
         "status": {
           "description": "`published` or `draft`.",
+          "enum": [
+            "published",
+            "draft"
+          ],
           "type": "string"
         }
       },
@@ -6938,6 +6948,11 @@
       "properties": {
         "action": {
           "description": "One of `delete`, `publish`, `unpublish`.",
+          "enum": [
+            "delete",
+            "publish",
+            "unpublish"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -8468,6 +8483,14 @@
       "properties": {
         "action": {
           "description": "One of `delete`, `update_status`, `assign_categories`, `remove_categories`, `assign_tags`, `remove_tags`.",
+          "enum": [
+            "delete",
+            "update_status",
+            "assign_categories",
+            "remove_categories",
+            "assign_tags",
+            "remove_tags"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -9312,6 +9335,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -9880,6 +9906,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -10461,6 +10490,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "filter": {
@@ -10957,6 +10989,10 @@
       "properties": {
         "action": {
           "description": "One of `update_status`, `delete`.",
+          "enum": [
+            "update_status",
+            "delete"
+          ],
           "type": "string"
         },
         "filter": {
@@ -11699,6 +11735,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -12255,6 +12294,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -13066,6 +13108,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -13913,6 +13958,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -14710,6 +14758,11 @@
         },
         "save_as": {
           "description": "`copy` (default): save the result as a new file and keep the original. `replace`: put the result in place of the original's image (same file ID and URL, everywhere it is used); the replaced image is kept as an earlier version you can restore (`GET /files/{id}/versions`). Check `GET /files/{id}/usage` first to show where it is used.",
+          "enum": [
+            "copy",
+            "replace",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -14717,6 +14770,13 @@
         },
         "save_to": {
           "description": "The library the result lands in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the file's own library. Another library needs that library's write scope too; the result is always a new file there (`save_as` `replace` is refused) and fires that library's create webhook.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15232,6 +15292,19 @@
       "properties": {
         "aspect_ratio": {
           "description": "Defaults to `3:2`. Transparent images accept only 21:9, 16:9, 3:2, 4:3, 5:4, 1:1, 4:5, 3:4, 2:3, 9:16.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15249,6 +15322,11 @@
         },
         "mode": {
           "description": "`gemini` (default, JPEG) or `transparent` (PNG with a transparent background).",
+          "enum": [
+            "gemini",
+            "transparent",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15263,6 +15341,11 @@
         },
         "quality": {
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
+          "enum": [
+            "standard",
+            "hd",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15291,6 +15374,19 @@
       "properties": {
         "aspect_ratio": {
           "description": "Defaults to `3:2`. Transparent images accept only 21:9, 16:9, 3:2, 4:3, 5:4, 1:1, 4:5, 3:4, 2:3, 9:16.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15318,6 +15414,11 @@
         },
         "mode": {
           "description": "`gemini` (default, JPEG) or `transparent` (PNG with a transparent background).",
+          "enum": [
+            "gemini",
+            "transparent",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15329,6 +15430,11 @@
         },
         "quality": {
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
+          "enum": [
+            "standard",
+            "hd",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15377,6 +15483,11 @@
         },
         "mode": {
           "description": "`gemini` (default, JPEG) or `transparent` (PNG with a transparent background).",
+          "enum": [
+            "gemini",
+            "transparent",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15391,6 +15502,11 @@
         },
         "quality": {
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
+          "enum": [
+            "standard",
+            "hd",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15398,6 +15514,11 @@
         },
         "save_as": {
           "description": "`copy` (default): save the result as a new file and keep the original. `replace`: put the result in place of the original's image (same file ID and URL, everywhere it is used); the replaced image is kept as an earlier version you can restore (`GET /files/{id}/versions`). Check `GET /files/{id}/usage` first to show where it is used.",
+          "enum": [
+            "copy",
+            "replace",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15405,6 +15526,13 @@
         },
         "save_to": {
           "description": "The library the result lands in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the file's own library. Another library needs that library's write scope too; the result is always a new file there (`save_as` `replace` is refused) and fires that library's create webhook.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15461,6 +15589,11 @@
         },
         "mode": {
           "description": "`gemini` (default, JPEG) or `transparent` (PNG with a transparent background).",
+          "enum": [
+            "gemini",
+            "transparent",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15475,6 +15608,11 @@
         },
         "quality": {
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
+          "enum": [
+            "standard",
+            "hd",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15482,6 +15620,11 @@
         },
         "save_as": {
           "description": "`copy` (default): save the result as a new file and keep the original. `replace`: put the result in place of the original's image (same file ID and URL, everywhere it is used); the replaced image is kept as an earlier version you can restore (`GET /files/{id}/versions`). Check `GET /files/{id}/usage` first to show where it is used.",
+          "enum": [
+            "copy",
+            "replace",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15489,6 +15632,13 @@
         },
         "save_to": {
           "description": "The library the result lands in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the file's own library. Another library needs that library's write scope too; the result is always a new file there (`save_as` `replace` is refused) and fires that library's create webhook.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15537,6 +15687,11 @@
         },
         "quality": {
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
+          "enum": [
+            "standard",
+            "hd",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15544,6 +15699,11 @@
         },
         "save_as": {
           "description": "`copy` (default): save the result as a new file and keep the original. `replace`: put the result in place of the original's image (same file ID and URL, everywhere it is used); the replaced image is kept as an earlier version you can restore (`GET /files/{id}/versions`). Check `GET /files/{id}/usage` first to show where it is used.",
+          "enum": [
+            "copy",
+            "replace",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15551,6 +15711,13 @@
         },
         "save_to": {
           "description": "The library the result lands in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the file's own library. Another library needs that library's write scope too; the result is always a new file there (`save_as` `replace` is refused) and fires that library's create webhook.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15607,6 +15774,11 @@
         },
         "quality": {
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
+          "enum": [
+            "standard",
+            "hd",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15614,6 +15786,11 @@
         },
         "save_as": {
           "description": "`copy` (default): save the result as a new file and keep the original. `replace`: put the result in place of the original's image (same file ID and URL, everywhere it is used); the replaced image is kept as an earlier version you can restore (`GET /files/{id}/versions`). Check `GET /files/{id}/usage` first to show where it is used.",
+          "enum": [
+            "copy",
+            "replace",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15621,6 +15798,13 @@
         },
         "save_to": {
           "description": "The library the result lands in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the file's own library. Another library needs that library's write scope too; the result is always a new file there (`save_as` `replace` is refused) and fires that library's create webhook.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15654,10 +15838,30 @@
       "properties": {
         "aspect_ratio": {
           "description": "The shape of the frame.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16"
+          ],
           "type": "string"
         },
         "direction": {
           "description": "A quick placement: `down` keeps the photo at the top and extends the bottom, `up` the opposite, `left` and `right` likewise, `center` (default) extends every side. Cannot be sent with `zoom`, `offset_x` or `offset_y`.",
+          "enum": [
+            "down",
+            "up",
+            "left",
+            "right",
+            "center",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15694,6 +15898,11 @@
         },
         "quality": {
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
+          "enum": [
+            "standard",
+            "hd",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15701,6 +15910,11 @@
         },
         "save_as": {
           "description": "`copy` (default): save the result as a new file and keep the original. `replace`: put the result in place of the original's image (same file ID and URL, everywhere it is used); the replaced image is kept as an earlier version you can restore (`GET /files/{id}/versions`). Check `GET /files/{id}/usage` first to show where it is used.",
+          "enum": [
+            "copy",
+            "replace",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15708,6 +15922,13 @@
         },
         "save_to": {
           "description": "The library the result lands in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the file's own library. Another library needs that library's write scope too; the result is always a new file there (`save_as` `replace` is refused) and fires that library's create webhook.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15747,10 +15968,30 @@
       "properties": {
         "aspect_ratio": {
           "description": "The shape of the frame.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16"
+          ],
           "type": "string"
         },
         "direction": {
           "description": "A quick placement: `down` keeps the photo at the top and extends the bottom, `up` the opposite, `left` and `right` likewise, `center` (default) extends every side. Cannot be sent with `zoom`, `offset_x` or `offset_y`.",
+          "enum": [
+            "down",
+            "up",
+            "left",
+            "right",
+            "center",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15797,6 +16038,11 @@
         },
         "quality": {
           "description": "`standard` (default, about 1 megapixel) or `hd` (about 4 megapixels). HD costs more.",
+          "enum": [
+            "standard",
+            "hd",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15804,6 +16050,11 @@
         },
         "save_as": {
           "description": "`copy` (default): save the result as a new file and keep the original. `replace`: put the result in place of the original's image (same file ID and URL, everywhere it is used); the replaced image is kept as an earlier version you can restore (`GET /files/{id}/versions`). Check `GET /files/{id}/usage` first to show where it is used.",
+          "enum": [
+            "copy",
+            "replace",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15811,6 +16062,13 @@
         },
         "save_to": {
           "description": "The library the result lands in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the file's own library. Another library needs that library's write scope too; the result is always a new file there (`save_as` `replace` is refused) and fires that library's create webhook.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -16056,6 +16314,9 @@
       "properties": {
         "action": {
           "description": "`crop`.",
+          "enum": [
+            "crop"
+          ],
           "type": "string"
         },
         "crops": {
@@ -16090,6 +16351,13 @@
         },
         "save_to": {
           "description": "The library the crops land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -16120,6 +16388,9 @@
       "properties": {
         "action": {
           "description": "`crop`.",
+          "enum": [
+            "crop"
+          ],
           "type": "string"
         },
         "crops": {
@@ -16147,6 +16418,13 @@
         },
         "save_to": {
           "description": "The library the crops land in: `upload` (Media), `site_asset` (Site Assets), `ad_asset` (Ad assets) or `content_asset` (Content Studio). Defaults to the selection's own library. Another library needs that library's write scope too.",
+          "enum": [
+            "upload",
+            "site_asset",
+            "ad_asset",
+            "content_asset",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -16254,6 +16532,11 @@
       "properties": {
         "aspect_ratio": {
           "description": "Defaults to `16:9`.",
+          "enum": [
+            "16:9",
+            "9:16",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -16285,6 +16568,11 @@
         },
         "resolution": {
           "description": "Video quality. Defaults to `720p`; `1080p` costs more per second.",
+          "enum": [
+            "720p",
+            "1080p",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -16320,6 +16608,11 @@
       "properties": {
         "aspect_ratio": {
           "description": "Defaults to `16:9`.",
+          "enum": [
+            "16:9",
+            "9:16",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -16358,6 +16651,11 @@
         },
         "resolution": {
           "description": "Video quality. Defaults to `720p`; `1080p` costs more per second.",
+          "enum": [
+            "720p",
+            "1080p",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -16416,7 +16714,7 @@
       ],
       "type": "object"
     },
-    "name": "list_file_videoss",
+    "name": "list_file_videos",
     "scopes": [
       "store:ai.image_generation:write",
       "store:files:read"
@@ -18574,6 +18872,22 @@
         },
         "status": {
           "description": "The new status.",
+          "enum": [
+            "pending",
+            "in_transit",
+            "out_for_delivery",
+            "delivery_failed",
+            "delivered",
+            "return_in_progress",
+            "returned",
+            "lost",
+            "damaged",
+            "destroyed",
+            "failed",
+            "cancelled",
+            "ready_for_pickup",
+            "picked_up"
+          ],
           "type": "string"
         }
       },
@@ -21678,6 +21992,15 @@
       "properties": {
         "action": {
           "description": "One of `enable`, `disable`, `add_tag`, `remove_tag`, `add_to_group`, `remove_from_group`, `delete`.",
+          "enum": [
+            "enable",
+            "disable",
+            "add_tag",
+            "remove_tag",
+            "add_to_group",
+            "remove_from_group",
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -21873,6 +22196,10 @@
         },
         "status": {
           "description": "`active` or `disabled`.",
+          "enum": [
+            "active",
+            "disabled"
+          ],
           "type": "string"
         }
       },
@@ -21982,6 +22309,10 @@
         },
         "address_type": {
           "description": "`shipping` or `billing`.",
+          "enum": [
+            "shipping",
+            "billing"
+          ],
           "type": "string"
         },
         "city": {
@@ -22106,6 +22437,11 @@
         },
         "address_type": {
           "description": "`shipping` or `billing`.",
+          "enum": [
+            "shipping",
+            "billing",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -23066,6 +23402,10 @@
         },
         "request_type": {
           "description": "`export` for a copy of their data, `deletion` for deleting their account and data.",
+          "enum": [
+            "export",
+            "deletion"
+          ],
           "type": "string"
         }
       },
@@ -24393,7 +24733,7 @@
       },
       "type": "object"
     },
-    "name": "list_social_postss",
+    "name": "list_social_posts",
     "scopes": [
       "store:content_studio:read"
     ]
@@ -24482,6 +24822,11 @@
       "properties": {
         "action": {
           "description": "`draft`, `schedule` or `publish_now`.",
+          "enum": [
+            "draft",
+            "schedule",
+            "publish_now"
+          ],
           "type": "string"
         },
         "caption": {
@@ -24537,6 +24882,11 @@
       "properties": {
         "action": {
           "description": "`draft`, `schedule` or `publish_now`.",
+          "enum": [
+            "draft",
+            "schedule",
+            "publish_now"
+          ],
           "type": "string"
         },
         "caption": {
@@ -24712,7 +25062,7 @@
       ],
       "type": "object"
     },
-    "name": "bulk_delete_social_postss",
+    "name": "bulk_delete_social_posts",
     "scopes": [
       "store:content_studio:write"
     ]
@@ -34854,14 +35204,14 @@
           "type": "string"
         },
         "domain": {
-          "description": "The domain to look up; required for discover.",
+          "description": "The domain to look up; required for discover, not used by apply.",
           "type": [
             "string",
             "null"
           ]
         },
         "domain_id": {
-          "description": "The added domain to set up; required for apply.",
+          "description": "The added domain to set up, instead of `domain`; required for apply.",
           "type": [
             "string",
             "null"
@@ -36237,12 +36587,31 @@
     "api_key": "verification_codes.request",
     "api_method": "POST",
     "api_path": "/api/2025-01/verification-codes",
-    "description": "Email the merchant a verification code for one dangerous action on one target. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/verification-codes. Only the connected store is accessible. Tringify emails a verification code to the token's member: the person who created the admin token, or the merchant who approved the MCP connection. It is the same code Store Admin sends before a dangerous change, with the same expiry, attempts and binding: it works once, only for the action and target it was requested for. Ask the merchant for the code and send it as otp_code to the endpoint that names this action. Each endpoint that takes otp_code names the exact action, target_type and target_id to request. The response says where the code went (`sent_to`, masked), when it expires (`expires_at`) and when another code can be requested for the same action and target (`resend_available_at`), both RFC 3339 in the store's timezone with its offset. It never contains the code. Requesting again replaces the earlier code for that action and target. The checks the change itself makes before anything else (for example DOMAIN_ASSIGNED_TO_STOREFRONT for remove_domain) run here too and return the same errors (listed below), so no code is sent for a change that would be refused. The request needs the scope of the endpoint the code is for, and the member needs the Store Admin permission for that change. Requests are limited per member and per store; a limited request returns the wait. Tokens and connected tools get the code by email only: passkey confirmation is for Store Admin. Every request is recorded in the store's activity log. Actions: `add_email_address` (target_type `email_identity`, needs write_email_settings); `add_email_domain` (target_type `email_identity`, needs write_email_settings); `clear_primary_domain` (target_type `storefront`, needs write_domains); `delete_email_address` (target_type `email_address`, needs write_email_settings); `delete_email_domain` (target_type `email_domain`, needs write_email_settings); `dns_bulk_delete` (target_type `dns_zone`, needs write_domains); `dns_delete` (target_type `dns_zone`, needs write_domains); `dns_import` (target_type `dns_zone`, needs write_domains); `dns_manage` (target_type `domain`, needs write_domains); `dns_save` (target_type `dns_zone`, needs write_domains); `email_mail_from` (target_type `email_identity`, needs write_email_settings); `email_reply_to` (target_type `email_identity`, needs write_email_settings); `remove_domain` (target_type `domain`, needs write_domains); `restart_email_domain` (target_type `email_domain`, needs write_email_settings); `set_default_email_address` (target_type `email_address`, needs write_email_settings); `set_primary_domain` (target_type `domain`, needs write_domains); `unassign_domain` (target_type `domain`, needs write_domains). Call it only when the merchant has approved the change, right before the tool that takes otp_code. Then tell the merchant a code was emailed to sent_to and ask them to give it to you; never guess, reuse or invent a code. Do not request again before resend_available_at.",
+    "description": "Email the merchant a verification code for one dangerous action on one target. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/verification-codes. Only the connected store is accessible. Tringify emails a code to the token's member: the person who created the admin token, or the merchant who approved the MCP connection. Ask them for it and send it as otp_code to the endpoint that names this action. The change's own first checks run here too and return the same errors, so no code is sent for a change that would be refused (for example DOMAIN_ASSIGNED_TO_STOREFRONT for remove_domain). `expires_at` and `resend_available_at` are RFC 3339 in the store's timezone. Actions: target_type `dns_zone`: `dns_bulk_delete`, `dns_delete`, `dns_import`, `dns_save`; target_type `domain`: `dns_manage`, `remove_domain`, `set_primary_domain`, `unassign_domain`; target_type `email_address`: `delete_email_address`, `set_default_email_address`; target_type `email_domain`: `delete_email_domain`, `restart_email_domain`; target_type `email_identity`: `add_email_address`, `add_email_domain`, `email_mail_from`, `email_reply_to`; target_type `storefront`: `clear_primary_domain`. Email actions need write_email_settings, the others write_domains. Call it only when the merchant has approved the change, right before the tool that takes otp_code. Then tell the merchant a code was emailed to sent_to and ask them to give it to you; never guess, reuse or invent a code. Do not request again before resend_available_at.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "action": {
           "description": "The dangerous action the code is for, exactly as the endpoint that consumes it names it.",
+          "enum": [
+            "add_email_address",
+            "add_email_domain",
+            "clear_primary_domain",
+            "delete_email_address",
+            "delete_email_domain",
+            "dns_bulk_delete",
+            "dns_delete",
+            "dns_import",
+            "dns_manage",
+            "dns_save",
+            "email_mail_from",
+            "email_reply_to",
+            "remove_domain",
+            "restart_email_domain",
+            "set_default_email_address",
+            "set_primary_domain",
+            "unassign_domain"
+          ],
           "type": "string"
         },
         "target_id": {
@@ -36251,6 +36620,14 @@
         },
         "target_type": {
           "description": "The target type the endpoint names for this action.",
+          "enum": [
+            "dns_zone",
+            "domain",
+            "email_address",
+            "email_domain",
+            "email_identity",
+            "storefront"
+          ],
           "type": "string"
         }
       },
@@ -36278,7 +36655,7 @@
       "properties": {},
       "type": "object"
     },
-    "name": "list_integrationss",
+    "name": "list_integrations",
     "scopes": [
       "store:settings.integrations:read"
     ],
@@ -37559,6 +37936,11 @@
         },
         "consent_category": {
           "description": "Consent the visitor must give before the pixel runs: `analytics`, `advertising` or `personalized_advertising`.",
+          "enum": [
+            "analytics",
+            "advertising",
+            "personalized_advertising"
+          ],
           "type": "string"
         },
         "enabled": {
@@ -37603,6 +37985,11 @@
         },
         "consent_category": {
           "description": "Consent the visitor must give before the pixel runs: `analytics`, `advertising` or `personalized_advertising`.",
+          "enum": [
+            "analytics",
+            "advertising",
+            "personalized_advertising"
+          ],
           "type": "string"
         },
         "enabled": {
@@ -37913,6 +38300,10 @@
         },
         "kind": {
           "description": "`public` (storefront key) or `private` (server key).",
+          "enum": [
+            "public",
+            "private"
+          ],
           "type": "string"
         },
         "name": {
@@ -39529,6 +39920,9 @@
       "properties": {
         "action": {
           "description": "One of `delete`.",
+          "enum": [
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -40271,6 +40665,10 @@
       "properties": {
         "action": {
           "description": "One of `update_status`, `delete`.",
+          "enum": [
+            "update_status",
+            "delete"
+          ],
           "type": "string"
         },
         "confirmation_token": {
@@ -41373,7 +41771,7 @@
           "type": "integer"
         },
         "search": {
-          "description": "Matches SKU exactly or item title as a prefix search.",
+          "description": "Matches any part of the SKU or the item title, in any letter case. One or two characters match the start only.",
           "type": "string"
         },
         "sort_by": {
@@ -41491,7 +41889,7 @@
       },
       "type": "object"
     },
-    "name": "list_inventory_low_stocks",
+    "name": "list_inventory_low_stock",
     "scopes": [
       "store:inventory:read"
     ]
@@ -41579,7 +41977,7 @@
       },
       "type": "object"
     },
-    "name": "list_inventory_commitment_activitys",
+    "name": "list_inventory_commitment_activities",
     "scopes": [
       "store:inventory:read"
     ]
@@ -43056,7 +43454,7 @@
       ],
       "type": "object"
     },
-    "name": "list_inventory_group_commitment_activitys",
+    "name": "list_inventory_group_commitment_activities",
     "scopes": [
       "store:inventory:read"
     ]
@@ -44006,7 +44404,7 @@
       },
       "type": "object"
     },
-    "name": "list_location_fulfillment_providerss",
+    "name": "list_location_fulfillment_providers",
     "scopes": [
       "store:locations:read"
     ]
@@ -44468,6 +44866,32 @@
         },
         "type": {
           "description": "Import type: one of `GET /imports/types`.",
+          "enum": [
+            "products",
+            "product_sales_baselines",
+            "product_price_history",
+            "categories",
+            "attributes",
+            "tags",
+            "vendors",
+            "brands",
+            "customers",
+            "gift_cards",
+            "reviews",
+            "orders",
+            "stock_levels",
+            "inventory_groups",
+            "locations",
+            "menus",
+            "blog_posts",
+            "pages",
+            "metaobjects",
+            "redirects",
+            "checkout_blocks",
+            "storefront_messages",
+            "tax_rates",
+            "translations"
+          ],
           "type": "string"
         }
       },
@@ -44516,6 +44940,32 @@
         },
         "type": {
           "description": "Import type: one of `GET /imports/types`.",
+          "enum": [
+            "products",
+            "product_sales_baselines",
+            "product_price_history",
+            "categories",
+            "attributes",
+            "tags",
+            "vendors",
+            "brands",
+            "customers",
+            "gift_cards",
+            "reviews",
+            "orders",
+            "stock_levels",
+            "inventory_groups",
+            "locations",
+            "menus",
+            "blog_posts",
+            "pages",
+            "metaobjects",
+            "redirects",
+            "checkout_blocks",
+            "storefront_messages",
+            "tax_rates",
+            "translations"
+          ],
           "type": "string"
         }
       },
@@ -44564,6 +45014,32 @@
         },
         "type": {
           "description": "Import type: one of `GET /imports/types`.",
+          "enum": [
+            "products",
+            "product_sales_baselines",
+            "product_price_history",
+            "categories",
+            "attributes",
+            "tags",
+            "vendors",
+            "brands",
+            "customers",
+            "gift_cards",
+            "reviews",
+            "orders",
+            "stock_levels",
+            "inventory_groups",
+            "locations",
+            "menus",
+            "blog_posts",
+            "pages",
+            "metaobjects",
+            "redirects",
+            "checkout_blocks",
+            "storefront_messages",
+            "tax_rates",
+            "translations"
+          ],
           "type": "string"
         }
       },
@@ -44629,6 +45105,32 @@
         },
         "type": {
           "description": "Import type: one of `GET /imports/types`.",
+          "enum": [
+            "products",
+            "product_sales_baselines",
+            "product_price_history",
+            "categories",
+            "attributes",
+            "tags",
+            "vendors",
+            "brands",
+            "customers",
+            "gift_cards",
+            "reviews",
+            "orders",
+            "stock_levels",
+            "inventory_groups",
+            "locations",
+            "menus",
+            "blog_posts",
+            "pages",
+            "metaobjects",
+            "redirects",
+            "checkout_blocks",
+            "storefront_messages",
+            "tax_rates",
+            "translations"
+          ],
           "type": "string"
         }
       },
@@ -45035,6 +45537,37 @@
         },
         "type": {
           "description": "Export type: one of `GET /exports/types`.",
+          "enum": [
+            "products",
+            "categories",
+            "attributes",
+            "tags",
+            "vendors",
+            "brands",
+            "customers",
+            "subscribers",
+            "gift_cards",
+            "reviews",
+            "orders",
+            "stock_levels",
+            "stock_history",
+            "inventory_groups",
+            "locations",
+            "menus",
+            "blog_posts",
+            "pages",
+            "metaobjects",
+            "redirects",
+            "product_sales_baselines",
+            "product_price_history",
+            "checkout_blocks",
+            "storefront_messages",
+            "tax_rates",
+            "tax_rate_reference",
+            "tax_zones",
+            "tax_classes",
+            "translations"
+          ],
           "type": "string"
         }
       },
