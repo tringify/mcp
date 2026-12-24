@@ -20665,7 +20665,8 @@
             "self_ship",
             "pickup",
             "return_label",
-            "returnless"
+            "returnless",
+            "in_store"
           ],
           "type": "string"
         },
@@ -20786,7 +20787,7 @@
           ]
         },
         "shipping_mode": {
-          "description": "self_ship, returnless, pickup or return_label. Omitted, pickup when the fulfillment app that delivered the items arranges pickups and the return rules allow them, else return_label on the same terms, else self_ship. pickup or return_label that is not offered is refused.",
+          "description": "self_ship, returnless, pickup or return_label; for a pickup order, in_store (the customer hands the items over at the store, the default) or returnless. Omitted on a delivery order, pickup when the fulfillment app that delivered the items arranges pickups and the return rules allow them, else return_label on the same terms, else self_ship. pickup or return_label that is not offered is refused.",
           "type": [
             "string",
             "null"
@@ -20852,7 +20853,7 @@
           ]
         },
         "shipping_mode": {
-          "description": "self_ship, returnless, pickup or return_label. Omitted, pickup when the fulfillment app that delivered the items arranges pickups and the return rules allow them, else return_label on the same terms, else self_ship. pickup or return_label that is not offered is refused.",
+          "description": "self_ship, returnless, pickup or return_label; for a pickup order, in_store (the customer hands the items over at the store, the default) or returnless. Omitted on a delivery order, pickup when the fulfillment app that delivered the items arranges pickups and the return rules allow them, else return_label on the same terms, else self_ship. pickup or return_label that is not offered is refused.",
           "type": [
             "string",
             "null"
