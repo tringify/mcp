@@ -18746,7 +18746,7 @@
     "api_key": "orders.settings.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/orders/settings",
-    "description": "Change the store's order settings. Changes only the fields sent; `null` turns off `auto_archive_cancelled_days`, `auto_archive_refunded_days` and `unpaid_auto_cancel_hours`. Numbering changes apply to the next order: existing order numbers never change, and a change that would repeat an existing number is refused. The ranges and allowed values are in Get order settings limits. Returns the settings. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/orders/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Change the store's order settings. Changes only the fields sent; `null` turns off `auto_archive_cancelled_days`, `auto_archive_refunded_days` and `unpaid_auto_cancel_hours`. Numbering changes apply to the next order: existing order numbers never change, and a change that would repeat an existing number is refused. The ranges and allowed values are in Get order settings limits. Only Store Admin API tokens can change them. Returns the settings. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/orders/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
