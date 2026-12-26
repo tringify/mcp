@@ -1,5 +1,13 @@
 # Changelog
 
+## Alt text with your own AI, and AI media tools removed (27 December 2026)
+
+- `list_files` takes `alt`: `missing` lists only images without alt text.
+- `view_images` returns up to 10 images as pictures your assistant can look at.
+- `set_files_alt_text` saves up to 200 alt texts in one call and answers for each file.
+- Removed AI image and video generation, AI edits, background removal, reframe and generated alt text: `generate_image`, `estimate_image_generation`, `edit_image`, `estimate_image_edit`, `remove_background`, `estimate_background_removal`, `reframe_image`, `estimate_image_reframe`, `get_image_subject`, `generate_video`, `estimate_video_generation`, `get_video_generation`, `list_file_videos`, `create_alt_text_job`, `estimate_alt_text_job`, `get_alt_text_job` and `cancel_alt_text_job`. The `store:ai.image_generation:write` permission is gone.
+- Removed the Ad assets library (`library: "ad_assets"`).
+
 ## Clearer tool names and allowed values (25 December 2026)
 
 - Ten tools have corrected names. Reconnect to load them:

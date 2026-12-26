@@ -328,42 +328,28 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `set_vendor_translation` | `PUT /api/2025-01/vendors/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
 | `get_vendor_translations` | `GET /api/2025-01/vendors/translations/{locale}` | store:products:read, store:settings.languages:read |
 | `set_vendor_translations` | `PUT /api/2025-01/vendors/translations` | store:products:write, store:settings.languages:write |
-| `get_file_limits` | `GET /api/2025-01/files/limits` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `get_storage_quota` | `GET /api/2025-01/files/quota` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `list_files` | `GET /api/2025-01/files` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `create_file_uploads` | `POST /api/2025-01/files/upload-intents` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `finalize_file_uploads` | `POST /api/2025-01/files/upload-intents/finalize` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `get_file_upload_status` | `POST /api/2025-01/files/upload-intents/status` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `create_file_remote_uploads` | `POST /api/2025-01/files/remote-uploads` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `get_file` | `GET /api/2025-01/files/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `request_file_preview` | `POST /api/2025-01/files/{id}/preview` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `update_file` | `PUT /api/2025-01/files/{id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `delete_file` | `DELETE /api/2025-01/files/{id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `estimate_image_generation` | `POST /api/2025-01/files/generate/estimate` | store:ai.image_generation:write |
-| `generate_image` | `POST /api/2025-01/files/generate` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `estimate_image_edit` | `POST /api/2025-01/files/{id}/edit/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `edit_image` | `POST /api/2025-01/files/{id}/edit` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `estimate_background_removal` | `POST /api/2025-01/files/{id}/remove-background/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `remove_background` | `POST /api/2025-01/files/{id}/remove-background` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `estimate_image_reframe` | `POST /api/2025-01/files/{id}/reframe/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `reframe_image` | `POST /api/2025-01/files/{id}/reframe` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `get_image_subject` | `GET /api/2025-01/files/{id}/subject` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `crop_image` | `POST /api/2025-01/files/{id}/crop` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `get_file_usage` | `GET /api/2025-01/files/{id}/usage` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `list_file_versions` | `GET /api/2025-01/files/{id}/versions` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `restore_file_version` | `POST /api/2025-01/files/{id}/versions/{version_id}/restore` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `delete_file_version` | `DELETE /api/2025-01/files/{id}/versions/{version_id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `estimate_alt_text_job` | `GET /api/2025-01/files/alt-text-jobs/estimate` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `create_alt_text_job` | `POST /api/2025-01/files/alt-text-jobs` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `get_alt_text_job` | `GET /api/2025-01/files/alt-text-jobs/{id}` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `cancel_alt_text_job` | `POST /api/2025-01/files/alt-text-jobs/{id}/cancel` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `estimate_image_job` | `POST /api/2025-01/files/image-jobs/estimate` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `create_image_job` | `POST /api/2025-01/files/image-jobs` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `get_image_job` | `GET /api/2025-01/files/image-jobs/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `cancel_image_job` | `POST /api/2025-01/files/image-jobs/{id}/cancel` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `estimate_video_generation` | `POST /api/2025-01/files/videos/estimate` | store:ai.image_generation:write |
-| `generate_video` | `POST /api/2025-01/files/videos` | store:ai.image_generation:write, and store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `get_video_generation` | `GET /api/2025-01/files/videos/{id}` | store:ai.image_generation:write, and store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
+| `get_file_limits` | `GET /api/2025-01/files/limits` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `get_storage_quota` | `GET /api/2025-01/files/quota` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `list_files` | `GET /api/2025-01/files` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `create_file_uploads` | `POST /api/2025-01/files/upload-intents` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `finalize_file_uploads` | `POST /api/2025-01/files/upload-intents/finalize` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `get_file_upload_status` | `POST /api/2025-01/files/upload-intents/status` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `create_file_remote_uploads` | `POST /api/2025-01/files/remote-uploads` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `get_file` | `GET /api/2025-01/files/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `view_images` | `MCP only` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio) |
+| `request_file_preview` | `POST /api/2025-01/files/{id}/preview` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `update_file` | `PUT /api/2025-01/files/{id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `set_files_alt_text` | `POST /api/2025-01/files/alt-text` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio) |
+| `delete_file` | `DELETE /api/2025-01/files/{id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `crop_image` | `POST /api/2025-01/files/{id}/crop` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `get_file_usage` | `GET /api/2025-01/files/{id}/usage` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `list_file_versions` | `GET /api/2025-01/files/{id}/versions` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `restore_file_version` | `POST /api/2025-01/files/{id}/versions/{version_id}/restore` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `delete_file_version` | `DELETE /api/2025-01/files/{id}/versions/{version_id}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `estimate_image_job` | `POST /api/2025-01/files/image-jobs/estimate` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `create_image_job` | `POST /api/2025-01/files/image-jobs` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `get_image_job` | `GET /api/2025-01/files/image-jobs/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `cancel_image_job` | `POST /api/2025-01/files/image-jobs/{id}/cancel` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
 | `list_order_statuses` | `GET /api/2025-01/orders/statuses` | store:orders:read |
 | `get_order` | `GET /api/2025-01/orders/{id}` | store:orders:read |
 | `list_order_edits` | `GET /api/2025-01/orders/{id}/edits` | store:orders:read |
@@ -652,10 +638,6 @@ The store owner's reviews of the partner organizations that worked on the store.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
-| `list_partner_reviews` | `GET /api/2025-01/partner-reviews` | store:reviews:read |
-| `create_partner_review` | `POST /api/2025-01/partner-reviews` | store:reviews:write |
-| `update_partner_review` | `PUT /api/2025-01/partner-reviews/{id}` | store:reviews:write |
-| `delete_partner_review` | `DELETE /api/2025-01/partner-reviews/{id}` | store:reviews:write |
 
 ## Customers, customer tags and customer groups
 
@@ -795,9 +777,6 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `get_location_fulfillment_settings` | `GET /api/2025-01/locations/fulfillment-settings` | store:locations:read |
 | `update_location_fulfillment_settings` | `PUT /api/2025-01/locations/fulfillment-settings` | store:locations:write |
 | `list_location_fulfillment_providers` | `GET /api/2025-01/locations/fulfillment-providers` | store:locations:read |
-| `candidates_location_fulfillment_providers` | `GET /api/2025-01/locations/fulfillment-providers/candidates` | store:locations:read |
-| `set_location_fulfillment_providers` | `PUT /api/2025-01/locations/{id}/fulfillment-provider` | store:locations:write |
-| `clear_location_fulfillment_providers` | `DELETE /api/2025-01/locations/{id}/fulfillment-provider` | store:locations:write |
 | `get_package_profile_limits` | `GET /api/2025-01/locations/package-profiles/limits` | store:locations:read |
 | `list_package_profiles` | `GET /api/2025-01/locations/package-profiles` | store:locations:read |
 | `create_package_profile` | `POST /api/2025-01/locations/package-profiles` | store:locations:write |
@@ -888,8 +867,6 @@ Storefront tools read each storefront with its `go_live` verdict and `cache` sta
 | `update_storefront_page_seo_country` | `PUT /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:write |
 | `delete_storefront_page_seo_country` | `DELETE /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:write |
 | `update_storefront_password` | `PUT /api/2025-01/storefronts/{storefrontId}/password` | store:online_store.storefronts:write |
-| `get_storefront_selling_mode` | `GET /api/2025-01/storefronts/{storefrontId}/selling-mode` | store:online_store.storefronts:read |
-| `update_storefront_selling_mode` | `PUT /api/2025-01/storefronts/{storefrontId}/selling-mode` | store:online_store.storefronts:write |
 | `get_storefront_app_links` | `GET /api/2025-01/storefronts/{storefrontId}/app-links` | store:online_store.storefronts:read |
 | `update_storefront_app_links` | `PUT /api/2025-01/storefronts/{storefrontId}/app-links` | store:online_store.storefronts:write |
 | `get_storefront_languages` | `GET /api/2025-01/storefronts/{storefrontId}/languages` | store:online_store.storefronts:read |
@@ -1105,10 +1082,10 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `get_vendor_bulk_operation` | `GET /api/2025-01/vendors/bulk-operations/{operationId}` | store:products:write |
 | `cancel_vendor_bulk_operation` | `POST /api/2025-01/vendors/bulk-operations/{operationId}/cancel` | store:products:write |
 | `acknowledge_vendor_bulk_operation` | `POST /api/2025-01/vendors/bulk-operations/{operationId}/acknowledge` | store:products:write |
-| `bulk_info_file` | `POST /api/2025-01/files/bulk-info` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `get_file_translation` | `GET /api/2025-01/files/{id}/translations/{locale}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets), store:marketing:read (Ad assets) or store:content_studio:read (Content Studio library) |
-| `set_file_translation` | `PUT /api/2025-01/files/{id}/translations/{locale}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
-| `bulk_delete_files` | `POST /api/2025-01/files/bulk-delete` | store:files:write (Media), store:online_store.site_assets:write (Site Assets), store:marketing:write (Ad assets) or store:content_studio:write (Content Studio library) |
+| `bulk_info_file` | `POST /api/2025-01/files/bulk-info` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `get_file_translation` | `GET /api/2025-01/files/{id}/translations/{locale}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
+| `set_file_translation` | `PUT /api/2025-01/files/{id}/translations/{locale}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
+| `bulk_delete_files` | `POST /api/2025-01/files/bulk-delete` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
 | `health_market_duty_country_rule` | `GET /api/2025-01/markets/duty-health` | store:markets:read, store:products:read |
 | `list_orderable_countries` | `GET /api/2025-01/markets/orderable-countries` | store:markets:read, store:orders:write |
 | `bulk_update_page_status` | `POST /api/2025-01/pages/bulk-update-status` | store:pages:write |
@@ -1116,7 +1093,6 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `get_metaobject_theme_samples` | `GET /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:read |
 | `add_metaobject_theme_samples` | `POST /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:write |
 | `bulk_file_usage` | `POST /api/2025-01/files/usage` | store:files:read |
-| `list_file_videos` | `GET /api/2025-01/files/videos` | store:ai.image_generation:write, store:files:read |
 
 ## Customer emails
 
@@ -1243,15 +1219,11 @@ The block list stops chosen shoppers from checking out or limits them to online 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
 | `get_checkout_protection_limits` | `GET /api/2025-01/checkout-protection/limits` | store:orders:read |
-| `list_checkout_blocks` | `GET /api/2025-01/checkout-protection/blocks` | store:orders:read |
 | `block_shopper` | `POST /api/2025-01/checkout-protection/blocks` | store:orders:write |
-| `update_checkout_block` | `PUT /api/2025-01/checkout-protection/blocks/{blockId}` | store:orders:write |
 | `unblock_shopper` | `DELETE /api/2025-01/checkout-protection/blocks/{blockId}` | store:orders:write |
 | `bulk_block_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk` | store:orders:write |
 | `bulk_unblock_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk-delete` | store:orders:write |
 | `bulk_update_blocked_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk-update` | store:orders:write |
-| `get_checkout_block_job` | `GET /api/2025-01/checkout-protection/jobs/{jobId}` | store:orders:read |
-| `cancel_checkout_block_job` | `POST /api/2025-01/checkout-protection/jobs/{jobId}/cancel` | store:orders:write |
 | `get_checkout_protection_settings` | `GET /api/2025-01/checkout-protection/settings` | store:orders:read |
 | `update_checkout_protection_settings` | `PUT /api/2025-01/checkout-protection/settings` | store:orders:write |
 | `list_order_rules` | `GET /api/2025-01/markets/{marketId}/order-rules` | store:markets:read |

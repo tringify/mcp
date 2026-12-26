@@ -22,8 +22,13 @@ HEADER = "| Tool | Store API operation | Required access |\n| --- | --- | --- |\
 ROW = re.compile(r"^\| `([^`]+)` \| `[^`]*` \| (.*) \|$")
 
 
+def operation(tool):
+    # A tool of the connector alone has no Store API operation.
+    return "%s %s" % (tool["api_method"], tool["api_path"]) if tool.get("api_method") else "MCP only"
+
+
 def row(tool):
-    return "| `%s` | `%s %s` | %s |" % (tool["name"], tool["api_method"], tool["api_path"], ", ".join(tool["scopes"]))
+    return "| `%s` | `%s` | %s |" % (tool["name"], operation(tool), ", ".join(tool["scopes"]))
 
 
 def main():
@@ -50,7 +55,7 @@ def main():
             continue
         seen.add(name)
         tool = by_name[name]
-        new = "| `%s` | `%s %s` | %s |" % (name, tool["api_method"], tool["api_path"], m.group(2))
+        new = "| `%s` | `%s` | %s |" % (name, operation(tool), m.group(2))
         updated += new != line
         out.append(new)
     added = [t["name"] for t in tools if t["name"] not in seen]
