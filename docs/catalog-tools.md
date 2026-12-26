@@ -1258,29 +1258,6 @@ The block list stops chosen shoppers from checking out or limits them to online 
 | `get_cart_reminder` | `GET /api/2025-01/cart-insights/reminders/{reminderId}` | store:orders:read |
 | `cancel_cart_reminder` | `POST /api/2025-01/cart-insights/reminders/{reminderId}/cancel` | store:orders:write |
 
-## Returned shipments and delivery issues
-
-A returned shipment (RTO) is a shipment that came back to the store undelivered. Each one waits for a decision: `refund_rto`, `reship_rto`, `close_rto_undelivered` (cash on delivery orders) or `close_rto`; `customer_choice_rtos` records the customer's own choice. `get_rto_report` summarises returned shipments, and the settings hold the Delivery portal options. A failed delivery attempt opens a delivery issue on the order, read with `list_order_delivery_issues` (or the whole store with `list_delivery_issues`) and answered with `answer_order_delivery_issues`. A customer is only offered what the shipment's courier takes (the issue's `actions`, declared by its fulfillment app); an issue whose courier takes nothing is `handle_with_courier`, and the merchant handles it with the courier. An answer is a request: `forwarding` says whether the courier accepted or rejected it.
-
-| Tool | Store API operation | Required access |
-| --- | --- | --- |
-| `get_delivery_issue_settings` | `GET /api/2025-01/delivery-issues/settings` | store:orders:read |
-| `update_delivery_issue_settings` | `PUT /api/2025-01/delivery-issues/settings` | store:orders:write |
-| `get_returned_shipment_settings` | `GET /api/2025-01/returned-shipments/settings` | store:orders:read |
-| `update_returned_shipment_settings` | `PUT /api/2025-01/returned-shipments/settings` | store:orders:write |
-| `list_rtos` | `GET /api/2025-01/rtos` | store:orders:read |
-| `get_rto` | `GET /api/2025-01/rtos/{id}` | store:orders:read |
-| `get_rto_report` | `GET /api/2025-01/rtos/report` | store:orders:read |
-| `refund_rto` | `POST /api/2025-01/rtos/{id}/refund` | store:orders:write |
-| `reship_rto` | `POST /api/2025-01/rtos/{id}/reship` | store:orders:write |
-| `close_rto_undelivered` | `POST /api/2025-01/rtos/{id}/close-undelivered` | store:orders:write |
-| `close_rto` | `POST /api/2025-01/rtos/{id}/close` | store:orders:write |
-| `customer_choice_rtos` | `POST /api/2025-01/rtos/{id}/customer-choice` | store:orders:write |
-| `list_order_delivery_issues` | `GET /api/2025-01/orders/{id}/delivery-issues` | store:orders:read |
-| `answer_order_delivery_issues` | `POST /api/2025-01/orders/{id}/delivery-issues/{issueId}/answer` | store:orders:write |
-| `resolve_order_delivery_issues` | `POST /api/2025-01/orders/{id}/delivery-issues/{issueId}/resolve` | store:orders:write |
-| `list_delivery_issues` | `GET /api/2025-01/delivery-issues` | store:orders:read |
-
 ## Returns and exchanges
 
 A return is a customer's request to send back items of a delivered order, for a refund or an exchange. The store's rules (`get_return_settings`, `update_return_settings`) decide whether customers can ask on the Returns portal, within how many days, whether a request waits for approval, and how the return can come back. A return comes back by `self_ship` (the customer sends it to the store's return address), `returnless` (the customer keeps it), or, when the fulfillment app that delivered the order arranges it and the store allows it, `pickup` (a courier collects it) or `return_label` (the customer uses a prepaid label). A return's `available_shipping_modes` lists what it can use. For `pickup` and `return_label` the app books the return once it is approved: `booking_status` is `requested`, `booked` (with the carrier, tracking, and for a label `return_label_url`, `return_qr_url` and `label_expires_at`) or `failed` (with `booking_error`), after which `retry_return_booking` asks the app again or `switch_return_to_self_ship` lets the customer send it themselves. The courier's progress moves the return to in transit and received; `receive_return` then records the inspection and what is restocked, and `close_return` refunds it or ships the exchange. `events` is the return's timeline.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Returned shipments and delivery issues removed (27 December 2026)
+
+- Removed `get_returned_shipment_settings`, `update_returned_shipment_settings`, `get_delivery_issue_settings`, `update_delivery_issue_settings`, `list_rtos`, `get_rto`, `get_rto_report`, `refund_rto`, `reship_rto`, `close_rto_undelivered`, `close_rto`, `customer_choice_rtos`, `list_order_delivery_issues`, `answer_order_delivery_issues`, `resolve_order_delivery_issues` and `list_delivery_issues`.
+- Every page of `get_customer_group_membership_snapshot` carries the `revision` the read started at. Customers can join or leave while you read: finish the pages, then apply `list_customer_group_membership_changes` after that revision. The error `CUSTOMER_GROUP_MEMBERSHIP_RESTART_REQUIRED` is gone.
+- `create_webhook_endpoint` and `update_webhook_endpoint` need at least one event; endpoints no longer receive Customer Group membership.
+
 ## Store pickup and price on request removed (27 December 2026)
 
 - Locations have no pickup settings: `offers_pickup`, `pickup_ready_in`, `pickup_instructions`, `pickup_hours` and `pickup_stocked_only` are gone from `list_locations`, `create_location` and `update_location`. A location's translations hold its name.
