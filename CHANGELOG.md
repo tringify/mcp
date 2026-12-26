@@ -1,5 +1,16 @@
 # Changelog
 
+## Store pickup and price on request removed (27 December 2026)
+
+- Locations have no pickup settings: `offers_pickup`, `pickup_ready_in`, `pickup_instructions`, `pickup_hours` and `pickup_stocked_only` are gone from `list_locations`, `create_location` and `update_location`. A location's translations hold its name.
+- Orders are always delivered: `create_order` no longer takes `pickup_location_id`, `list_orders` no longer filters by `delivery_method` or `pickup_location_id`, and orders carry no `pickup_location`.
+- `update_fulfillment_status` no longer takes `ready_for_pickup`, `picked_up`, `pickup_code` or `collected_without_code_reason`.
+- Order settings have no `pay_at_pickup` or `pickup_code_required`, and the payment method `pay_at_pickup` is gone.
+- The Ready for Pickup and Picked Up customer emails and texts are gone.
+- Returns no longer use `shipping_mode` `in_store`. A courier collecting a return (`pickup`) works as before.
+- Products have no `price_on_request`, and storefronts no selling mode: `get_storefront_selling_mode` and `update_storefront_selling_mode` are gone.
+- The tool list names 25 tools it had left out, among them order statuses, blocked shoppers, customer notifications, message channels, test phones and Tringify Intelligence.
+
 ## Alt text with your own AI, and AI media tools removed (27 December 2026)
 
 - `list_files` takes `alt`: `missing` lists only images without alt text.

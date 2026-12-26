@@ -351,6 +351,11 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_image_job` | `GET /api/2025-01/files/image-jobs/{id}` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
 | `cancel_image_job` | `POST /api/2025-01/files/image-jobs/{id}/cancel` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
 | `list_order_statuses` | `GET /api/2025-01/orders/statuses` | store:orders:read |
+| `get_order_status_limits` | `GET /api/2025-01/orders/statuses/limits` | store:orders:read |
+| `create_order_status` | `POST /api/2025-01/orders/statuses` | store:orders:write |
+| `update_order_status` | `PUT /api/2025-01/orders/statuses/{id}` | store:orders:write |
+| `reorder_order_statuses` | `POST /api/2025-01/orders/statuses/reorder` | store:orders:write |
+| `delete_order_status` | `DELETE /api/2025-01/orders/statuses/{id}` | store:orders:write |
 | `get_order` | `GET /api/2025-01/orders/{id}` | store:orders:read |
 | `list_order_edits` | `GET /api/2025-01/orders/{id}/edits` | store:orders:read |
 | `get_order_edit_options` | `GET /api/2025-01/orders/{id}/edit-options` | store:orders:read |
@@ -777,6 +782,9 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `get_location_fulfillment_settings` | `GET /api/2025-01/locations/fulfillment-settings` | store:locations:read |
 | `update_location_fulfillment_settings` | `PUT /api/2025-01/locations/fulfillment-settings` | store:locations:write |
 | `list_location_fulfillment_providers` | `GET /api/2025-01/locations/fulfillment-providers` | store:locations:read |
+| `list_fulfillment_provider_apps` | `GET /api/2025-01/locations/fulfillment-providers/candidates` | store:locations:read |
+| `set_location_fulfillment_provider` | `PUT /api/2025-01/locations/{id}/fulfillment-provider` | store:locations:write |
+| `clear_location_fulfillment_provider` | `DELETE /api/2025-01/locations/{id}/fulfillment-provider` | store:locations:write |
 | `get_package_profile_limits` | `GET /api/2025-01/locations/package-profiles/limits` | store:locations:read |
 | `list_package_profiles` | `GET /api/2025-01/locations/package-profiles` | store:locations:read |
 | `create_package_profile` | `POST /api/2025-01/locations/package-profiles` | store:locations:write |
@@ -1096,7 +1104,7 @@ Each tool needs the access of the import or export `type` it works on: read for 
 
 ## Customer emails
 
-Each email type has exactly one email in the store, and your changes to it never reach customers directly: what `update_email` saves is your pending change of the email, returned with `review` (`id`, `status`, `url`, `message`), and customers keep receiving the live email until the merchant publishes your change. `review.url` opens it in Store Admin's Canvas view next to the live email, where the merchant publishes or discards it; give the merchant that link when the change is ready. Saving again replaces your pending change, and `get_email` reads it. Start with `list_email_types` (without `type` it lists every type briefly; `type`, one key or several, returns those types in full): each type's `data_schema` lists the only values its code may read (`{{ order.number }}`), and `sample_variants` the sample data a preview or test can use (`full`, `cod`, `pickup`, `many_items` and others). `list_emails` lists every email with its subject and whether it is on; `get_email` returns one with its `code`.
+Each email type has exactly one email in the store, and your changes to it never reach customers directly: what `update_email` saves is your pending change of the email, returned with `review` (`id`, `status`, `url`, `message`), and customers keep receiving the live email until the merchant publishes your change. `review.url` opens it in Store Admin's Canvas view next to the live email, where the merchant publishes or discards it; give the merchant that link when the change is ready. Saving again replaces your pending change, and `get_email` reads it. Start with `list_email_types` (without `type` it lists every type briefly; `type`, one key or several, returns those types in full): each type's `data_schema` lists the only values its code may read (`{{ order.number }}`), and `sample_variants` the sample data a preview or test can use (`full`, `cod`, `many_items` and others). `list_emails` lists every email with its subject and whether it is on; `get_email` returns one with its `code`.
 
 An email's code is the whole email, Vascula HTML written like a web page: `{{ value | filter }}`, `{% if %}…{% endif %}`, and `| default: "…"` for a value that may be empty. It reads its type's `data_schema` and `brand` (the store's logo, accent colour and typography), and `{% render 'header' %}`, `{% render 'items' %}`, `{% render 'order_details' %}`, `{% render 'tax_details' %}`, `{% render 'shipment' %}`, `{% render 'button', label: '…', url: … %}`, `{% render 'footer' %}` and the other parts `get_email_design` lists add the library's pieces. Nothing is added to the code for you. A promotional email must print `{{ email.unsubscribe_url }}`; the newsletter confirmation must print `{{ newsletter.confirmation_url }}`. Before saving, render with `preview_email` and fix every issue of severity `error` (a save with one is refused with `MARKETING_TEMPLATE_INVALID` and its `issues`), and `send_test_email` (which tests your pending change when you send no code) always goes to the connected merchant's own address, never to a customer. To return an email to the platform's default, save its starter's code from `list_email_starters`. `set_email_enabled` turns the toggleable emails on or off. `update_email_brand` changes the logo, its width and the accent colour of every email. Emails are translated text by text: `get_email_translation` returns every text's `key` (`subject`, `preview_text`, `text.<fingerprint>`), original, translation, `status` and the `variables` a translation must keep; `set_email_translation` saves `values` by key.
 
@@ -1126,6 +1134,13 @@ SMS and WhatsApp templates are one row per message type and channel: list them w
 | --- | --- | --- |
 | `list_message_template_types` | `GET /api/2025-01/message-templates/types` | store:customer_messages:read |
 | `list_message_templates` | `GET /api/2025-01/message-templates` | store:customer_messages:read |
+| `list_customer_notifications` | `GET /api/2025-01/customer-notifications` | store:orders:read, store:customer_messages:read |
+| `update_customer_notification` | `PUT /api/2025-01/customer-notifications/{event}` | store:orders:write, store:customer_messages:write |
+| `list_test_phones` | `GET /api/2025-01/customer-notifications/test-phones` | store:customer_messages:read |
+| `add_test_phone` | `POST /api/2025-01/customer-notifications/test-phones` | store:customer_messages:write |
+| `remove_test_phone` | `DELETE /api/2025-01/customer-notifications/test-phones/{phone}` | store:customer_messages:write |
+| `list_message_channels` | `GET /api/2025-01/message-channels` | store:customer_messages:read |
+| `update_message_channel` | `PUT /api/2025-01/message-channels/{type}` | store:customer_messages:write |
 | `get_message_template` | `GET /api/2025-01/message-templates/{type}` | store:customer_messages:read |
 | `update_message_template` | `PUT /api/2025-01/message-templates/{type}` | store:customer_messages:write |
 | `reset_message_template` | `POST /api/2025-01/message-templates/{type}/reset` | store:customer_messages:write |
@@ -1180,6 +1195,8 @@ Fake Pay is a simulator and moves no real money. Use `get_order` and the ordinar
 | `get_order_settings` | `GET /api/2025-01/orders/settings` | store:orders:read |
 | `get_order_settings_limits` | `GET /api/2025-01/orders/settings/limits` | store:orders:read |
 | `update_order_settings` | `PUT /api/2025-01/orders/settings` | store:orders:write |
+| `list_order_payment_apps` | `GET /api/2025-01/orders/settings/payment-apps` | store:orders:read |
+| `preview_order_automation` | `POST /api/2025-01/orders/settings/automation-preview` | store:orders:read |
 | `list_order_notes` | `GET /api/2025-01/orders/{orderId}/notes` | store:orders:read |
 | `add_order_note` | `POST /api/2025-01/orders/{orderId}/notes` | store:orders:write |
 | `update_order_note` | `PATCH /api/2025-01/orders/{orderId}/notes/{noteId}` | store:orders:write |
@@ -1220,9 +1237,13 @@ The block list stops chosen shoppers from checking out or limits them to online 
 | --- | --- | --- |
 | `get_checkout_protection_limits` | `GET /api/2025-01/checkout-protection/limits` | store:orders:read |
 | `block_shopper` | `POST /api/2025-01/checkout-protection/blocks` | store:orders:write |
+| `list_blocked_shoppers` | `GET /api/2025-01/checkout-protection/blocks` | store:orders:read |
 | `unblock_shopper` | `DELETE /api/2025-01/checkout-protection/blocks/{blockId}` | store:orders:write |
+| `update_blocked_shopper` | `PUT /api/2025-01/checkout-protection/blocks/{blockId}` | store:orders:write |
 | `bulk_block_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk` | store:orders:write |
 | `bulk_unblock_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk-delete` | store:orders:write |
+| `get_blocked_shoppers_job` | `GET /api/2025-01/checkout-protection/jobs/{jobId}` | store:orders:read |
+| `cancel_blocked_shoppers_job` | `POST /api/2025-01/checkout-protection/jobs/{jobId}/cancel` | store:orders:write |
 | `bulk_update_blocked_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk-update` | store:orders:write |
 | `get_checkout_protection_settings` | `GET /api/2025-01/checkout-protection/settings` | store:orders:read |
 | `update_checkout_protection_settings` | `PUT /api/2025-01/checkout-protection/settings` | store:orders:write |
@@ -1230,6 +1251,7 @@ The block list stops chosen shoppers from checking out or limits them to online 
 | `create_order_rule` | `POST /api/2025-01/markets/{marketId}/order-rules` | store:markets:write |
 | `update_order_rule` | `PUT /api/2025-01/markets/{marketId}/order-rules/{ruleId}` | store:markets:write |
 | `delete_order_rule` | `DELETE /api/2025-01/markets/{marketId}/order-rules/{ruleId}` | store:markets:write |
+| `reorder_order_rules` | `POST /api/2025-01/markets/{marketId}/order-rules/reorder` | store:markets:write |
 | `preview_order_rule` | `POST /api/2025-01/markets/{marketId}/order-rules/preview` | store:markets:read |
 | `get_open_carts` | `GET /api/2025-01/cart-insights` | store:orders:read |
 | `remind_expiring_carts` | `POST /api/2025-01/cart-insights/reminders` | store:orders:write |
@@ -1343,6 +1365,9 @@ Verification tags prove ownership of the store's domains to services such as sea
 | `get_general_settings_limits` | `GET /api/2025-01/settings/general/limits` | store:settings.general:read |
 | `get_general_settings` | `GET /api/2025-01/settings/general` | store:settings.general:read |
 | `update_general_settings` | `PUT /api/2025-01/settings/general` | store:settings.general:write |
+| `get_intelligence` | `GET /api/2025-01/intelligence` | store:settings.general:read |
+| `update_intelligence` | `PUT /api/2025-01/intelligence` | store:settings.general:write |
+| `list_intelligence_history` | `GET /api/2025-01/intelligence/history` | store:settings.general:read |
 | `list_content_checks` | `GET /api/2025-01/content-checks` | store:settings.general:read |
 | `recheck_content_check` | `POST /api/2025-01/content-checks/{id}/recheck` | store:settings.general:write |
 | `list_integrations` | `GET /api/2025-01/integrations` | store:settings.integrations:read |
