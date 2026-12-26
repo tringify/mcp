@@ -1258,9 +1258,9 @@ The block list stops chosen shoppers from checking out or limits them to online 
 | `get_cart_reminder` | `GET /api/2025-01/cart-insights/reminders/{reminderId}` | store:orders:read |
 | `cancel_cart_reminder` | `POST /api/2025-01/cart-insights/reminders/{reminderId}/cancel` | store:orders:write |
 
-## Returns and exchanges
+## Returns
 
-A return is a customer's request to send back items of a delivered order, for a refund or an exchange. The store's rules (`get_return_settings`, `update_return_settings`) decide whether customers can ask on the Returns portal, within how many days, whether a request waits for approval, and how the return can come back. A return comes back by `self_ship` (the customer sends it to the store's return address), `returnless` (the customer keeps it), or, when the fulfillment app that delivered the order arranges it and the store allows it, `pickup` (a courier collects it) or `return_label` (the customer uses a prepaid label). A return's `available_shipping_modes` lists what it can use. For `pickup` and `return_label` the app books the return once it is approved: `booking_status` is `requested`, `booked` (with the carrier, tracking, and for a label `return_label_url`, `return_qr_url` and `label_expires_at`) or `failed` (with `booking_error`), after which `retry_return_booking` asks the app again or `switch_return_to_self_ship` lets the customer send it themselves. The courier's progress moves the return to in transit and received; `receive_return` then records the inspection and what is restocked, and `close_return` refunds it or ships the exchange. `events` is the return's timeline.
+A return is a customer's request to send back items of a delivered order, for a refund. The store's rules (`get_return_settings`, `update_return_settings`) decide whether customers can ask on the Returns portal, within how many days, whether a request waits for approval, and how the return can come back. A return comes back by `self_ship` (the customer sends it to the store's return address), `returnless` (the customer keeps it), or, when the fulfillment app that delivered the order arranges it and the store allows it, `pickup` (a courier collects it) or `return_label` (the customer uses a prepaid label). A return's `available_shipping_modes` lists what it can use. For `pickup` and `return_label` the app books the return once it is approved: `booking_status` is `requested`, `booked` (with the carrier, tracking, and for a label `return_label_url`, `return_qr_url` and `label_expires_at`) or `failed` (with `booking_error`), after which `retry_return_booking` asks the app again or `switch_return_to_self_ship` lets the customer send it themselves. The courier's progress moves the return to in transit and received; `receive_return` then records the inspection and what is restocked, and `close_return` refunds it. `events` is the return's timeline.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
@@ -1278,8 +1278,6 @@ A return is a customer's request to send back items of a delivered order, for a 
 | `close_return` | `POST /api/2025-01/returns/{id}/close` | store:orders:write |
 | `retry_return_booking` | `POST /api/2025-01/returns/{id}/retry-booking` | store:orders:write |
 | `switch_return_to_self_ship` | `POST /api/2025-01/returns/{id}/switch-to-self-ship` | store:orders:write |
-| `get_exchanges_settings` | `GET /api/2025-01/exchanges/settings` | store:orders:read |
-| `update_exchanges_settings` | `PUT /api/2025-01/exchanges/settings` | store:orders:write |
 
 ## Customer settings, tags on customers and merging
 

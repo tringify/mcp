@@ -1,5 +1,13 @@
 # Changelog
 
+## Exchanges removed; returns are for a refund (27 December 2026)
+
+- Removed `get_exchanges_settings` and `update_exchanges_settings`.
+- `create_order_return` no longer takes `kind` or an exchange line's `exchange_product_id` and `exchange_variant_id`, `list_returns` has no `kind` filter, and `close_return` no longer takes `refund_instead`.
+- `list_orders` filters `returns` by return states only (`return_requested` to `return_closed`, and `return_partial`).
+- `create_order_fulfillment` no longer takes `delivery_issue_actions`.
+- Order and customer rules no longer count returned shipments, exchanges or chargebacks. The number of returns stays.
+
 ## Returned shipments and delivery issues removed (27 December 2026)
 
 - Removed `get_returned_shipment_settings`, `update_returned_shipment_settings`, `get_delivery_issue_settings`, `update_delivery_issue_settings`, `list_rtos`, `get_rto`, `get_rto_report`, `refund_rto`, `reship_rto`, `close_rto_undelivered`, `close_rto`, `customer_choice_rtos`, `list_order_delivery_issues`, `answer_order_delivery_issues`, `resolve_order_delivery_issues` and `list_delivery_issues`.
