@@ -1,5 +1,12 @@
 # Changelog
 
+## One name for each file library (27 December 2026)
+
+- The file tools' `library` is `media`, `site_assets` or `content_studio` (was `content_assets`), and `save_to` takes the same names (was `upload`, `site_asset`, `content_asset`).
+- Files and crop jobs name their `library`, where they had `type` and `file_type`. The Store API uses the same names, and its file list filters by `media_type`.
+- An image's `thumbnail_display_url` is a copy at most 640 pixels wide, and every file's `url` is on the store's own domain.
+- `view_images` shows Content Studio images again.
+
 ## Exchanges removed; returns are for a refund (27 December 2026)
 
 - Removed `get_exchanges_settings` and `update_exchanges_settings`.
