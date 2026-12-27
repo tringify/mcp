@@ -7733,7 +7733,7 @@
     "api_key": "blog_posts.preview",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/posts/{id}/preview",
-    "description": "Get a short-lived storefront preview link for a blog post. Returns `url`, the blog post's storefront address with a signed `blog_preview` parameter that shows it as it is now, published or not. The link works for 2 hours, and anyone who has it can open the preview in that time; share it only with people who may see the unpublished blog post. Send no body, or `{}`. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/{id}/preview. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Get a short-lived storefront preview link for a blog post. Returns `url`, the blog post's storefront address with a signed `content_preview` parameter that shows it as it is now, published or not. The link works for 2 hours, and anyone who has it can open the preview in that time; share it only with people who may see the unpublished blog post. Send no body, or `{}`. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/{id}/preview. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
