@@ -1185,6 +1185,8 @@ Fake Pay is a simulator and moves no real money. Use `get_order` and the ordinar
 | `redirect_order_refunds` | `POST /api/2025-01/orders/{id}/refunds/{refund_id}/redirect` | store:orders:write |
 | `create_order_fulfillment` | `POST /api/2025-01/orders/{id}/fulfillment-orders/{fulfillment_order_id}/fulfillments` | store:orders:write |
 | `update_fulfillment_tracking` | `PUT /api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/tracking` | store:orders:write |
+| `list_fulfillment_orders_locations` | `GET /api/2025-01/orders/{id}/fulfillment-orders/{fulfillment_order_id}/locations` | store:orders:read |
+| `move_fulfillment_orders` | `POST /api/2025-01/orders/{id}/fulfillment-orders/{fulfillment_order_id}/move` | store:orders:write |
 | `update_fulfillment_status` | `PUT /api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/status` | store:orders:write |
 | `record_fulfillment_event` | `POST /api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/events` | store:orders:write |
 | `cancel_order_fulfillment` | `POST /api/2025-01/orders/{id}/fulfillments/{fulfillment_id}/cancel` | store:orders:write |

@@ -1,5 +1,9 @@
 # Changelog
 
+## Ship from another location (29 December 2026)
+
+- New: `list_fulfillment_orders_locations` lists where a fulfillment order can ship from instead, with the stock at each location, and `move_fulfillment_orders` moves it, or some of its items.
+
 ## One list of order rules (28 December 2026)
 
 - Removed `list_market_cod_rules`, `create_market_cod_rule`, `update_market_cod_rule` and `delete_market_cod_rule`, and `show_when` on `update_market_payment_provider`. A market's order rules decide which payment methods checkout offers.
