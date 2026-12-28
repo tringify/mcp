@@ -506,10 +506,6 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_market_cod_zone` | `GET /api/2025-01/markets/{marketId}/cod-zones/{zoneId}` | store:markets:read |
 | `update_market_cod_zone` | `PUT /api/2025-01/markets/{marketId}/cod-zones/{zoneId}` | store:markets:write |
 | `delete_market_cod_zone` | `DELETE /api/2025-01/markets/{marketId}/cod-zones/{zoneId}` | store:markets:write |
-| `list_market_cod_rules` | `GET /api/2025-01/markets/{marketId}/cod-rules` | store:markets:read |
-| `create_market_cod_rule` | `POST /api/2025-01/markets/{marketId}/cod-rules` | store:markets:write |
-| `update_market_cod_rule` | `PUT /api/2025-01/markets/{marketId}/cod-rules/{ruleId}` | store:markets:write |
-| `delete_market_cod_rule` | `DELETE /api/2025-01/markets/{marketId}/cod-rules/{ruleId}` | store:markets:write |
 | `get_market_checkout_settings_limits` | `GET /api/2025-01/markets/{marketId}/checkout-settings/limits` | store:markets:read |
 | `get_market_checkout_settings` | `GET /api/2025-01/markets/{marketId}/checkout-settings` | store:markets:read |
 | `update_market_checkout_settings` | `PUT /api/2025-01/markets/{marketId}/checkout-settings` | store:markets:write |
@@ -1231,7 +1227,7 @@ The cancellation settings decide whether customers can cancel their own orders, 
 
 ## Checkout protection and cart insights
 
-The block list stops chosen shoppers from checking out or limits them to online payment; per-market order rules allow, require online payment for, hold or refuse new orders. A rule has groups of conditions, and one matching group is enough; `preview_order_rule` tries a draft on recent orders. A held order waits for `release_order_hold` or `cancel_order`. Bulk block changes run as jobs: poll `get_checkout_block_job`. Cart insights count the store's open carts and their value; `remind_expiring_carts` messages known shoppers whose carts expire within 24 hours, on channels they agreed to marketing on.
+The block list stops chosen shoppers from checking out or limits them to online payment; per-market order rules leave payment methods out of checkout, and allow, hold or refuse new orders. A rule has groups of conditions, and one matching group is enough; `preview_order_rule` tries a draft on recent orders. A held order waits for `release_order_hold` or `cancel_order`. Bulk block changes run as jobs: poll `get_checkout_block_job`. Cart insights count the store's open carts and their value; `remind_expiring_carts` messages known shoppers whose carts expire within 24 hours, on channels they agreed to marketing on.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |

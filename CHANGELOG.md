@@ -1,5 +1,14 @@
 # Changelog
 
+## One list of order rules (28 December 2026)
+
+- Removed `list_market_cod_rules`, `create_market_cod_rule`, `update_market_cod_rule` and `delete_market_cod_rule`, and `show_when` on `update_market_payment_provider`. A market's order rules decide which payment methods checkout offers.
+- An order rule's action `require_prepaid` is now `hide_methods`, with `hidden_methods`: `cod` or a payment provider's `binding_id`. Later rules are still checked.
+- `order_value` replaces `order_total`: the products after discounts, in the order's own currency. Send `amounts` with one amount for every currency the market sells in.
+- New condition fields `delivery_country`, `product`, `collection` and `customer_tag`, and the operators `not_in_list`, `not_equals` and `not_contains`.
+- `list_order_rules` returns `fields`, `currencies` and `payment_methods`.
+- Deleting a tag, brand, vendor or category no longer removes payment rules: the confirmation's `order_rules` lists the rules with a condition that stops matching.
+
 ## One name for each file library (27 December 2026)
 
 - The file tools' `library` is `media`, `site_assets` or `content_studio` (was `content_assets`), and `save_to` takes the same names (was `upload`, `site_asset`, `content_asset`).
