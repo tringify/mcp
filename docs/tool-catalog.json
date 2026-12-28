@@ -15479,7 +15479,7 @@
     "api_key": "orders.update",
     "api_method": "PATCH",
     "api_path": "/api/2025-01/orders/{id}",
-    "description": "Change whether Tringify messages an order's customer, whether it shows in their account, or a channel order's ship-by date and buyer details. Send only what changes. `notify_customer` and `show_in_customer_account` apply to the store's own orders; a sales channel's order is refused with ORDER_CHANNEL_BUYER_LOCKED. `notify_customer` affects messages from now on: nothing the customer missed is sent, and Order Placed can then be sent with Resend the order confirmation. `ship_by` applies to a sales channel's order, and null clears it. `shipping_address`, `billing_address` and the `customer_` fields give a sales channel's order its buyer's final details, for a channel that shares them only once it confirms the order. They change only while the order is on hold, so set them before you release it; the country stays the same, and the prices, tax and shipping the channel charged are kept. An app changes only orders it created; a store-admin token and a connected AI tool change any order. The order's history records each change and who made it, and `orders/update` fires. Returns the order. Uses the documented Store API fields, validation and permissions for PATCH /api/2025-01/orders/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Change whether Tringify messages an order's customer, whether it shows in their account, or a channel order's ship-by date and buyer details. Send only what changes. `notify_customer` and `show_in_customer_account` apply to the store's own orders; a sales channel's order is refused with ORDER_CHANNEL_BUYER_LOCKED. `notify_customer` affects messages from now on: nothing the customer missed is sent, and Order Placed can then be sent with Resend the order confirmation. `ship_by` applies to a sales channel's order, and null clears it. `shipping_address`, `billing_address` and the `customer_` fields give a sales channel's order its buyer's final details, for a channel that shares them only once it confirms the order. They change only while the order is on hold, so set them before you release it; the country stays the same, and the prices, tax and shipping the channel charged are kept. When a channel tells you to delete a buyer's data, set `erase_buyer_after_days` to 0 on that buyer's orders. An app changes only orders it created; a store-admin token and a connected AI tool change any order. The order's history records each change and who made it, and `orders/update` fires. Returns the order. Uses the documented Store API fields, validation and permissions for PATCH /api/2025-01/orders/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -15515,6 +15515,13 @@
           "description": "The channel buyer's phone. On a test order it, and any phone in the addresses, must be one of the store's test phone numbers (`ORDER_TEST_PHONE_REFUSED`).",
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "erase_buyer_after_days": {
+          "description": "Sales channel orders only, 0 to 365: how many days after the order is delivered or cancelled Tringify erases its buyer's personal data (see Create an order). 0 erases it within an hour of the order being delivered or cancelled, and within a minute when it already was. Nothing happens on an order whose buyer was erased before.",
+          "type": [
+            "integer",
             "null"
           ]
         },
@@ -15797,7 +15804,7 @@
           ]
         },
         "erase_buyer_after_days": {
-          "description": "Sales channel apps only: 1 to 365. Send it when the channel requires stores to delete its buyers' personal data. This many days after the order is delivered or cancelled, or after your app is uninstalled if that comes first, Tringify erases the buyer's name, email, phone, address and notes from it for good. The items, amounts, taxes, country and state stay. `orders/update` then carries `buyer_erased_at`. Omitted, nothing is erased.",
+          "description": "Sales channel apps only: 0 to 365. Send it when the channel requires stores to delete its buyers' personal data. This many days after the order is delivered or cancelled, or after your app is uninstalled if that comes first, Tringify erases the buyer's name, email, phone, address and notes from it for good. The items, amounts, taxes, country and state stay. `orders/update` then carries `buyer_erased_at`. A shipped order whose delivery was never recorded counts as delivered 30 days after it shipped, and an order that never finishes as done after 180 days. Change it later with Update an order. Omitted, nothing is erased.",
           "type": [
             "integer",
             "null"
