@@ -688,7 +688,6 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `list_customer_group_membership_changes` | `GET /api/2025-01/customer-groups/{id}/membership-changes` | store:customers:read |
 | `add_customer_group_members` | `POST /api/2025-01/customer-groups/{id}/members` | store:customers:write |
 | `remove_customer_group_members` | `POST /api/2025-01/customer-groups/{id}/members/remove` | store:customers:write |
-| `impact_customer_group` | `GET /api/2025-01/customer-groups/{id}/impact` | store:customers:read |
 | `create_customer_bulk_operation` | `POST /api/2025-01/customers/bulk-operations` | store:customers:write |
 | `get_customer_bulk_operation` | `GET /api/2025-01/customers/bulk-operations/{operationId}` | store:customers:write |
 | `cancel_customer_bulk_operation` | `POST /api/2025-01/customers/bulk-operations/{operationId}/cancel` | store:customers:write |

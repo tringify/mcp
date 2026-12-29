@@ -24247,30 +24247,6 @@
     ]
   },
   {
-    "api_key": "customer-groups.impact",
-    "api_method": "GET",
-    "api_path": "/api/2025-01/customer-groups/{id}/impact",
-    "description": "Get what deleting a Customer Group removes from storefronts. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/customer-groups/{id}/impact. Only the connected store is accessible.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "description": "Customer Group UUID.",
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "id"
-      ],
-      "type": "object"
-    },
-    "name": "impact_customer_group",
-    "scopes": [
-      "store:customers:read"
-    ]
-  },
-  {
     "api_key": "customer-groups.preview",
     "api_method": "POST",
     "api_path": "/api/2025-01/customer-groups/preview-rules",
