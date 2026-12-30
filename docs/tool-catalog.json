@@ -12536,7 +12536,7 @@
     "api_key": "brands.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/brands/limits",
-    "description": "Fetch brand limits and per-field constraints. Returns the per-field maximum lengths and request caps that apply to brand endpoints. Useful for clients to validate inputs before sending them and to size UIs. `max_per_store` is the store's brand cap: its plan's product allowance, never above 100,000; `count` is the current number of brands. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/brands/limits. Only the connected store is accessible.",
+    "description": "Fetch brand limits and per-field constraints. Returns field limits, request limits and the store’s brand allowance. Compare `count` with `max_per_store` before adding brands. Brands and vendors have separate allowances. The example uses Starter. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/brands/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -13386,7 +13386,7 @@
     "api_key": "vendors.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/vendors/limits",
-    "description": "Fetch vendor field limits and request limits. Returns the per-field maximum lengths and request caps that apply to vendor endpoints. Useful for clients to validate inputs before sending them and to size UIs. `max_per_store` is the store's vendor cap: its plan's product allowance, never above 100,000; `count` is the current number of vendors. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/vendors/limits. Only the connected store is accessible.",
+    "description": "Fetch vendor field limits and request limits. Returns field limits, request limits and the store’s vendor allowance. Compare `count` with `max_per_store` before adding vendors. Brands and vendors have separate allowances. The example uses Starter. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/vendors/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
