@@ -220,7 +220,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `delete_menu_item` | `DELETE /api/2025-01/menus/{menuId}/items/{itemId}` | store:menus:write |
 | `delete_menu` | `DELETE /api/2025-01/menus/{menuId}` | store:menus:write |
 | `create_menu_bulk_operation` | `POST /api/2025-01/menus/bulk-operations` | store:menus:write |
-| `get_menu_bulk_operation` | `GET /api/2025-01/menus/bulk-operations/{operationId}` | store:menus:write |
+| `get_menu_bulk_operation` | `GET /api/2025-01/menus/bulk-operations/{operationId}` | store:menus:read |
 | `cancel_menu_bulk_operation` | `POST /api/2025-01/menus/bulk-operations/{operationId}/cancel` | store:menus:write |
 | `acknowledge_menu_bulk_operation` | `POST /api/2025-01/menus/bulk-operations/{operationId}/acknowledge` | store:menus:write |
 | `get_menu_item_translation` | `GET /api/2025-01/menus/items/{itemId}/translations/{locale}` | store:menus:read, store:settings.languages:read |

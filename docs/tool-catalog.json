@@ -11508,7 +11508,7 @@
           ]
         },
         "link_type": {
-          "description": "Link type: `home`, `shop`, `product`, `category`, `category_list`, `collection`, `collection_list`, `blog_post`, `blog_list`, `vendor`, `vendor_list`, `brand`, `brand_list`, `page`, `policy`, `blog_category`, `wishlist`, `cart`, `account`, `search`, `track_order`, `delivery`, `gift_card`, `label`, `custom_url`, `metaobject` or `metaobject_list`.",
+          "description": "Link type: `home`, `shop`, `product`, `category`, `category_list`, `collection`, `collection_list`, `blog_post`, `blog_list`, `vendor`, `vendor_list`, `brand`, `brand_list`, `page`, `policy`, `blog_category`, `wishlist`, `cart`, `account`, `search`, `track_order`, `gift_card`, `label`, `custom_url`, `metaobject` or `metaobject_list`.",
           "type": "string"
         },
         "link_value": {
@@ -11582,7 +11582,7 @@
           ]
         },
         "link_type": {
-          "description": "New link type: `home`, `shop`, `product`, `category`, `category_list`, `collection`, `collection_list`, `blog_post`, `blog_list`, `vendor`, `vendor_list`, `brand`, `brand_list`, `page`, `policy`, `blog_category`, `wishlist`, `cart`, `account`, `search`, `track_order`, `delivery`, `gift_card`, `label`, `custom_url`, `metaobject` or `metaobject_list`. Switching to a type without a target clears `link_value`.",
+          "description": "New link type: `home`, `shop`, `product`, `category`, `category_list`, `collection`, `collection_list`, `blog_post`, `blog_list`, `vendor`, `vendor_list`, `brand`, `brand_list`, `page`, `policy`, `blog_category`, `wishlist`, `cart`, `account`, `search`, `track_order`, `gift_card`, `label`, `custom_url`, `metaobject` or `metaobject_list`. Switching to a type without a target clears `link_value`.",
           "type": [
             "string",
             "null"
@@ -11774,7 +11774,7 @@
     },
     "name": "get_menu_bulk_operation",
     "scopes": [
-      "store:menus:write"
+      "store:menus:read"
     ]
   },
   {
