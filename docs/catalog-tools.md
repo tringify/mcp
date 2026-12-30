@@ -223,10 +223,10 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_menu_bulk_operation` | `GET /api/2025-01/menus/bulk-operations/{operationId}` | store:menus:read |
 | `cancel_menu_bulk_operation` | `POST /api/2025-01/menus/bulk-operations/{operationId}/cancel` | store:menus:write |
 | `acknowledge_menu_bulk_operation` | `POST /api/2025-01/menus/bulk-operations/{operationId}/acknowledge` | store:menus:write |
-| `get_menu_item_translation` | `GET /api/2025-01/menus/items/{itemId}/translations/{locale}` | store:menus:read, store:settings.languages:read |
-| `set_menu_item_translation` | `PUT /api/2025-01/menus/items/{itemId}/translations/{locale}` | store:menus:write, store:settings.languages:write |
-| `get_menu_item_translations` | `GET /api/2025-01/menus/items/translations/{locale}` | store:menus:read, store:settings.languages:read |
-| `set_menu_item_translations` | `PUT /api/2025-01/menus/items/translations` | store:menus:write, store:settings.languages:write |
+| `get_menu_item_translation` | `GET /api/2025-01/menus/items/{itemId}/translations/{locale}` | store:menus:read |
+| `set_menu_item_translation` | `PUT /api/2025-01/menus/items/{itemId}/translations/{locale}` | store:menus:write |
+| `get_menu_item_translations` | `GET /api/2025-01/menus/items/translations/{locale}` | store:menus:read |
+| `set_menu_item_translations` | `PUT /api/2025-01/menus/items/translations` | store:menus:write |
 | `create_page_bulk_operation` | `POST /api/2025-01/pages/bulk-operations` | store:pages:write |
 | `get_page_bulk_operation` | `GET /api/2025-01/pages/bulk-operations/{operationId}` | store:pages:write |
 | `cancel_page_bulk_operation` | `POST /api/2025-01/pages/bulk-operations/{operationId}/cancel` | store:pages:write |
