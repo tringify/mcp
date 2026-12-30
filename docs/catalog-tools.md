@@ -803,7 +803,7 @@ Every domain returned by `get_domain`, `list_domains`, `create_domain` and `veri
 - `issue`: what is wrong after setup (HTTPS blocked by a CAA record or another Cloudflare account, certificate timed out, DNS records changed, disconnected, primary address handed to another domain), with `title`, `message`, `fix`, `since` and, for a DNS warning, the `deadline`.
 - `actions`: what the domain allows now (check, assign_storefront, unassign, set_primary, clear_primary, set_country, clear_country, manage_dns, remove).
 
-Walk the merchant through a domain like this; the [Connect a domain walkthrough](https://developers.tringify.com/apps/connectors/connect-a-domain) has a full example.
+Follow these steps to connect a domain. See [Domains](https://dev-docs.tringify.com/store-api/2025-01/store/domains) for the domain settings and verification states.
 
 1. **Add.** Call `connect_domain` with `action: discover`. Show each of its `options` (`label`, `description`, and `unavailable_reason` when it doesn't suit the address) and let the merchant choose; `chosen` is the recommendation. Call `create_domain` with the chosen `dns_management`. `DOMAIN_LIMIT_REACHED`, `DOMAIN_INVALID_FORMAT` and `DOMAIN_CLAIM_REQUIRED` (another store's unfinished claim: publish the TXT record its message names, then add again) are refusals to relay as given.
 2. **Set up.** Show `next_action.message` (and `setup.nameservers` or `setup.records`). When the merchant says they made the change, call `verify_domain`; it never fails a domain while DNS is still updating. Tringify keeps checking in the background, so don't loop: look again with `get_domain` after `next_action.after`. If `connect_domain` (`action: apply`) returns `apply_url`, give it to the merchant to open in their browser; never open or fetch it yourself.
@@ -823,7 +823,7 @@ The email settings tools do everything Store Admin › Settings › Email does, 
 - `get_email_domain` / `list_email_domains`: each sending domain with `badge`, `actions`, `setup` (`path` `tringify_dns` or `your_dns`, the five steps, the six `records` with what public DNS shows, `last_checked`, `next_check`, `next_check_at`, `poll_after_ms`), `next_action` and `issue`. The records are on the domain; `get_email_domain_records` was removed.
 - `check_email_domain_removal` / `check_email_sender_removal`: the removal's `confirm` sentence, `impacts`, `verification` and `next_action`.
 
-Walk the merchant through email like this; the [Set up email walkthrough](https://developers.tringify.com/apps/connectors/set-up-email) has a full example.
+Follow these steps to set up email. See [Email settings](https://dev-docs.tringify.com/store-api/2025-01/store/email) for sender and domain settings.
 
 1. **Read.** Call `get_email_overview` and show its badge, steps and `next_action.message`. Then call `next_action.tool` with `next_action.arguments` once the merchant agrees.
 2. **Sending domain.** `list_email_domain_candidates`, then `create_email_domain`. When `setup.path` is `tringify_dns`, Tringify writes all six records itself (3 DKIM CNAME, MX and TXT on `bounce.<domain>`, DMARC TXT): there is nothing for the merchant to add. Otherwise show each record's `label`, `type`, `host`, `value` and `status_text`.

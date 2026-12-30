@@ -10,7 +10,7 @@ Connect your AI assistant (Claude, ChatGPT, Cursor, Codex, or any MCP client sup
 
 Tringify hosts the server. You do not need to clone this repository, run a server, install a Tringify package, or create an API key.
 
-[Connection guide](https://developers.tringify.com/mcp) · [MCP and OAuth reference](https://dev-docs.tringify.com/apps/connectors/oauth) · [Connected tools](https://accounts.tringify.com/manage/connected-tools)
+[Connection guide](https://developers.tringify.com/mcp) · [Build an MCP client](https://dev-docs.tringify.com/apps/connectors/oauth) · [Connected tools](https://accounts.tringify.com/manage/connected-tools)
 
 ## Connect an MCP client
 
@@ -134,7 +134,7 @@ Order editing uses `get_order`, `get_order_edit_options`, `list_order_edit_shipp
 
 `list_order_statuses` (`store:orders:read`) lists the store's order statuses — the four system statuses and the merchant's own — with the `slug` that `create_order` takes as `status_slug`. Each status lists its `triggers`: events such as a shipment sent or delivered, or the order paid, that move an order to it once, changing only the status. Triggers are managed in Store Admin. Each status's `name` is in the request language — Tringify words the system statuses in every language; the store's own statuses show their translation, else their own name (`source_name`). `get_order_status_translation(s)` and `set_order_status_translation(s)` (`store:orders` + `store:settings.languages`) read and write those translations.
 
-The [complete tool inventory](docs/catalog-tools.md) lists the supported operations and their API counterparts. The [reference](https://dev-docs.tringify.com/apps/connectors/oauth) describes accepted fields, pagination, errors, limits, and confirmation. Products, Collections, Categories, Attributes, Tags, Languages, and Currencies cover their documented merchant-authorized API endpoints. App-only purchase requirements remain outside user connections. Brands, Vendors, and Files support the tools shown above; their remaining API endpoints are not implied.
+The [complete tool inventory](docs/catalog-tools.md) lists the supported operations and their API counterparts. Use [Build an MCP client](https://dev-docs.tringify.com/apps/connectors/oauth) for authorization and tool discovery. Read the input schema returned by `tools/list` for each tool. Products, Collections, Categories, Attributes, Tags, Languages, and Currencies cover their documented merchant-authorized API endpoints. App-only purchase requirements remain outside user connections. Brands, Vendors, and Files support the tools shown above; their remaining API endpoints are not implied.
 
 ## Pages, policies, and blogs
 
@@ -309,7 +309,7 @@ When reporting a problem, include your MCP client name and version, the failing 
 
 ## Reference and updates
 
-- [Tringify MCP and OAuth](https://dev-docs.tringify.com/apps/connectors/oauth)
+- [Build an MCP client](https://dev-docs.tringify.com/apps/connectors/oauth)
 - [Codex MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 - [Changelog](CHANGELOG.md)
 
