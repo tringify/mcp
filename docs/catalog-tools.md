@@ -1135,6 +1135,9 @@ SMS and WhatsApp templates are one row per message type and channel: list them w
 | `list_test_phones` | `GET /api/2025-01/customer-notifications/test-phones` | store:customer_messages:read |
 | `add_test_phone` | `POST /api/2025-01/customer-notifications/test-phones` | store:customer_messages:write |
 | `remove_test_phone` | `DELETE /api/2025-01/customer-notifications/test-phones/{phone}` | store:customer_messages:write |
+| `list_test_emails` | `GET /api/2025-01/customer-notifications/test-emails` | store:customer_messages:read |
+| `add_test_email` | `POST /api/2025-01/customer-notifications/test-emails` | store:customer_messages:write |
+| `remove_test_email` | `DELETE /api/2025-01/customer-notifications/test-emails/{email}` | store:customer_messages:write |
 | `list_message_channels` | `GET /api/2025-01/message-channels` | store:customer_messages:read |
 | `update_message_channel` | `PUT /api/2025-01/message-channels/{type}` | store:customer_messages:write |
 | `get_message_template` | `GET /api/2025-01/message-templates/{type}` | store:customer_messages:read |
