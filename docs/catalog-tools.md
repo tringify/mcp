@@ -1090,6 +1090,7 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `set_file_translation` | `PUT /api/2025-01/files/{id}/translations/{locale}` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
 | `bulk_delete_files` | `POST /api/2025-01/files/bulk-delete` | store:files:write (Media), store:online_store.site_assets:write (Site Assets) or store:content_studio:write (Content Studio library) |
 | `health_market_duty_country_rule` | `GET /api/2025-01/markets/duty-health` | store:markets:read, store:products:read |
+| `list_duty_health_products` | `GET /api/2025-01/markets/duty-health/items` | store:markets:read, store:products:read |
 | `list_orderable_countries` | `GET /api/2025-01/markets/orderable-countries` | store:markets:read, store:orders:write |
 | `bulk_update_page_status` | `POST /api/2025-01/pages/bulk-update-status` | store:pages:write |
 | `preview_metaobject` | `POST /api/2025-01/metaobjects/{metaobjectId}/preview` | store:metaobjects:read |
@@ -1244,6 +1245,7 @@ The block list stops chosen shoppers from checking out or limits them to online 
 | `bulk_update_blocked_shoppers` | `POST /api/2025-01/checkout-protection/blocks/bulk-update` | store:orders:write |
 | `get_checkout_protection_settings` | `GET /api/2025-01/checkout-protection/settings` | store:orders:read |
 | `update_checkout_protection_settings` | `PUT /api/2025-01/checkout-protection/settings` | store:orders:write |
+| `list_photo_websites` | `GET /api/2025-01/checkout-protection/websites` | store:orders:read |
 | `list_order_rules` | `GET /api/2025-01/markets/{marketId}/order-rules` | store:markets:read |
 | `create_order_rule` | `POST /api/2025-01/markets/{marketId}/order-rules` | store:markets:write |
 | `update_order_rule` | `PUT /api/2025-01/markets/{marketId}/order-rules/{ruleId}` | store:markets:write |

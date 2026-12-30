@@ -1,5 +1,10 @@
 # Changelog
 
+## Every product to fix for duties (30 December 2026)
+
+- New: `list_duty_health_products` lists the products behind a duty health count, for one problem and, with `rule_id`, one destination.
+- `health_market_duty_country_rule` returns numbers for `missing_origin`, `missing_hs_code`, `missing_rate` and `missing_weight`, and the same four for the whole catalog in `totals`. It no longer returns example items.
+
 ## Ship from another location (29 December 2026)
 
 - New: `list_fulfillment_orders_locations` lists where a fulfillment order can ship from instead, with the stock at each location, and `move_fulfillment_orders` moves it, or some of its items.
