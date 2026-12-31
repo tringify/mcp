@@ -9,7 +9,7 @@
 ## Filters, sorting and search (31 December 2026)
 
 - Filter label tools follow Products access. Filter sources and rebuild jobs document how to request the next page.
-- Sorting lists the languages available for custom names. Saving requires a revision, at least one sort and an explicit visibility choice for each entry.
+- Sorting lists the languages available for custom names. Both sorting tools use the store’s default language for language names when `locale` is omitted or blank. Saving requires a revision, at least one sort and an explicit visibility choice for each entry.
 - Synonym edits and deletions require the group revision. Bulk deletion uses `groups` with an ID and revision per entry and reports changed groups in `failed`.
 
 ## Every product to fix for duties (30 December 2026)

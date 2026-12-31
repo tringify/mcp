@@ -37578,7 +37578,7 @@
       "additionalProperties": false,
       "properties": {
         "locale": {
-          "description": "Language for the names in the response. Built-in sort names currently use English. Store translations are returned separately in `labels`.",
+          "description": "Language for the names in `label_locales`. Omit `locale` or leave it blank to use the store’s default language. Built-in sort names use English. The response returns all saved translations in `labels`.",
           "type": "string"
         }
       },
@@ -37598,7 +37598,7 @@
       "additionalProperties": false,
       "properties": {
         "locale": {
-          "description": "Language for the names in the response. Built-in sort names currently use English. Store translations are returned separately in `labels`.",
+          "description": "Language for the names in `label_locales`. Omit `locale` or leave it blank to use the store’s default language. Built-in sort names use English. The response returns all saved translations in `labels`.",
           "type": "string"
         },
         "revision": {

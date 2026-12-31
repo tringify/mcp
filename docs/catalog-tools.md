@@ -641,7 +641,9 @@ Filter label tools use Products access. Translating a heading leaves the choices
 
 ## Sorting
 
-`get_storefront_sorts` returns all nine settings together and the languages available for overrides in `label_locales`. Send `update_storefront_sorts` the current revision and a nonempty ordered list. Each sort requires its key and a visible flag. Include all nine to keep existing choices. Missing sorts return to visible defaults at the end. A missing translation uses the store’s default name, then the built-in English name. [Sorting reference](https://dev-docs.tringify.com/store-api/2025-01/products/sorting).
+`get_storefront_sorts` returns all nine settings together and the languages available for overrides in `label_locales`. Both sorting tools accept an optional `locale` for these language names. Omit it or leave it blank to use the store’s default language. The response includes all saved translations in `labels`.
+
+Send `update_storefront_sorts` the current revision and a nonempty ordered list. Each sort requires its key and a visible flag. Include all nine to keep existing choices. Missing sorts return to visible defaults at the end. A missing translation uses the store’s default name, then the built-in English name. [Sorting reference](https://dev-docs.tringify.com/store-api/2025-01/products/sorting).
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
