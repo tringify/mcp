@@ -652,6 +652,10 @@ Send `update_storefront_sorts` the current revision and a nonempty ordered list.
 
 ## Reviews
 
+`list_reviews` returns 20 rows by default. Set `limit` from 1 to 100. Pass `next_cursor` back as `cursor` with the same filters and sorting until `has_more` is false. A capped total can still have more pages. Order IDs and order numbers require Orders read access. Customer IDs and reviewer emails require Customers read access, and product titles require Products read access.
+
+For bulk moderation or deletion, send up to 100 review IDs or one filter. An empty filter selects every review. Confirm the scope with the merchant before a bulk deletion. A later import stays out of the selection even with an older review date. Keep the operation ID and check the result using the same connection. Reuse that ID only when retrying the same operation.
+
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
 | `get_review_limits` | `GET /api/2025-01/reviews/limits` | store:reviews:read |
@@ -1051,7 +1055,15 @@ Gift Cards are bearer cards: anyone with the code can redeem an active card at c
 
 `issue_gift_card` sets delivery recipient details, including `recipient_customer_id`; it does not lock redemption to that customer. `get_gift_card` and `list_gift_cards` return recipient details for delivery and masked codes, not exclusive redemption rights. Balance lookups on the storefront require the code.
 
-Read tools need `store:gift_cards:read`; write tools need `store:gift_cards:write` (write access does not include read). Cards are always shown with a masked code (`code_last4`); the full code is returned only by `issue_gift_card` when it creates a card (or repeats the same issue with the same `idempotency_key` within an hour) and by `reveal_gift_card_code`. Call `reveal_gift_card_code` only when the merchant explicitly asks to see a card's code: every call is recorded in the card's history as `code_revealed` with the connected user as `actor_name`, and in the store's audit log. The code is never in webhooks, history or logs. Naming a customer (`recipient_customer_id` on `issue_gift_card`, `customer_id` on `list_gift_card_languages`) also needs `store:customers:read`.
+Use `store:gift_cards:read` to read cards and `store:gift_cards:write` to issue or change them. Request each permission you need. `list_gift_card_products` also needs `store:products:read`. Creating, editing or deleting Gift Card products requires both `store:products:write` and `store:gift_cards:write`.
+
+Use `per_page` and the product cursors with `list_gift_card_products`. With `list_gift_cards`, start at `page: 1` and follow `total_pages`. Keep the same filters, order and page size. The search matches literal text in the recipient name, email, phone or last four code characters.
+
+`get_gift_card` returns up to 20 recent entries per history section. To continue balance history, call `list_gift_card_history` for that card with `section: "movements"` and pass `movements_next_cursor` as `cursor`. Use the corresponding cursor for `events` or `deliveries`. Follow `next_cursor` within the same section until null. Each request accepts a `limit` from 1 to 50.
+
+Use `get_gift_card_limits` with the card’s `currency_code` to validate amounts. Omit it for the base currency or use `include_currencies: true` to also read `currency_limits` for every enabled currency. A card may still have a balance in a disabled currency. Look up that currency directly. Send only changed fields to `update_gift_card_settings` and check the returned `delivery_options` before offering a method.
+
+Confirm the amount, currency, recipient and delivery choice with the merchant before issuing a card. Reuse the same idempotency key and details if the response was lost. Concurrent retries of that issue return one card. If a currency limit is temporarily unavailable, retry the lookup before entering an amount. Ordinary reads show a masked code (`code_last4`). The full code is returned only by `issue_gift_card` when it creates a card (or repeats the same issue with the same `idempotency_key` within an hour) and by `reveal_gift_card_code`. Call `reveal_gift_card_code` only when the merchant explicitly asks to see a card's code: every call is recorded in the card's history as `code_revealed` with the connected user as `actor_name`, and in the store's audit log. The code is never in webhooks, history or logs. Naming a customer (`recipient_customer_id` on `issue_gift_card`, `customer_id` on `list_gift_card_languages`) also needs `store:customers:read`.
 
 `adjust_gift_card_balance` adds (`direction: "credit"`) or removes (`direction: "debit"`) balance with a required `reason` and `idempotency_key`. Only `active` or `depleted` cards that have not expired can be adjusted (`can_adjust_balance` on every card; otherwise `GIFT_CARD_ADJUSTMENT_UNAVAILABLE`). A debit can't exceed the balance (`GIFT_CARD_ADJUSTMENT_EXCEEDS_BALANCE`), a credit can't take the balance above `balance_max` (`GIFT_CARD_BALANCE_LIMIT_EXCEEDED`), and one adjustment is at most `adjustment_max` from `get_gift_card_limits` (`GIFT_CARD_ADJUSTMENT_LIMIT_EXCEEDED`). Each adjustment is an `adjustment` movement with its `reason` in the card's balance history, a `balance_adjusted` event with `actor_name`, an audit log entry and a `gift_cards/adjust` webhook (an `adjustment` movement with a signed `amount`, `balance_after` and `reason`). Reusing the key with the same details returns the card without a second adjustment.
 

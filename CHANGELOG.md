@@ -1,5 +1,12 @@
 # Changelog
 
+## Reviews and Gift Cards (31 December 2026)
+
+- Review lists accept page sizes from 1 to 100. Follow the cursor even when the count is capped. Order numbers and order IDs require Orders read access. Bulk selections exclude reviews imported after the operation starts, even if the CSV gives them earlier dates.
+- Simultaneous retries of a manual issue with the same details and key return the same card. Retrying a balance change cannot apply it twice. A changed request needs a new key.
+- Gift Card limits support a specific currency or all enabled currencies. Search treats punctuation literally. Card histories have separate cursors and accept page sizes from 1 to 50.
+- The Gift Card guide distinguishes product permissions from issued card permissions and explains how to change checkout acceptance without replacing other settings.
+
 ## Collections and item previews (31 December 2026)
 
 - Collection and rule edits require the current collection revision. Bulk changes require explicit visibility and report the number changed. Deletion confirmations cover the reviewed dependencies and selection.
