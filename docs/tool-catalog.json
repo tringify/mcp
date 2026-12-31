@@ -23,11 +23,11 @@
       "additionalProperties": false,
       "properties": {
         "limit": {
-          "description": "Number of sources, from 1 to source_list_max. Omission uses source_list_default; an oversized limit is rejected.",
+          "description": "Number of sources from 1 to `source_list_max`. Omit to use `source_list_default`. Zero and oversized limits are rejected.",
           "type": "integer"
         },
         "offset": {
-          "description": "Number of matching sources to skip.",
+          "description": "Number of matching sources to skip. Start at 0 and advance by the number of sources returned.",
           "type": "integer"
         },
         "search": {
@@ -1047,7 +1047,7 @@
           ]
         },
         "moderation_mode": {
-          "description": "auto_approve publishes each review that passes the content filters as soon as it is submitted, unless flag_low_ratings holds it for approval; manual keeps every review pending until it is approved; disabled stops new reviews and helpful votes and hides existing reviews and their ratings from the storefront without deleting anything; they return when reviews are switched back on, and review requests that fall due meanwhile are skipped. Default auto_approve.",
+          "description": "In `auto_approve` mode, eligible reviews publish after moderation and content checks. Guest settings, low ratings or a content check can hold a review. A test order invitation never bypasses approval. Use `manual` to keep new reviews pending. Use `disabled` to stop submissions and helpful votes, hide existing reviews and ratings, and skip review requests due while disabled. Default: `auto_approve`.",
           "type": [
             "string",
             "null"
@@ -4865,7 +4865,7 @@
     "api_key": "collections.rules.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/{id}/rules",
-    "description": "List rules for a collection. Returns automatic matching rules for this collection. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/rules. Only the connected store is accessible.",
+    "description": "List rules for a collection. Returns all rules for the collection in one response, up to 50. Use the separate matched-product endpoints to page through products. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/rules. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -13415,7 +13415,7 @@
           "type": "string"
         },
         "limit": {
-          "description": "Page size.",
+          "description": "Page size from 1 to 100. Omit for 50.",
           "type": "integer"
         },
         "search": {
@@ -13447,7 +13447,7 @@
       "additionalProperties": false,
       "properties": {
         "limit": {
-          "description": "Suggestion count.",
+          "description": "Suggestion count from 1 to 50. Omit for 10.",
           "type": "integer"
         },
         "page": {
@@ -23709,7 +23709,7 @@
     "api_key": "gift-cards.products.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/gift-cards/products",
-    "description": "Find catalog products that issue Gift Cards after payment. Uses the product cursor pagination, search and sorting contract. These are products, not issued codes or balances. Read/edit a product using `/products/{id}`. Product detail includes `is_gift_card` and `gift_card_policy` (`can_edit_value`, `can_delete`, and a localized `reason` when locked). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/gift-cards/products. Only the connected store is accessible.",
+    "description": "Find catalog products that issue Gift Cards after payment. Send `limit` for the page size. The response reports it as `per_page`. Use the next or previous product cursor with the same filters, page size and sort. Omit the cursor to restart. These are products, not issued codes or balances. Read/edit a product using `/products/{id}`. Product detail includes `is_gift_card` and `gift_card_policy` (`can_edit_value`, `can_delete`, and a localized `reason` when locked). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/gift-cards/products. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -24208,7 +24208,7 @@
     "api_key": "gift-cards.issue",
     "api_method": "POST",
     "api_path": "/api/2025-01/gift-cards",
-    "description": "Issue a Gift Card manually. Issuance creates stored-value liability, never sales revenue. Gift Cards are bearer cards: anyone with the code can redeem an active card at checkout when Gift Cards are enabled. Checkout does not check whether the shopper matches the recipient email or linked customer. Recipient details control delivery; they do not restrict who can redeem the card. Anyone with the code can use it. Keep the code and the View your gift card link safe. If a code is leaked, disable the card to pause redemption or cancel it to permanently revoke its remaining balance. The complete bearer code is returned when this request creates the card. Send `Idempotency-Key`: repeating the same request with the same details within an hour returns the card and its code again, so a lost response doesn't lose the code; after that, a repeat returns the card without its code. Reusing the key with different details returns `GIFT_CARD_IDEMPOTENCY_CONFLICT`. Webhook payloads never contain the code. `locale` sets the language the card is delivered in; omitted, it is the `default_locale` of List Gift Card languages for the card's `recipient_customer_id` (the store's default language without one). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/gift-cards. Only the connected store is accessible. The response holds the new card's full code: give it only to the merchant and don't repeat it later in the conversation. Reuse the same idempotency_key only to repeat the same issue after an uncertain response; never retry with a new key automatically.",
+    "description": "Issue a Gift Card manually. Issuance creates stored-value liability, never sales revenue. Gift Cards are bearer cards: anyone with the code can redeem an active card at checkout when Gift Cards are enabled. Checkout does not check whether the shopper matches the recipient email or linked customer. Recipient details control delivery; they do not restrict who can redeem the card. Anyone with the code can use it. Keep the code and the View your gift card link safe. If a code is leaked, disable the card to pause redemption or cancel it to permanently revoke its remaining balance. The complete bearer code is returned when this request creates the card. Send `Idempotency-Key`. Within an hour, a retry with identical details returns the same card and code. Once the card is cancelled or the hour has passed, the same retry returns the card without the code. Reusing the key with different details returns `GIFT_CARD_IDEMPOTENCY_CONFLICT`. Webhook payloads never contain the code. `locale` sets the language the card is delivered in; omitted, it is the `default_locale` of List Gift Card languages for the card's `recipient_customer_id` (the store's default language without one). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/gift-cards. Only the connected store is accessible. The response holds the new card's full code: give it only to the merchant and don't repeat it later in the conversation. Reuse the same idempotency_key only to repeat the same issue after an uncertain response; never retry with a new key automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -24225,7 +24225,7 @@
           "type": "string"
         },
         "expires_at": {
-          "description": "Future expiry time, later than scheduled_at when both are present.",
+          "description": "Future RFC 3339 expiry with UTC offset, later than the scheduled delivery if present.",
           "type": [
             "string",
             "null"
@@ -24245,7 +24245,7 @@
           ]
         },
         "reason": {
-          "description": "Merchant-visible issuance reason.",
+          "description": "Merchant-visible reason on the initial balance movement. Omitted from delivery messages.",
           "type": "string"
         },
         "recipient_customer_id": {
@@ -24284,7 +24284,7 @@
           ]
         },
         "scheduled_at": {
-          "description": "Future delivery and activation time.",
+          "description": "Future RFC 3339 delivery and activation time including the UTC offset. Use email, phone or both to schedule delivery.",
           "type": [
             "string",
             "null"
@@ -24309,7 +24309,7 @@
     "api_key": "gift-cards.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/gift-cards/{id}",
-    "description": "Read one Gift Card. Redeeming a gift card is payment for goods, reported as gift_card; neither gift cards nor store credit can pay for gift card products. Gift Cards are bearer cards: anyone with the code can redeem an active card at checkout when Gift Cards are enabled. Checkout does not check whether the shopper matches the recipient email or linked customer. Recipient details control delivery; they do not restrict who can redeem the card. Anyone with the code can use it. Returns the store-scoped card with a masked code, current balance, recipient, delivery schedule and lifecycle dates. Recipient fields (recipient_name, recipient_email and recipient_phone) describe delivery, not ownership or exclusive redemption rights; recipient_customer_id on issue associates the delivery recipient with a customer without restricting redemption. `status_display` and `source_display` word the card's status and source. `locale` is the language the card is delivered in (one of the store's languages when it was set: the buying order's for a purchased card, the one chosen when it was issued) and `locale_display` the store's label for it (the language's name once the store no longer offers it); every delivery and resend uses it. Times use RFC 3339 with the offset for the store’s time zone. Detail responses include the first page of `events`, `deliveries` and `movements`, newest first, with `events_next_cursor`, `deliveries_next_cursor` and `movements_next_cursor` present only while that section has older entries. Read further pages from `/gift-cards/{id}/history`. An event has `id`, `kind`, `kind_display`, `actor_name` and `created_at`; `actor_name` is the staff member or app that resent the card, showed its code or adjusted its balance (`resent`, `code_revealed`, `balance_adjusted`), and null for automatic events. A delivery has `id`, `channel` (`email` or `sms`), `destination`, `status`, `status_display`, `attempts`, `created_at` and `updated_at`. A delivery's `status` is `pending` (waiting to send), `sent` (handed off: the email was submitted to the email provider, or the text was handed to the messaging app), `not_sent` (the platform could not hand it off) or `cancelled` (stopped before it was sent). Tringify records only the hand-off, never what a provider or carrier does afterwards, so `sent` is not a receipt. A `not_sent` delivery, or a `cancelled` delivery stopped for a delivery failure, also has `last_error_code` (`template_unavailable`, `sender_unavailable`, `recipient_invalid`, `test_store`, `card_inactive`, `card_cancelled`, `card_expired`, `delivery_expired` or `send_failed`) and `last_error_message`, localized by the API: display it directly. To send a card again, use Resend a Gift Card. Movement fields are `id`, `kind`, `kind_display`, `amount`, `formatted_amount` and `created_at`; `kind` is `grant` (issued), `redeem`, `redemption_reversal`, `refund_credit`, `revoke` (cancelled balance) or `adjustment`, and `amount` is signed (negative when balance left the card). An `adjustment` movement also has `reason`, the merchant's reason. `can_edit_delivery` controls recipient name/email/phone, message, language and Schedule delivery. `edit_delivery_reason` is empty when editable, otherwise `sent`, `already_used`, `expired`, `depleted`, `cancelled`, `disabled` or `refund_pending`; display `edit_delivery_reason_display` directly. `can_edit_expiry` independently controls expiry editing. `can_resend` and `resend_reason`/`resend_reason_display` control Resend; additional reasons are `scheduled`, `no_recipient` and `code_unavailable`. These capabilities appear on list and write responses too. Do not infer permissions from balance or the latest history page. Delivery configuration and hourly resend limits are validated when sending. `can_adjust_balance` says whether Adjust a Gift Card balance accepts the card now. `kind_display` words an event or movement kind, and `status_display` a delivery status. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/gift-cards/{id}. Only the connected store is accessible.",
+    "description": "Read one Gift Card. Redeeming a gift card is payment for goods, reported as gift_card; neither gift cards nor store credit can pay for gift card products. Gift Cards are bearer cards: anyone with the code can redeem an active card at checkout when Gift Cards are enabled. Checkout does not check whether the shopper matches the recipient email or linked customer. Recipient details control delivery; they do not restrict who can redeem the card. Anyone with the code can use it. Returns the store-scoped card with a masked code, current balance, recipient, delivery schedule and lifecycle dates. Recipient fields (recipient_name, recipient_email and recipient_phone) describe delivery, not ownership or exclusive redemption rights; recipient_customer_id on issue associates the delivery recipient with a customer without restricting redemption. `status_display` and `source_display` word the card's status and source. `locale` is the language the card is delivered in (one of the store's languages when it was set: the buying order's for a purchased card, the one chosen when it was issued) and `locale_display` the store's label for it (the language's name once the store no longer offers it); every delivery and resend uses it. Times use RFC 3339 with the offset for the store’s time zone. Detail responses include the first page of `events`, `deliveries` and `movements`, newest first, with `events_next_cursor`, `deliveries_next_cursor` and `movements_next_cursor` present only while that section has older entries. Read further pages from `/gift-cards/{id}/history`. An event has `id`, `kind`, `kind_display`, `actor_name` and `created_at`; `actor_name` is the staff member or app that resent the card, showed its code or adjusted its balance (`resent`, `code_revealed`, `balance_adjusted`), and null for automatic events. A delivery has `id`, `channel` (`email` or `sms`), `destination`, `status`, `status_display`, `attempts`, `created_at` and `updated_at`. A delivery's `status` is `pending` (waiting to send), `sent` (handed off: the email was submitted to the email provider, or the text was handed to the messaging app), `not_sent` (the platform could not hand it off) or `cancelled` (stopped before it was sent). Tringify records only the hand-off, never what a provider or carrier does afterwards, so `sent` is not a receipt. A `not_sent` delivery, or a `cancelled` delivery stopped for a delivery failure, also has `last_error_code` (`template_unavailable`, `sender_unavailable`, `recipient_invalid`, `test_store`, `card_inactive`, `card_cancelled`, `card_expired`, `delivery_expired` or `send_failed`) and `last_error_message`, localized by the API: display it directly. To send a card again, use Resend a Gift Card. Movement fields are `id`, `kind`, `kind_display`, `amount`, `formatted_amount` and `created_at`; `kind` is `grant` (issued), `redeem`, `redemption_reversal`, `refund_credit`, `revoke` (cancelled balance) or `adjustment`, and `amount` is signed (negative when balance left the card). The `reason` field carries the merchant’s explanation for adjustments and for the initial grant on a manually issued or imported card. `can_edit_delivery` controls recipient name/email/phone, message, language and Schedule delivery. `edit_delivery_reason` is empty when editable, otherwise `sent`, `already_used`, `expired`, `depleted`, `cancelled`, `disabled` or `refund_pending`; display `edit_delivery_reason_display` directly. `can_edit_expiry` independently controls expiry editing. `can_resend` and `resend_reason`/`resend_reason_display` control Resend; additional reasons are `scheduled`, `no_recipient` and `code_unavailable`. These capabilities appear on list and write responses too. Do not infer permissions from balance or the latest history page. Delivery configuration and hourly resend limits are validated when sending. `can_adjust_balance` says whether Adjust a Gift Card balance accepts the card now. `kind_display` words an event or movement kind, and `status_display` a delivery status. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/gift-cards/{id}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -24370,12 +24370,12 @@
     "api_key": "gift-cards.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/gift-cards/{id}",
-    "description": "Update recipient, delivery, or expiry details. Omitted fields remain unchanged. Only an unsent, unused card with `can_edit_delivery: true` accepts changes to recipient name/email/phone, message, language or delivery schedule. A redemption or debit locks these details even if its balance is later restored; sent or in-flight deliveries also lock them (`GIFT_CARD_EDIT_LOCKED`). Expired (including an elapsed expiry), depleted, cancelled and disabled cards cannot be edited (`GIFT_CARD_EDIT_UNAVAILABLE`); refunds in progress return `GIFT_CARD_REFUND_PENDING`. Expiry follows `can_edit_expiry`. Saving `delivery_scheduled_at` creates a delivery when none is waiting, or moves the waiting delivery, using email when present, otherwise phone through the configured messaging route. The time must be in the future and strictly before expiry, and a matching recipient, enabled delivery method and stored code are required. Clearing with `clear_delivery_schedule: true` cancels waiting delivery: it never sends now. Nothing is sent until scheduled again or explicitly resent. Clear flags cannot be combined with their corresponding value. Resend always uses the saved recipient and language. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/gift-cards/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update recipient, delivery, or expiry details. Omitted fields remain unchanged. Only an unsent, unused card with `can_edit_delivery: true` accepts changes to recipient name/email/phone, message, language or delivery schedule. A redemption or debit locks these details even if its balance is later restored; sent or in-flight deliveries also lock them (`GIFT_CARD_EDIT_LOCKED`). Expired (including an elapsed expiry), depleted, cancelled and disabled cards cannot be edited (`GIFT_CARD_EDIT_UNAVAILABLE`); refunds in progress return `GIFT_CARD_REFUND_PENDING`. Expiry follows `can_edit_expiry`. Saving `delivery_scheduled_at` creates a delivery when none is waiting, or moves the waiting delivery, using email when present, otherwise phone through the configured messaging route. The time must be in the future and strictly before expiry, and a matching recipient, enabled delivery method and stored code are required. Setting `clear_delivery_schedule: true` cancels the waiting delivery and activates a scheduled card immediately. It sends no message. Changing a schedule on an already active card leaves it active. Clear flags cannot be combined with their corresponding value. Resend always uses the saved recipient and language. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/gift-cards/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "clear_delivery_schedule": {
-          "description": "Cancel the waiting delivery and remove the schedule. Does not send now.",
+          "description": "Cancel the waiting delivery. A scheduled card becomes active immediately. No message is sent.",
           "type": [
             "boolean",
             "null"
@@ -24389,14 +24389,14 @@
           ]
         },
         "delivery_scheduled_at": {
-          "description": "Future delivery and activation time.",
+          "description": "Future RFC 3339 delivery time including the UTC offset. Scheduling a send leaves an active card active.",
           "type": [
             "string",
             "null"
           ]
         },
         "expires_at": {
-          "description": "Future expiry time, later than scheduled_at when both are present.",
+          "description": "Future RFC 3339 expiry with UTC offset, later than the scheduled delivery if present.",
           "type": [
             "string",
             "null"

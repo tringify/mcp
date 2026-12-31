@@ -1,5 +1,11 @@
 # Changelog
 
+## Catalog reference and review invitations (31 December 2026)
+
+- The product lists and picker searches now explain their separate paging controls. Filter source offsets start at zero, and an explicit page size must be positive.
+- Gift Card product requests use `limit`. A scheduled card is activated when you clear its delivery schedule. Cancelling a card ends code recovery on an issuance retry. Manual and imported cards show the issue reason in the opening balance movement.
+- Review invitations keep their eligible product selection. Test invitations never verify a purchase. Review import previews identify duplicated or blank columns, including multiple names for the photo column.
+
 ## Reviews and Gift Cards (31 December 2026)
 
 - Review lists accept page sizes from 1 to 100. Follow the cursor even when the count is capped. Order numbers and order IDs require Orders read access. Bulk selections exclude reviews imported after the operation starts, even if the CSV gives them earlier dates.
