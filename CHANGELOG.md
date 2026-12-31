@@ -1,5 +1,11 @@
 # Changelog
 
+## Collections and item previews (31 December 2026)
+
+- Collection and rule edits require the current collection revision. Bulk changes require explicit visibility and report the number changed. Deletion confirmations cover the reviewed dependencies and selection.
+- Ten item types support private saved previews and previews of unsaved edits. Sharing, revoking and discarding are explicit actions. Collection previews include proposed rules and pins.
+- The inventory distinguishes ordinary resource translations from metafield translations and lists the additional permission required to share a preview.
+
 ## Filters, sorting and search (31 December 2026)
 
 - Filter label tools follow Products access. Filter sources and rebuild jobs document how to request the next page.

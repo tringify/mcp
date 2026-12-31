@@ -1281,14 +1281,36 @@
     "api_key": "products.preview",
     "api_method": "POST",
     "api_path": "/api/2025-01/products/{id}/preview",
-    "description": "Get a short-lived link that opens a product on the storefront, draft or not. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/products/{id}/preview. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Open or explicitly share the saved product. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_products. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/products/{id}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
         "id": {
           "description": "Product ID.",
           "minimum": 1,
           "type": "integer"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
         }
       },
       "required": [
@@ -2210,6 +2232,393 @@
       "type": "object"
     },
     "name": "update_product",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "products.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/products/{id}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/products/{id}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "attribute_ids": {
+          "description": "Attribute IDs that define the variant combinations. Required for variable products. Each variant must provide one value per declared attribute. On update, replaces the declaration, subject to the surviving variants and store limits. Variable products only.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "barcode": {
+          "description": "Optional Barcode/GTIN for a simple product; variable products use variant barcodes. ASCII letters, digits, and hyphens are accepted. Must be unique across products and variants. See barcode_max_length. Any barcode is kept; only a valid GTIN (8, 12, 13 or 14 digits with a correct GS1 check digit) counts as a manufacturer identifier and is sent to channel feeds and structured data. Simple products only.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brand_id": {
+          "description": "Brand ID in this store. On create, omit if unassigned. On update, omit or send null to keep the assignment; send 0 to clear it.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "catalog_position": {
+          "description": "Position in the storefront's Featured sort, a positive integer. Positions need not be unique: equal positions are ordered by product ID, and gaps (10, 20, 30) let you place a product between others without renumbering. Products without a position follow the positioned ones.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "category_ids": {
+          "description": "Category IDs in this store, up to max_categories. Duplicates are removed. On update, replaces the assignment set; [] clears it and omission keeps it.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "channel_ids": {
+          "description": "Sales-channel IDs in this store. Omission on create leaves the product unassigned. On update, replaces the assignment set; [] clears it and omission keeps it.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "condition": {
+          "description": "Merchandise condition. Defaults to new. Variants may override the parent condition. Allowed values: `new`, `used`, `refurbished`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confirmation_token": {
+          "description": "Token returned with the impact details for this update.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confirmed": {
+          "description": "Set true when repeating a request after CONFIRMATION_REQUIRED.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "country_of_origin": {
+          "description": "Two-letter ISO country code.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "create_redirect": {
+          "description": "When changing the slug, create a redirect from the old URL. Defaults to true.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Rich HTML description. Unsafe HTML is removed. The sanitized HTML, including markup, must fit description_max_length.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dimension_unit": {
+          "description": "Dimension unit; required when any dimension is supplied. Allowed values: `cm`, `mm`, `m`, `in`, `ft`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_revision": {
+          "description": "Copy `revision` from Get product. A product changed since that read returns `PRODUCT_VERSION_STALE` instead of overwriting the newer save.",
+          "type": "string"
+        },
+        "gift_only": {
+          "description": "Defaults to false. When true, direct cart additions are rejected with CART_GIFT_ONLY; the product can be added only as an eligible free gift. A gift-only product is also left out of storefront listings and search (shop, category, collection, vendor and brand pages, search and recommendations), like hide_from_listings; its product page still opens by direct link on a published channel. Excluded from product feeds.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "height": {
+          "description": "Positive package height within the store’s limit.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hide_from_listings": {
+          "description": "Defaults to false. Excludes the product from storefront search and browse listings while keeping its assigned-channel product page accessible by direct link. Also excludes recommendations. Explicit theme selections and feeds on assigned channels can still include the product. To remove it from a feed, remove that channel assignment.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "hs_code": {
+          "description": "Customs HS code. See hs_code_max_length and the field constraints in GET /products/limits.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Product ID.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "images": {
+          "description": "Gallery entries: {file_id, alt_text?, sort_order?}. Files may be images, videos, or 3D models. Non-empty file_id values require read_files. On update, the array replaces the gallery; [] clears it. An entry without alt_text keeps the alt text it already has, and a new entry starts with its file’s alt text; send an empty alt_text to clear it. The store’s max_images limit applies.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "inventory": {
+          "description": "Simple products with inventory_source=track. Rows are {location_id, quantity, low_stock_threshold?, expected_quantity?}. Quantities are non-negative integers within the store’s limits. On update, only named locations change. expected_quantity is the on-hand value previously read (0 for a missing row); a mismatch returns 409 PRODUCT_VERSION_STALE. You may use merchant-managed locations or locations owned by your app’s active installation.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "inventory_group_id": {
+          "description": "Inventory-group UUID. Required with inventory_source=group. The group must belong to this store. Simple products only.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inventory_source": {
+          "description": "Simple-product inventory mode: track for per-location stock, none for untracked stock, or group for an inventory-group link. Defaults to track. Changing modes on update may require confirmation. Allowed values: `track`, `none`, `group`. Simple products only.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "length": {
+          "description": "Positive package length within the store’s limit.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_order_quantity": {
+          "description": "Optional per-order quantity cap, independent of inventory mode. On update, 0 clears the explicit cap; omission or null leaves it unchanged. Without one, the product has no limit.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "metafields": {
+          "description": "Values as {definition_id, value}. Definitions must target products and permit your app to write them. On update, this array replaces the set your app can write; [] clears that set. Use the dedicated metafield endpoint for writes addressed by namespace and key.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "mpn": {
+          "description": "Optional manufacturer part number. Not required to be unique. See mpn_max_length.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "new_variants": {
+          "description": "Variable products only. Brand-new variants to add alongside the existing set — same entry shape as create's variants array. A new variant without `sort_order` is stored after the variants the product keeps, in the order sent. Combination uniqueness is validated against the surviving existing variants and within the batch.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "no_manufacturer_identifiers": {
+          "description": "Set true only if the product has no manufacturer identifiers. Cannot be true with an MPN or a barcode that is a valid GTIN; a barcode that is not a GTIN may stay. The response’s identifier_status is provided when the barcode is a valid GTIN or an MPN is set, not_applicable when this flag is true, and unknown otherwise.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "overall_low_stock_threshold": {
+          "description": "Overall low-stock threshold for directly tracked simple products. Uses total available stock across locations. Zero is valid. On update, null disables the alert and omission keeps it. Not available for untracked or group-backed stock. To change only a threshold, use `POST /products/{id}/set-threshold`, which needs no `expected_revision`. Simple products only.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "prices": {
+          "description": "Simple products only. Rows are {currency_code, regular_price, sale_price?, cost_price?, sale_starts_at?, sale_ends_at?}. Amounts are JSON decimal strings with the currency’s permitted precision. Include the base currency. On update, supplying this array replaces the complete price set. A sale price may be zero but must be below the regular price. The base-currency sale schedule applies to all currency sale prices; a non-base sale requires a base sale. Omit sale prices from the replacement set to remove them.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "publish_at": {
+          "description": "Publication time, required when the resulting status is scheduled. Accepts an ISO 8601 timestamp; include an offset for an explicit instant, or use the store timezone for a local timestamp. Stay within publish_max_days_ahead from GET /products/limits. Invalid local times during a daylight-saving change are rejected; a repeated local time uses its first occurrence. Changing to another status clears the schedule.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity_tiers": {
+          "description": "Complete quantity-pricing ladder set for this Product. Supplying the field replaces every Product and Variant ladder atomically; an empty array clears them, while omission leaves them unchanged. Each row is `{target_type, target_id, min_quantity, percent}`. `target_type` is `product` or `variant`; a Product target uses this Product's id and a Variant target must belong to this Product. `min_quantity` is inclusive. `percent` is an exact decimal string representing the percentage discount from the otherwise applicable Product or Variant price. Rows are capped by the limits returned from `GET /products/{id}/quantity-pricing`, and minimum quantities must increase within each target ladder. Example: `[{\"target_type\":\"product\",\"target_id\":42,\"min_quantity\":10,\"percent\":\"5.25\"}]`.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "removed_variant_ids": {
+          "description": "Variant ids to delete. Removing the last variant of a variable product is rejected. Removals and additions in one request are validated together, so replacing a combination in one call works.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "Search-engine description. Whitespace is trimmed and control characters are rejected. See seo_description_max_length.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "Search-engine title. Whitespace is trimmed and control characters are rejected. See seo_title_max_length.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shipping_prices": {
+          "description": "Simple products only. Per-currency flat shipping overrides: {currency_code, price}. Send price as an exact decimal string using that currency's precision.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "short_description": {
+          "description": "Plain-text summary. Surrounding whitespace is removed and control characters are rejected. See short_description_max_length.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sku": {
+          "description": "Required product SKU, including for a variable parent. ASCII letters, digits, hyphens, underscores, periods, and slashes are accepted. Trimmed and kept as entered, and unique across products, variants, and inventory groups in the store regardless of letter casing: ABC-1 and abc-1 are the same SKU. See sku_max_length.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "URL slug. Omit on create to generate it from the title. A source slug must use lowercase, hyphen-separated words and stay within slug_max_length. A duplicate source slug receives a suffix. On update, omit to keep it; changing it creates a redirect unless create_redirect is false.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "Product status: draft, active, scheduled, or archived. Defaults to draft. Scheduled products require publish_at. An active product is eligible for its assigned channels. Hosted links require the Online Store channel. App approval is separate. Allowed values: `active`, `scheduled`, `draft`, `archived`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tag_ids": {
+          "description": "Tag IDs in this store, up to max_tags. Duplicates are removed. On update, replaces the assignment set; [] clears it and omission keeps it.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tax_classes": {
+          "description": "Per-market tax assignment: {market_id, tax_class_id}. Supplied array replaces the full set.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "template_handle": {
+          "description": "Existing product template handle for this store. Use default_product for the default template. Omit on update to keep the assignment; an empty string is invalid. The handles are each template's `handle` in list_theme_templates (`resource_type` `product`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Product title. Required on create; cannot be empty on update. Normalized to NFC. Control characters are rejected. See title_max_length in GET /products/limits.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variants": {
+          "description": "Variable products only: entries address existing variants by `variant_id` and change only the supplied fields. Variants not mentioned are untouched. Supplying `attribute_values` replaces that Variant's complete combination; it must cover the Product's declared attributes and remain unique across all surviving and concurrently updated Variants. Supplying `prices` replaces the complete currency set and cannot be empty. Supplying `shipping_prices` replaces the complete set and an empty array clears it. Supplying `inventory` sets only the named locations. Include `expected_quantity` in each edited location row to reject a stale stock snapshot with PRODUCT_VERSION_STALE (409). Omit unchanged locations when editing other fields. `overall_low_stock_threshold` (integer or null) is the variant's overall low-stock threshold, compared with its total available stock across all locations: a number sets it (0 is valid), null disables it, omission keeps it; it is accepted only while the variant's `inventory_source` is `track`. To change only a threshold, `POST /products/{id}/variants/{variantId}/set-threshold` needs no `expected_revision`. Example — reprice one variant: `{\"variants\": [{\"variant_id\": 1007, \"prices\": [{\"currency_code\": \"USD\", \"regular_price\": \"31.00\"}]}]}`.",
+          "items": {},
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "vendor_id": {
+          "description": "Vendor ID in this store. On create, omit if unassigned. On update, omit or send null to keep the assignment; send 0 to clear it.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "weight": {
+          "description": "Positive weight within the store’s limit. Requires weight_unit.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "weight_unit": {
+          "description": "Weight unit; required with weight. Allowed values: `kg`, `g`, `lb`, `oz`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "width": {
+          "description": "Positive package width within the store’s limit.",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "expected_revision"
+      ],
+      "type": "object"
+    },
+    "name": "preview_product_changes",
     "scopes": [
       "store:products:write"
     ]
@@ -3460,7 +3869,7 @@
     "api_key": "collections.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/limits",
-    "description": "Fetch Collection limits and per-field constraints. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/limits. Only the connected store is accessible.",
+    "description": "Fetch Collection limits and per-field constraints. Returns the per-field maximum lengths, list limits, rule limits, and request caps that apply to Collection endpoints. Fetch this contract instead of hard-coding limits or rule operators. Each entry in `rule_fields` and each of its operators carries a `label` worded by the API. A field's `value_kind` says what its value is: `tag`, `category`, `vendor` or `brand` (that entity's ID; a tag also takes its slug), `text`, `money` (an amount in the rule's currency), `number` (whole units), `days`, `percent`, `option` (an option value ID) or `none`; numeric kinds carry `value_max`, money also `value_decimals`, and product-number fields list the periods they take in `windows`. Every operator except `is_empty`, `is_not_empty`, `is_true` and `is_false` has `requires_value` true. `max_pinned_products` caps the Featured pins on one collection. `max_per_store` is this store's plan cap, `count` is how many exist now, and `usage` is the label as Tringify shows it, in English. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -3475,7 +3884,7 @@
     "api_key": "collections.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections",
-    "description": "List collections for the store. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections. Only the connected store is accessible.",
+    "description": "List collections for the store. Returns collections a page at a time, each with its rules. `total` counts matching results; `store_total` counts all collections in the store. When `has_next` is true the response carries `next_cursor`, and when `has_previous` is true `previous_cursor`; pass one unchanged as `cursor` for the next or previous page, and start again without a cursor when search, status or sorting changes. List rows carry `default_sort` but not `pinned_product_ids`, `pinned_products` or `visible_product_count` (null); read one collection for those. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -3519,7 +3928,7 @@
     "api_key": "collections.search",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/search",
-    "description": "Search collections for picker-style suggestions. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/search. Only the connected store is accessible.",
+    "description": "Search collections for picker-style suggestions. Returns lightweight collection suggestions (`id`, `name`, `slug`, `product_count`) whose name or slug contains `q`, exact and leading matches first. `total` counts every match and `has_more` indicates whether to request the next `page` with the same `q` and `limit`. This endpoint is intended for pickers and simple selection UIs. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/search. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -3547,7 +3956,7 @@
     "api_key": "collections.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/{id}",
-    "description": "Fetch one collection by id. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}. Only the connected store is accessible.",
+    "description": "Fetch one collection by id. Returns the collection if it belongs to the token's store. Pass its opaque `revision` to edit the collection or a rule. The response includes its `rules`, `default_sort`, `pinned_product_ids` and `pinned_products` (each with `id` and `title`, in order; both are left out when nothing is pinned) and `visible_product_count`, how many of its products shoppers can browse on the Online Store. `materializing` is true while a rule change is still being applied to its products; `materialized_at` is the time its products were last brought up to date with its rules (it also moves on any save made while they are current), `checked_at` is when its products were last checked against the rules, and `products_changed_at` is when a product last joined or left. `rule_removed_notice` (`entity`, `names`, `effect`, `at`) is set only when deleting a tag, vendor, brand or category removed one of its rules and it now matches more products (`effect` `matches_more`) or none (`becomes_empty`); a collection that only matches fewer products gets no notice. Changing its rules or `match_type` clears it. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -3563,6 +3972,52 @@
       "type": "object"
     },
     "name": "get_collection",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "collections.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/collections/{id}/preview",
+    "description": "Open or explicitly share the saved collection. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_products. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/{id}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Collection id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_collection",
     "scopes": [
       "store:products:read"
     ]
@@ -3749,7 +4204,7 @@
     "api_key": "collections.create",
     "api_method": "POST",
     "api_path": "/api/2025-01/collections",
-    "description": "Create a collection. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Create a collection. Creates a collection. `name` is required. Omitted `is_active` defaults to `true`; send `false` explicitly to create an inactive collection. Optional text fields, image assignment, template assignment, match type, and rules follow the Collection resource contract. If `image_id` is non-empty, it must point to an upload image in the same store and the token must also have `read_files`. Send at least one rule in `rules`. The response returns at once with `materializing` true while the matching products are added in the background; it carries `pinned_product_ids` and `pinned_products`, and `visible_product_count` is null (read the collection for it). `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -3893,7 +4348,7 @@
     "api_key": "collections.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/collections/{id}",
-    "description": "Update a collection. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/collections/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update a collection. Send the current `revision` with the fields to change. A stale edit returns 409. Read the collection again and review the latest rules and pins before retrying. Omitted fields are left unchanged. Sending an empty `image_id` clears the image; sending a non-empty `image_id` requires `read_files` and the referenced file must be an upload image in the same store. A slug change creates a redirect by default. Send `create_redirect: false` to leave the previous slug without a new redirect. Earlier redirects to the previous URL follow the new URL. Sending `rules` replaces every rule. A change to the rules or `match_type` updates the products in the background (`materializing` is true until it is done): the response and its `collections/update` event still carry the earlier `product_count`, and the new count follows in a `collections/update` with `changed_fields` `memberships`. The response carries `pinned_product_ids` and `pinned_products`; `visible_product_count` is null. `storefront_url` is the canonical absolute URL on the store's primary domain. `storefront_path` is the domain-independent baseline route; join it to the storefront address you are targeting. Hosted storefront responses apply translated slugs and locale/country prefixes. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/collections/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -3960,6 +4415,10 @@
             "array",
             "null"
           ]
+        },
+        "revision": {
+          "description": "Use the exact collection revision from the latest read. Read again after editing the collection or its rules.",
+          "type": "string"
         },
         "rules": {
           "description": "Automatic collection rules, at least one and at most `max_rules` (50); on update, the list replaces every rule. Each rule has field, operator, optional value, include_subcategories, window_days and currency (see the Add rule endpoint for each field). Under `match_type` `all`, rules no product can meet together are rejected with `COLLECTION_RULES_CONTRADICTORY`. A tag rule value may be the tag's ID or its slug; the slug is resolved to the ID when the rule is saved.",
@@ -4041,7 +4500,8 @@
         }
       },
       "required": [
-        "id"
+        "id",
+        "revision"
       ],
       "type": "object"
     },
@@ -4051,10 +4511,184 @@
     ]
   },
   {
+    "api_key": "collections.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/collections/{id}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Rule and pin changes use preview-only membership in Featured order. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/{id}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "create_redirect": {
+          "description": "When slug changes, create a redirect from the previous slug. Defaults to true; send false to change the slug without one.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "default_sort": {
+          "description": "The storefront's sort for this collection when the shopper has not chosen one: `featured`, `created_at` (newest), `best_selling`, `title` (A to Z), `title_desc` (Z to A), `price_asc`, `price_desc`, `top_rated` or `discount_desc`. Send null or an empty string to use the theme's default. `featured` lists the pinned products first, in their order, then the catalog's featured order.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Optional plain-text description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Collection id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "image_id": {
+          "description": "Optional Media-library upload image UUID. Non-empty values require `read_files` access to the referenced file; site assets and non-image uploads are rejected.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "is_active": {
+          "description": "Whether the collection is visible on the storefront. Defaults to true when omitted during creation.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "match_type": {
+          "description": "`all` requires every rule to match; `any` requires at least one rule.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Collection name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pinned_product_ids": {
+          "description": "Products listed first, in this order, when the collection is sorted by `featured` (up to 250, each in this store). A pinned product shows only while the collection's rules match it. Replaces the list; send [] to clear it and omit it to keep it. Single-collection reads return `pinned_product_ids` and `pinned_products` (each with `id` and `title`), in order.",
+          "items": {
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "revision": {
+          "description": "Use the exact collection revision from the latest read. Read again after editing the collection or its rules.",
+          "type": "string"
+        },
+        "rules": {
+          "description": "Automatic collection rules, at least one and at most `max_rules` (50); on update, the list replaces every rule. Each rule has field, operator, optional value, include_subcategories, window_days and currency (see the Add rule endpoint for each field). Under `match_type` `all`, rules no product can meet together are rejected with `COLLECTION_RULES_CONTRADICTORY`. A tag rule value may be the tag's ID or its slug; the slug is resolved to the ID when the rule is saved.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "currency": {
+                "description": "A price or regular price rule's currency (ISO 4217, one of the store's); omit for the base currency.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "field": {
+                "description": "The rule field.",
+                "type": "string"
+              },
+              "include_subcategories": {
+                "description": "For a category rule, also match products in its subcategories.",
+                "type": "boolean"
+              },
+              "operator": {
+                "description": "The rule operator.",
+                "type": "string"
+              },
+              "value": {
+                "description": "The value to match (see the Add rule endpoint for each field).",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "window_days": {
+                "description": "A product-number rule's period: 7, 30 or 90 days (required on those rules, not accepted on others).",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "operator"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "Optional SEO description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "Optional SEO title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "New slug. Omit to leave the current slug unchanged; an empty value is invalid.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "template_handle": {
+          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_collection`. Use `default_collection` for the default Collection template, or pass an alternate Collection template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_collection` to reset it to default, and do not send an empty string. The handles are each template's `handle` in list_theme_templates (`resource_type` `collection`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "name": "preview_collection_changes",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
     "api_key": "collections.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/collections/{id}",
-    "description": "Delete a collection. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/collections/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete a collection. Deletes a collection, its rules, translations and metafield values. Products are not changed. When discounts, menu items, saved theme selections or custom data refer to it, the first request returns `CONFIRMATION_REQUIRED` with `error.details.warnings` and `error.details.impact.discounts` (the first 50 discounts, each with `id`, `name`, `deactivated` and a `message`, plus `discounts_total`): the collection is removed from each discount, and a discount left with no target collections is deactivated. A linked menu item becomes a heading if it has children. A link with no children is removed. Review the warnings and retry with `confirmed: true` and the returned `confirmation_token`. If the impact changes, review the new warnings and use the new token. The confirmation also lists the storefront places that use it in a theme, since they go empty. A collection that a package assignment rule uses is not deleted (`COLLECTION_IN_PACKAGING_RULE`): remove the rule in Store Admin under Settings \u003e Package Profiles first. Tringify removes automatic slug redirects to deleted collection URLs in each language after the deletion. It keeps manual redirects and redirects to URLs another collection has claimed. Each removed redirect emits `redirects/delete`. Custom data values on other items that point to the collection (a collection reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the collection from them in the same transaction: a list keeps its other items, a value that named only this collection is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to it lose it too. Order and order-line values keep the id: orders record the moment. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/collections/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4092,7 +4726,7 @@
     "api_key": "collections.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/collections/bulk-delete",
-    "description": "Delete multiple collections. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete multiple collections. Send collection UUIDs in `collection_ids`. If discounts, menu links, saved theme selections or custom data are affected, the API returns `CONFIRMATION_REQUIRED`. Review all warnings before retrying the same IDs with `confirmed: true` and the returned `confirmation_token`. If the impact changes, review it again. A dependency-free selection deletes immediately. This operation is all-or-nothing: every requested collection must still exist and pass validation at commit time. A successful response returns the number deleted. The confirmation also lists the storefront places that use it in a theme, since they go empty. A selection that includes a collection a package assignment rule uses deletes nothing (`COLLECTION_IN_PACKAGING_RULE`). Tringify removes automatic slug redirects to deleted collection URLs in each language after the deletion. It keeps manual redirects and redirects to URLs another collection has claimed. Each removed redirect emits `redirects/delete`. Custom data values on other items that point to any requested collection (a collection reference field or a list of them) are counted in the same confirmation; the confirmed delete removes the deleted collections from them in the same transaction: a list keeps its other items, a value that named only deleted collections is removed, and each changed value sends its owner's metafield webhook (`\u003cowner\u003e_metafields/update` when a list keeps items, `\u003cowner\u003e_metafields/delete` when the value goes, for example `product_metafields/update`). Custom content entry fields that point to them lose them too. Order and order-line values keep the id: orders record the moment. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4132,7 +4766,7 @@
     "api_key": "collections.bulk-activate",
     "api_method": "POST",
     "api_path": "/api/2025-01/collections/bulk-activate",
-    "description": "Activate or deactivate multiple collections. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/bulk-activate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Activate or deactivate multiple collections. Send an explicit boolean `is_active` for the collections in `collection_ids` (up to `bulk_max`, 500). An invalid or unknown UUID fails the entire request. Check `error.details.id` for the affected ID. Only changed collections count toward `updated` or send `collections/update` with `changed_fields` `is_active`. A missing or null choice changes nothing and returns HTTP 400. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/bulk-activate. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4163,7 +4797,7 @@
     "api_key": "collections.products.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/{id}/products",
-    "description": "List product ids matched by a collection. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/products. Only the connected store is accessible.",
+    "description": "List product ids matched by a collection. Returns the ids of products currently in this collection, the most recently added first, a page at a time. `total` is counted on the first page and kept for the whole walk. Pass `next_cursor` or `previous_cursor` unchanged as `cursor`, and start again without a cursor when the page size changes. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/products. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4195,7 +4829,7 @@
     "api_key": "collections.products.details",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/{id}/products/details",
-    "description": "List display-ready products matched by a collection. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/products/details. Only the connected store is accessible.",
+    "description": "List display-ready products matched by a collection. Returns product rows from the materialized collection, sorted by title, including title, slug, SKU, type, and image URL. `total` is counted on the first page and kept for the whole walk. Pass `next_cursor` or `previous_cursor` unchanged as `cursor`, and start again without a cursor when search or page size changes. Use `search` to filter by product title or SKU. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/products/details. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4231,7 +4865,7 @@
     "api_key": "collections.rules.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/{id}/rules",
-    "description": "List rules for a collection. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/rules. Only the connected store is accessible.",
+    "description": "List rules for a collection. Returns automatic matching rules for this collection. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/rules. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4255,7 +4889,7 @@
     "api_key": "collections.rules.add",
     "api_method": "POST",
     "api_path": "/api/2025-01/collections/{id}/rules",
-    "description": "Add a rule to a collection. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/{id}/rules. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Add a rule to a collection. Adds one automatic matching rule. The rule is checked against the collection's other rules, and its products are then updated in the background (`materializing` is true until they are). Sends `collections/update` with `changed_fields` `rules`. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/{id}/rules. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4284,6 +4918,10 @@
         },
         "operator": {
           "description": "Rule operator allowed for the field.",
+          "type": "string"
+        },
+        "revision": {
+          "description": "Use the exact collection revision from the latest read. Read again after editing the collection or its rules.",
           "type": "string"
         },
         "value": {
@@ -4303,6 +4941,7 @@
       },
       "required": [
         "id",
+        "revision",
         "field",
         "operator"
       ],
@@ -4317,7 +4956,7 @@
     "api_key": "collections.rules.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/collections/{id}/rules/{rule_id}",
-    "description": "Update a rule on a collection. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/collections/{id}/rules/{rule_id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update a rule on a collection. Replaces one automatic matching rule with the sent field, operator, value and options. The rule is checked against the collection's other rules, and its products are then updated in the background. Sends `collections/update` with `changed_fields` `rules`. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/collections/{id}/rules/{rule_id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4346,6 +4985,10 @@
         },
         "operator": {
           "description": "Rule operator allowed for the field.",
+          "type": "string"
+        },
+        "revision": {
+          "description": "Use the exact collection revision from the latest read. Read again after editing the collection or its rules.",
           "type": "string"
         },
         "rule_id": {
@@ -4371,6 +5014,7 @@
       "required": [
         "id",
         "rule_id",
+        "revision",
         "field",
         "operator"
       ],
@@ -4385,13 +5029,17 @@
     "api_key": "collections.rules.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/collections/{id}/rules/{rule_id}",
-    "description": "Delete a rule from a collection. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/collections/{id}/rules/{rule_id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete a rule from a collection. Pass the latest collection `revision` in the query string to delete one rule. Keep at least one rule. Its products are then updated in the background. Sends `collections/update` with `changed_fields` `rules`. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/collections/{id}/rules/{rule_id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "id": {
           "description": "Collection id.",
           "minLength": 1,
+          "type": "string"
+        },
+        "revision": {
+          "description": "Use the exact collection revision from the latest read. Read again after editing the collection or its rules.",
           "type": "string"
         },
         "rule_id": {
@@ -4402,7 +5050,8 @@
       },
       "required": [
         "id",
-        "rule_id"
+        "rule_id",
+        "revision"
       ],
       "type": "object"
     },
@@ -4415,7 +5064,7 @@
     "api_key": "collections.translation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/{id}/translations/{locale}",
-    "description": "Fetch one collection translation. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/translations/{locale}. Only the connected store is accessible.",
+    "description": "Fetch one collection translation. Returns the stored translated Collection fields for one locale, each with `value`, `is_outdated` and `word_count`. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/{id}/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4445,7 +5094,7 @@
     "api_key": "collections.translation.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/collections/{id}/translations/{locale}",
-    "description": "Set one collection translation. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/collections/{id}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Set one collection translation. Writes translated Collection fields for one locale. Empty values clear the matching field translation. A translated slug must be unique among the URLs of this type in that language (a translated slug, or the source slug where there is none). A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/collections/{id}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4484,7 +5133,7 @@
     "api_key": "collections.translation.batch-get",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/translations/{locale}",
-    "description": "Fetch collection translations in batch. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/translations/{locale}. Only the connected store is accessible.",
+    "description": "Fetch collection translations in batch. Returns a `resources` entry keyed by `collection:{id}` for each requested collection. A collection without stored translations has an empty object. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -4714,6 +5363,52 @@
       "type": "object"
     },
     "name": "get_category",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "categories.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/categories/{id}/preview",
+    "description": "Open or explicitly share the saved category. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_products. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/categories/{id}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Category id.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_category",
     "scopes": [
       "store:products:read"
     ]
@@ -5096,6 +5791,108 @@
       "type": "object"
     },
     "name": "update_category",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "categories.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/categories/{id}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/categories/{id}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "create_redirect": {
+          "description": "When slug changes, create a redirect from the previous slug. Defaults to true; send false to change the slug without one.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "New plain-text description. Omit to leave it unchanged; send an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_version": {
+          "description": "The `version` from the category you read. If the category changed since then, nothing is saved and `CATEGORY_CHANGED_DURING_EDIT` is returned. Product count changes do not change the version. Omit to save without this check.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Category id.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "image_id": {
+          "description": "New Media-library upload image UUID. Omit to leave the image unchanged; send an empty string to clear it. A non-empty value requires `read_files` access and must reference an image upload in this store.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "New category name. Omit to leave it unchanged; an empty value is invalid.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_id": {
+          "description": "New parent category id. Omit to leave it unchanged; send 0 to move the category to the top level.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "New SEO description. Omit to leave it unchanged; send an empty string to clear it and restore the storefront category-description fallback.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "New SEO title. Omit to leave it unchanged; send an empty string to clear it and restore the storefront category-name fallback.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "New slug. Omit to leave the current slug unchanged; send an empty string to regenerate it from the name: the new `name` when you send one, otherwise the current name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "template_handle": {
+          "description": "New category template. Omit to leave it unchanged, send `default_category` to use the default category template, or send another category template handle available in the store's active theme. An empty string is invalid. The handles are each template's `handle` in list_theme_templates (`resource_type` `category`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_category_changes",
     "scopes": [
       "store:products:write"
     ]
@@ -6435,6 +7232,52 @@
     ]
   },
   {
+    "api_key": "pages.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/pages/{id}/preview",
+    "description": "Open or explicitly share the saved page. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_pages. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/{id}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Page id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_page",
+    "scopes": [
+      "store:pages:read"
+    ]
+  },
+  {
     "api_key": "pages.metafields.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/pages/{id}/metafields",
@@ -6793,6 +7636,113 @@
       "type": "object"
     },
     "name": "update_page",
+    "scopes": [
+      "store:pages:write"
+    ]
+  },
+  {
+    "api_key": "pages.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/pages/{id}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/pages/{id}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "content": {
+          "description": "HTML content. Omit to leave it unchanged; send null or an empty string, or content with no text and no media, to clear it. Unsafe markup (scripts, frames, event handlers, unsupported links) is removed on save, and the response then lists a warning in `data.content_warnings`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "create_redirect": {
+          "description": "When the slug of a published page changes, create a redirect from the old page URL to the new one. Defaults to true. A draft page had no public URL, so changing its slug never creates a redirect.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "expected_revision": {
+          "description": "Copy revision from Get page. A missing or stale revision returns CONTENT_REVISION_CONFLICT (409), even when nothing would change; reload before retrying.",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Page id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "robots": {
+          "description": "Search visibility: index or noindex. Omit to leave it unchanged. noindex does not restrict who can open the page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "SEO description. Omit to leave it unchanged; send null or an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "SEO title. Omit to leave it unchanged; send null or an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "Optional slug. Omit it to keep the current slug; when supplied it must be non-empty and valid.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "social_image_id": {
+          "description": "Image shown when the page is shared on social media: the id of an uploaded image in this store's Media library. Omit to leave it unchanged; send null or an empty string to remove it. A non-empty value requires `read_files`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "Page status: draft or published. Omit to leave the current status unchanged.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "template_handle": {
+          "description": "Template assignment. Omit to leave the current assignment unchanged, use default_page to reset to the default Page template, and do not send an empty string. The handles are each template's `handle` in list_theme_templates (`resource_type` `page`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Page title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "expected_revision"
+      ],
+      "type": "object"
+    },
+    "name": "preview_page_changes",
     "scopes": [
       "store:pages:write"
     ]
@@ -7275,6 +8225,56 @@
     ]
   },
   {
+    "api_key": "policies.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/policies/{type}/preview",
+    "description": "Open or explicitly share the saved policy. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_pages. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/policies/{type}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
+        },
+        "revision": {
+          "description": "A saved policy revision from its version history. Omit to preview the current policy.",
+          "type": "integer"
+        },
+        "type": {
+          "description": "Policy type: privacy, terms, refund, shipping, cookie, legal_notice, contact_information, or terms_of_sale.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "name": "preview_policy",
+    "scopes": [
+      "store:pages:read"
+    ]
+  },
+  {
     "api_key": "policies.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/policies/{type}",
@@ -7362,6 +8362,106 @@
       "type": "object"
     },
     "name": "update_policy",
+    "scopes": [
+      "store:pages:write"
+    ]
+  },
+  {
+    "api_key": "policies.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/policies/{type}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/policies/{type}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "content": {
+          "description": "HTML content. Omit to leave it unchanged; send null or an empty string, or content with no text and no media, to clear it. Unsafe markup (scripts, frames, event handlers, unsupported links) is removed on save, and the response then lists a warning in `data.content_warnings`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "create_redirect": {
+          "description": "When slug changes, create a redirect from the old policy URL to the new one. Defaults to true. With false, redirects created earlier toward the old URL move to the new URL.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "expected_revision": {
+          "description": "Copy revision from Get policy. A missing or stale revision returns CONTENT_REVISION_CONFLICT (409), even when nothing would change; reload before retrying.",
+          "type": "integer"
+        },
+        "robots": {
+          "description": "Search visibility: index or noindex. Omit to leave it unchanged. noindex keeps the policy out of search results and the sitemap; it does not restrict who can open it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "SEO description. Omit to leave it unchanged; send null or an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "SEO title. Omit to leave it unchanged; send null or an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "Slug. Omit to leave it unchanged; send an empty string to reset to the default slug for the policy type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "social_image_id": {
+          "description": "Image shown when the policy is shared on social media: the id of an uploaded image in this store's Media library. Without one, the store's share image is used, then its logo. Omit to leave it unchanged; send null or an empty string to remove it. A non-empty value requires `read_files`. Deleting the image from the Media library removes it and sends policies/update.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "Policy status: draft or published. Omit to leave it unchanged.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Policy title. Omit to leave it unchanged; when supplied, it must be non-empty after normalization.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Policy type: privacy, terms, refund, shipping, cookie, legal_notice, contact_information, or terms_of_sale.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "expected_revision"
+      ],
+      "type": "object"
+    },
+    "name": "preview_policy_changes",
     "scopes": [
       "store:pages:write"
     ]
@@ -7723,13 +8823,35 @@
     "api_key": "blog_posts.preview",
     "api_method": "POST",
     "api_path": "/api/2025-01/blog/posts/{id}/preview",
-    "description": "Get a short-lived storefront preview link for a blog post. Returns `url`, the blog post's storefront address with a signed `content_preview` parameter for the current saved revision, published or not. Anyone with the link can open it for up to 2 hours. Request a new link after saving changes. Share it only with people who may see the unpublished blog post. Send no body, or `{}`. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/{id}/preview. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Open or explicitly share the saved blog post. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_blog. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/{id}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
         "id": {
           "description": "Blog Post id.",
           "minLength": 1,
+          "type": "string"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
           "type": "string"
         }
       },
@@ -8196,6 +9318,161 @@
       "type": "object"
     },
     "name": "update_blog_post",
+    "scopes": [
+      "store:blog:write"
+    ]
+  },
+  {
+    "api_key": "blog_posts.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/blog/posts/{id}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/posts/{id}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "author_ref": {
+          "description": "Store-scoped blog author id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category_ids": {
+          "description": "Category ids to assign.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "content": {
+          "description": "Optional HTML content. Unsafe markup (scripts, frames, event handlers, unsupported links) is removed on save, and the response then lists a warning in `data.content_warnings`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "create_redirect": {
+          "description": "When the slug of a published post changes, create a redirect from the previous post URL. Defaults to true. A draft, scheduled or archived post had no public URL, so changing its slug never creates a redirect. With false no redirect is created and redirects to the old URL move to the new one; the storefront still resolves slugs the post has held, in any language, to the post.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "excerpt": {
+          "description": "Optional excerpt.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_revision": {
+          "description": "Copy revision from Get blog post. Missing or stale revisions return CONTENT_REVISION_CONFLICT (409); reload before retrying.",
+          "type": "integer"
+        },
+        "featured_image_id": {
+          "description": "Optional image file id. Non-empty values must reference an image in this store.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Blog Post id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "publish_at": {
+          "description": "Publication time, as a local datetime in the store timezone or RFC 3339 with an offset. Required for scheduled status.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "robots": {
+          "description": "Search visibility: `index` (default) or `noindex`. `noindex` keeps the blog post out of search results and the sitemap; it does not restrict who can open it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "Optional SEO description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "Optional SEO title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "Optional new slug. Omit or send blank to keep the current slug; a non-empty slug is normalized and validated.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "social_image_id": {
+          "description": "Optional image shown when the blog post is shared: the id of an uploaded image in this store's Media library. Without one, the featured image is used. A non-empty value requires `read_files`; on update, null or an empty string clears it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "Post status: draft, scheduled, published, or archived. Defaults to draft on create.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tag_ids": {
+          "description": "Tag ids to assign.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "template_handle": {
+          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_blog`. Use `default_blog` for the default Blog Post template, or pass an alternate Blog Post template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_blog` to reset it to default, and do not send an empty string. The handles are each template's `handle` in list_theme_templates (`resource_type` `blog`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Blog Post title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "expected_revision"
+      ],
+      "type": "object"
+    },
+    "name": "preview_blog_post_changes",
     "scopes": [
       "store:blog:write"
     ]
@@ -8845,6 +10122,52 @@
     ]
   },
   {
+    "api_key": "blog_categories.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/blog/categories/{id}/preview",
+    "description": "Open or explicitly share the saved blog category. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_blog. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/categories/{id}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Blog Category id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_blog_category",
+    "scopes": [
+      "store:blog:read"
+    ]
+  },
+  {
     "api_key": "blog_categories.metafields.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/blog/categories/{id}/metafields",
@@ -9177,6 +10500,101 @@
       "type": "object"
     },
     "name": "update_blog_category",
+    "scopes": [
+      "store:blog:write"
+    ]
+  },
+  {
+    "api_key": "blog_categories.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/blog/categories/{id}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/blog/categories/{id}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "create_redirect": {
+          "description": "When the slug changes, create a redirect from the old URL to the new one. Defaults to true. With false the old URL is left to 404, and redirects that pointed at it move to the new URL.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Plain-text description. Omit to leave it unchanged; send null or an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Blog Category id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "Blog Category name. Omit to leave it unchanged.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "robots": {
+          "description": "Search visibility: `index` (default) or `noindex`. `noindex` keeps the blog category out of search results and the sitemap; it does not restrict who can open it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "SEO description. Omit to leave it unchanged; send null or an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "SEO title. Omit to leave it unchanged; send null or an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "New slug, saved in lowercase. Omit to leave the current slug unchanged; an empty value is invalid.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "social_image_id": {
+          "description": "Optional image shown when the blog category is shared: the id of an uploaded image in this store's Media library. A non-empty value requires `read_files`; null or an empty string means none (on update, clears it). Without one, the blog category page is shared with the store's share image (the SEO override's for that language and country, if one sets it), else the store logo.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "template_handle": {
+          "description": "Template assignment. On create, omitting this field or sending an empty string assigns `default_blog_category`. Use `default_blog_category` for the default Blog Category template, or pass an alternate Blog Category template handle configured for the store. On update, omit `template_handle` to leave the assignment unchanged, use `default_blog_category` to reset it to default, and do not send an empty string. The handles are each template's `handle` in list_theme_templates (`resource_type` `blog_category`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_blog_category_changes",
     "scopes": [
       "store:blog:write"
     ]
@@ -12632,6 +14050,52 @@
     ]
   },
   {
+    "api_key": "brands.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/brands/{id}/preview",
+    "description": "Open or explicitly share the saved brand. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_products. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/brands/{id}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Brand id.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_brand",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
     "api_key": "brands.metafields.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/brands/{id}/metafields",
@@ -12988,6 +14452,94 @@
       "type": "object"
     },
     "name": "update_brand",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "brands.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/brands/{id}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/brands/{id}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "create_redirect": {
+          "description": "When slug changes, create a redirect from the previous slug. Defaults to true; send false to change the slug without one.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "New plain-text description. Omit to leave it unchanged; send an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Brand id.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "image_id": {
+          "description": "New Media-library upload image UUID. Omit to leave the image unchanged; send an empty string to clear it. A non-empty value requires `read_files` access and must reference an image upload in this store.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "New brand name. Omit to leave it unchanged; an empty value is invalid.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "New SEO description. Omit to leave it unchanged; send an empty string to clear it and restore the storefront brand-description fallback.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "New SEO title. Omit to leave it unchanged; send an empty string to clear it and restore the storefront brand-name fallback.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "New slug. Omit to leave the current slug unchanged; send an empty string to regenerate it from the brand name (the new name when `name` is sent too), with `-2`, `-3`, ... added when it is taken.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "template_handle": {
+          "description": "New brand template. Omit to leave it unchanged, send `default_brand` to use the default brand template, or send another brand template handle available in the store's active theme. An empty string is invalid. The handles are each template's `handle` in list_theme_templates (`resource_type` `brand`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_brand_changes",
     "scopes": [
       "store:products:write"
     ]
@@ -13482,6 +15034,52 @@
     ]
   },
   {
+    "api_key": "vendors.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/vendors/{id}/preview",
+    "description": "Open or explicitly share the saved vendor. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_products. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/vendors/{id}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Vendor id.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_vendor",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
     "api_key": "vendors.metafields.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/vendors/{id}/metafields",
@@ -13838,6 +15436,94 @@
       "type": "object"
     },
     "name": "update_vendor",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "vendors.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/vendors/{id}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/vendors/{id}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "create_redirect": {
+          "description": "When slug changes, create a redirect from the previous slug. Defaults to true; send false to change the slug without one.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "New plain-text description. Omit to leave it unchanged; send an empty string to clear it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Vendor id.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "image_id": {
+          "description": "New Media-library upload image UUID. Omit to leave the image unchanged; send an empty string to clear it. A non-empty value requires `read_files` access and must reference an image upload in this store.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "New vendor name. Omit to leave it unchanged; an empty value is invalid.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "New SEO description. Omit to leave it unchanged; send an empty string to clear it and restore the storefront vendor-description fallback.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "New SEO title. Omit to leave it unchanged; send an empty string to clear it and restore the storefront vendor-name fallback.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slug": {
+          "description": "New slug. Omit to leave the current slug unchanged; send an empty string to regenerate it from the vendor name (the new name when `name` is sent too), with `-2`, `-3`, ... added when it is taken.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "template_handle": {
+          "description": "New vendor template. Omit to leave it unchanged, send `default_vendor` to use the default vendor template, or send another vendor template handle available in the store's active theme. An empty string is invalid. The handles are each template's `handle` in list_theme_templates (`resource_type` `vendor`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_vendor_changes",
     "scopes": [
       "store:products:write"
     ]
@@ -38290,6 +39976,52 @@
     ]
   },
   {
+    "api_key": "metaobjects.preview",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/metaobjects/{metaobjectId}/preview",
+    "description": "Open or explicitly share the saved custom content entry. Use action=open to get a one-use URL. Open it in one browser before open_by, within 90 seconds. The preview expires in 15 minutes or when the saved revision changes. Optional locale and country select an available storefront address. Sharing, revoking and discarding also require write_metaobjects. Use action=share to issue a link for up to one hour, or action=revoke to stop your share for this item. Replacing a shared version invalidates your previous link. Use action=discard with the draft_id from a changes preview to release just that private draft. It leaves any shared link in place. The response includes action and, for open or share, url and expires_at. Treat the links as private. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/{metaobjectId}/preview. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Open privately, share this version, revoke your share or discard a private draft.",
+          "enum": [
+            "open",
+            "share",
+            "revoke",
+            "discard"
+          ],
+          "type": "string"
+        },
+        "country": {
+          "description": "Served two-letter country code for the storefront.",
+          "type": "string"
+        },
+        "draft_id": {
+          "description": "Required only for discard. Pass the draft_id returned for your unsaved changes.",
+          "type": "string"
+        },
+        "locale": {
+          "description": "Storefront language code. Omit for the default.",
+          "type": "string"
+        },
+        "metaobject_id": {
+          "description": "Entry id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "metaobject_id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_metaobject",
+    "scopes": [
+      "store:metaobjects:read"
+    ]
+  },
+  {
     "api_key": "metaobjects.get-by-handle",
     "api_method": "GET",
     "api_path": "/api/2025-01/metaobject_definitions/{definitionId}/metaobjects/{handle}",
@@ -38322,30 +40054,6 @@
       "type": "object"
     },
     "name": "get_metaobject_by_handle",
-    "scopes": [
-      "store:metaobjects:read"
-    ]
-  },
-  {
-    "api_key": "metaobjects.preview",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/metaobjects/{metaobjectId}/preview",
-    "description": "Get a short-lived storefront preview link for an entry. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/{metaobjectId}/preview. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "metaobject_id": {
-          "description": "Entry id.",
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "metaobject_id"
-      ],
-      "type": "object"
-    },
-    "name": "preview_metaobject",
     "scopes": [
       "store:metaobjects:read"
     ]
@@ -38543,6 +40251,101 @@
       "type": "object"
     },
     "name": "update_metaobject",
+    "scopes": [
+      "store:metaobjects:write"
+    ]
+  },
+  {
+    "api_key": "metaobjects.preview-draft",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/metaobjects/{metaobjectId}/preview-draft",
+    "description": "Preview unsaved changes without publishing them. Send the same editable fields and revision checks as an update. Validation runs without saving the changes. The default action=open returns a draft_id and a one-use private URL to open within 90 seconds. Use action=discard and that draft_id on the saved preview endpoint to release it early. A draft lasts up to 15 minutes. An unchanged request reuses the stored draft. Replacing it invalidates your previous private draft. Only action=share creates a shareable link, for up to one hour. Revoke it with action=revoke on the saved preview endpoint. A store can have 20 stored previews with 32 MiB of compressed payloads in total. One draft can be at most 8 MiB compressed and 32 MiB before compression. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/metaobjects/{metaobjectId}/preview-draft. Only the connected store is accessible. Give the one-use link directly to the merchant. Do not fetch or unfurl it. Use share only if the merchant asks for a link that other people can open.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "Choose open for a private preview or share for an explicitly shareable link.",
+          "enum": [
+            "open",
+            "share"
+          ],
+          "type": "string"
+        },
+        "fields": {
+          "description": "Field key → value, each in the form of the metafield value of the field's type (lists as JSON arrays in a string). An empty string or null removes a value; on update keys not sent are kept. The values of one entry take at most 64 KB; a list of entry references holds at most 50 entries.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "handle": {
+          "description": "Lowercase letters, numbers and hyphens, at most 255 characters, unique in the type. Generated from the display field (or the type handle) when omitted on create. A changed handle is kept as one of the entry's last 20 old handles.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metaobject_id": {
+          "description": "Entry id.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "revision": {
+          "description": "The entry's updated_at you edited from; an entry changed since is refused with METAOBJECT_ENTRY_CONFLICT.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "robots_follow": {
+          "description": "Allow search engines to follow links on this entry page. Defaults to true.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "robots_index": {
+          "description": "Allow indexing and include eligible entry pages in the sitemap. Defaults to true.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "seo_description": {
+          "description": "At most 160 characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seo_title": {
+          "description": "At most 70 characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "social_image_id": {
+          "description": "Image shown when the entry page is shared: the id of an uploaded image in this store's Media library. A non-empty value requires `read_files`. Without one, the image of the type's `social_image_field_key` field is used, then the store's share image, then its logo. Null or an empty string removes it; on update, omitted keeps it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "draft (default) or active. Draft entries never reach the storefront or feeds.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "metaobject_id"
+      ],
+      "type": "object"
+    },
+    "name": "preview_metaobject_changes",
     "scopes": [
       "store:metaobjects:write"
     ]

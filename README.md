@@ -139,11 +139,32 @@ Order editing uses `get_order`, `get_order_edit_options`, `list_order_edit_shipp
 
 `list_order_statuses` (`store:orders:read`) lists the store's order statuses — the four system statuses and the merchant's own — with the `slug` that `create_order` takes as `status_slug`. Each status lists its `triggers`: events such as a shipment sent or delivered, or the order paid, that move an order to it once, changing only the status. Triggers are managed in Store Admin. Each status's `name` is in the request language — Tringify words the system statuses in every language; the store's own statuses show their translation, else their own name (`source_name`). `get_order_status_translation(s)` and `set_order_status_translation(s)` (`store:orders` + `store:settings.languages`) read and write those translations.
 
-The [complete tool inventory](docs/catalog-tools.md) lists the supported operations and their API counterparts. Use [Build an MCP client](https://dev-docs.tringify.com/apps/connectors/oauth) for authorization and tool discovery. Read the input schema returned by `tools/list` for each tool. Products, Collections, Categories, Attributes, Tags, Languages, and Currencies cover their documented merchant-authorized API endpoints. App-only purchase requirements remain outside user connections. Brands, Vendors, and Files support the tools shown above; their remaining API endpoints are not implied.
+The [complete tool inventory](docs/catalog-tools.md) lists the supported operations and their API counterparts. Use [Build an MCP client](https://dev-docs.tringify.com/apps/connectors/oauth) for authorization and tool discovery. Read the input schema returned by `tools/list` for each tool. Products, Collections, Categories, Attributes, Tags, Languages, and Currencies cover their documented merchant-authorized API endpoints. App-only purchase requirements remain outside user connections. For Brands, Vendors and Files, check the inventory for the available operations.
+
+## Work with collections
+
+Use `list_collections`, `list_collection_products` and `list_collection_product_details` with a page size of 1 to 100 (default 50). Pass the returned `next_cursor` or `previous_cursor` as `cursor`. Start again without a cursor after changing the filters, search, sort order or page size. Product IDs use newest membership first. Product details use title order and accept a title or SKU search. `search_collections` uses numbered pages with 10 suggestions by default and a maximum of 50.
+
+1. Check `get_collection_limits` for operators, limits and rule values. Choose 1 to 50 conditions and at most 250 pins. Only matching products are pinned in Featured order.
+2. Read `get_collection` before changing a collection or one of its rules. Use its `revision` for `preview_collection_changes`, `update_collection`, `add_collection_rule`, `update_collection_rule` and `delete_collection_rule`. After saving, get a fresh revision. If an edit conflicts, show the current rules and pins before retrying.
+3. Check `materializing` before reporting the final count. A rebuild keeps the last completed result available. `checked_at` and `products_changed_at` show when the matches were checked and last changed. Use a single read for `visible_product_count`.
+4. For `bulk_update_collection_status`, specify `is_active` as true or false. Only changed collections count. Review the effects of deletion with the merchant, including discounts, menu items, theme references and custom data. Use the returned confirmation token only for the reviewed selection. If the effects change, show the new review before confirming. A package assignment blocks deletion.
+
+Ordinary collection translations follow Products access. Metafield translations also require the corresponding Languages permission.
+
+## Preview one item
+
+Open a saved product (including a Gift Card product), vendor, brand, category, collection, page, policy, blog post, blog category or custom content entry with the matching preview tool. For example, `preview_collection` takes `id`, with optional `locale` and `country`. Use `preview_collection_changes` with the update fields and current `revision` to check proposed conditions and pins without saving. An entry needs web pages enabled on its type.
+
+- **Open privately** with `action=open`, the default. Give the link directly to the merchant. Opening it yourself or generating a link preview consumes its one use. It must be opened within 90 seconds and stays in that browser for up to 15 minutes.
+- **Share only on request** with `action=share` on the saved item or proposed changes. Anyone with the link can open it for up to an hour, subject to store access restrictions. Sharing a different version replaces that connection’s previous link. A saved link ends when the saved version changes. An unsaved share keeps the reviewed copy.
+- **Stop sharing** with `action=revoke` on the saved preview tool. Use `action=discard` on that tool with the returned `draft_id` to release just the private draft. Repeated requests for the same draft reuse it without extending its expiry.
+
+Opening a saved item needs read access. Previewing edits, sharing, revoking or discarding needs write access to that resource. Changes follow the update tool’s media and revision requirements. Up to 20 stored previews share a 32 MiB compressed budget per store. A draft can use up to 32 MiB before compression and 8 MiB compressed. Opening the saved item privately uses no slot.
 
 ## Pages, policies, and blogs
 
-Pages and Policies require `store:pages:read` or `store:pages:write`. Blog Posts, Tags, Categories, and Authors require `store:blog:read` or `store:blog:write`. These are separate from Products permissions. Translations also require the corresponding Languages permission; attaching a post featured image or author avatar requires Files read access.
+Pages and Policies require `store:pages:read` or `store:pages:write`. Blog Posts, Tags, Categories, and Authors require `store:blog:read` or `store:blog:write`. These are separate from Products permissions. Ordinary translations use the resource’s own access. Translating a metafield also needs the corresponding Languages permission. Attaching a post featured image or author avatar requires Files read access.
 
 Policies are fixed records: use their type for get/update and their UUID for translations. There are no create or delete policy tools. Deleting an author assigned to posts requires a replacement author. Blog Authors have no translation endpoints.
 

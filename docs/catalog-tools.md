@@ -2,12 +2,14 @@
 
 This catalog lists the hosted connector’s supported tools and their native Store API operations. Tool input schemas provide the current field names and types. Access is checked against the connected user and store on every call.
 
+For [item previews](../README.md#preview-one-item), the saved preview tool lists access for opening. Sharing, revoking and discarding also require write access to the item. Tools that preview edits use the update permissions, including Files access when a change requires it. [Collection tools](../README.md#work-with-collections) use the current revision for all individual edits to a collection and its rules.
+
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
 | `get_product_limits` | `GET /api/2025-01/products/limits` | store:products:read |
-| `preview_product` | `POST /api/2025-01/products/{id}/preview` | store:products:read |
 | `list_products` | `GET /api/2025-01/products` | store:products:read |
 | `get_product` | `GET /api/2025-01/products/{id}` | store:products:read |
+| `preview_product` | `POST /api/2025-01/products/{id}/preview` | store:products:read |
 | `get_product_quantity_pricing` | `GET /api/2025-01/products/{id}/quantity-pricing` | store:products:read |
 | `get_product_price_history` | `GET /api/2025-01/products/{id}/price-history` | store:products:read |
 | `list_product_variants` | `GET /api/2025-01/products/{id}/variants` | store:products:read |
@@ -15,6 +17,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `get_product_variant` | `GET /api/2025-01/products/{id}/variants/{variantId}` | store:products:read |
 | `create_product` | `POST /api/2025-01/products` | store:products:write |
 | `update_product` | `PUT /api/2025-01/products/{id}` | store:products:write |
+| `preview_product_changes` | `POST /api/2025-01/products/{id}/preview-draft` | store:products:write |
 | `duplicate_product` | `POST /api/2025-01/products/{id}/duplicate` | store:products:write |
 | `delete_product` | `DELETE /api/2025-01/products/{id}` | store:products:write |
 | `list_product_metafields` | `GET /api/2025-01/products/{id}/metafields` | store:products:read |
@@ -36,16 +39,17 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `bulk_set_product_brand` | `POST /api/2025-01/products/bulk-brand` | store:products:write |
 | `bulk_delete_products` | `POST /api/2025-01/products/bulk-delete` | store:products:write |
 | `bulk_delete_product_variants` | `POST /api/2025-01/products/variants/bulk-delete` | store:products:write |
-| `get_product_translation` | `GET /api/2025-01/products/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_product_translation` | `PUT /api/2025-01/products/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
-| `get_product_translations` | `GET /api/2025-01/products/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_product_translations` | `PUT /api/2025-01/products/translations` | store:products:write, store:settings.languages:write |
-| `get_product_variant_translation` | `GET /api/2025-01/products/{id}/variants/{variantId}/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_product_variant_translation` | `PUT /api/2025-01/products/{id}/variants/{variantId}/translations/{locale}` | store:products:write, store:settings.languages:write |
+| `get_product_translation` | `GET /api/2025-01/products/{id}/translations/{locale}` | store:products:read |
+| `set_product_translation` | `PUT /api/2025-01/products/{id}/translations/{locale}` | store:products:write |
+| `get_product_translations` | `GET /api/2025-01/products/translations/{locale}` | store:products:read |
+| `set_product_translations` | `PUT /api/2025-01/products/translations` | store:products:write |
+| `get_product_variant_translation` | `GET /api/2025-01/products/{id}/variants/{variantId}/translations/{locale}` | store:products:read |
+| `set_product_variant_translation` | `PUT /api/2025-01/products/{id}/variants/{variantId}/translations/{locale}` | store:products:write |
 | `get_collection_limits` | `GET /api/2025-01/collections/limits` | store:products:read |
 | `list_collections` | `GET /api/2025-01/collections` | store:products:read |
 | `search_collections` | `GET /api/2025-01/collections/search` | store:products:read |
 | `get_collection` | `GET /api/2025-01/collections/{id}` | store:products:read |
+| `preview_collection` | `POST /api/2025-01/collections/{id}/preview` | store:products:read |
 | `list_collection_metafields` | `GET /api/2025-01/collections/{id}/metafields` | store:products:read |
 | `set_collection_metafield` | `PUT /api/2025-01/collections/{id}/metafields` | store:products:write |
 | `delete_collection_metafield` | `DELETE /api/2025-01/collections/{id}/metafields/{namespace}/{key}` | store:products:write |
@@ -53,6 +57,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `set_collection_metafield_translation` | `PUT /api/2025-01/collections/{id}/metafields/{namespace}/{key}/translations/{locale}` | store:products:write, store:settings.languages:write |
 | `create_collection` | `POST /api/2025-01/collections` | store:products:write |
 | `update_collection` | `PUT /api/2025-01/collections/{id}` | store:products:write |
+| `preview_collection_changes` | `POST /api/2025-01/collections/{id}/preview-draft` | store:products:write |
 | `delete_collection` | `DELETE /api/2025-01/collections/{id}` | store:products:write |
 | `bulk_delete_collections` | `POST /api/2025-01/collections/bulk-delete` | store:products:write |
 | `bulk_update_collection_status` | `POST /api/2025-01/collections/bulk-activate` | store:products:write |
@@ -62,14 +67,15 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `add_collection_rule` | `POST /api/2025-01/collections/{id}/rules` | store:products:write |
 | `update_collection_rule` | `PUT /api/2025-01/collections/{id}/rules/{rule_id}` | store:products:write |
 | `delete_collection_rule` | `DELETE /api/2025-01/collections/{id}/rules/{rule_id}` | store:products:write |
-| `get_collection_translation` | `GET /api/2025-01/collections/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_collection_translation` | `PUT /api/2025-01/collections/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
-| `get_collection_translations` | `GET /api/2025-01/collections/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_collection_translations` | `PUT /api/2025-01/collections/translations` | store:products:write, store:settings.languages:write |
+| `get_collection_translation` | `GET /api/2025-01/collections/{id}/translations/{locale}` | store:products:read |
+| `set_collection_translation` | `PUT /api/2025-01/collections/{id}/translations/{locale}` | store:products:write |
+| `get_collection_translations` | `GET /api/2025-01/collections/translations/{locale}` | store:products:read |
+| `set_collection_translations` | `PUT /api/2025-01/collections/translations` | store:products:write |
 | `get_category_limits` | `GET /api/2025-01/categories/limits` | store:products:read |
 | `list_categories` | `GET /api/2025-01/categories` | store:products:read |
 | `search_categories` | `GET /api/2025-01/categories/search` | store:products:read |
 | `get_category` | `GET /api/2025-01/categories/{id}` | store:products:read |
+| `preview_category` | `POST /api/2025-01/categories/{id}/preview` | store:products:read |
 | `list_category_metafields` | `GET /api/2025-01/categories/{id}/metafields` | store:products:read |
 | `set_category_metafield` | `PUT /api/2025-01/categories/{id}/metafields` | store:products:write |
 | `delete_category_metafield` | `DELETE /api/2025-01/categories/{id}/metafields/{namespace}/{key}` | store:products:write |
@@ -78,16 +84,17 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `create_category` | `POST /api/2025-01/categories` | store:products:write |
 | `bulk_create_categories` | `POST /api/2025-01/categories/bulk-create` | store:products:write |
 | `update_category` | `PUT /api/2025-01/categories/{id}` | store:products:write |
+| `preview_category_changes` | `POST /api/2025-01/categories/{id}/preview-draft` | store:products:write |
 | `delete_category` | `DELETE /api/2025-01/categories/{id}` | store:products:write |
 | `bulk_delete_categories` | `POST /api/2025-01/categories/bulk-delete` | store:products:write |
 | `create_category_bulk_operation` | `POST /api/2025-01/categories/bulk-operations` | store:products:write |
 | `get_category_bulk_operation` | `GET /api/2025-01/categories/bulk-operations/{operationId}` | store:products:write |
 | `cancel_category_bulk_operation` | `POST /api/2025-01/categories/bulk-operations/{operationId}/cancel` | store:products:write |
 | `acknowledge_category_bulk_operation` | `POST /api/2025-01/categories/bulk-operations/{operationId}/acknowledge` | store:products:write |
-| `get_category_translation` | `GET /api/2025-01/categories/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_category_translation` | `PUT /api/2025-01/categories/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
-| `get_category_translations` | `GET /api/2025-01/categories/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_category_translations` | `PUT /api/2025-01/categories/translations` | store:products:write, store:settings.languages:write |
+| `get_category_translation` | `GET /api/2025-01/categories/{id}/translations/{locale}` | store:products:read |
+| `set_category_translation` | `PUT /api/2025-01/categories/{id}/translations/{locale}` | store:products:write |
+| `get_category_translations` | `GET /api/2025-01/categories/translations/{locale}` | store:products:read |
+| `set_category_translations` | `PUT /api/2025-01/categories/translations` | store:products:write |
 | `get_attribute_limits` | `GET /api/2025-01/attributes/limits` | store:products:read |
 | `list_attributes` | `GET /api/2025-01/attributes` | store:products:read |
 | `search_attributes` | `GET /api/2025-01/attributes/search` | store:products:read |
@@ -114,6 +121,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `list_pages` | `GET /api/2025-01/pages` | store:pages:read |
 | `search_pages` | `GET /api/2025-01/pages/search` | store:pages:read |
 | `get_page` | `GET /api/2025-01/pages/{id}` | store:pages:read |
+| `preview_page` | `POST /api/2025-01/pages/{id}/preview` | store:pages:read |
 | `list_page_metafields` | `GET /api/2025-01/pages/{id}/metafields` | store:pages:read |
 | `set_page_metafield` | `PUT /api/2025-01/pages/{id}/metafields` | store:pages:write |
 | `delete_page_metafield` | `DELETE /api/2025-01/pages/{id}/metafields/{namespace}/{key}` | store:pages:write |
@@ -121,26 +129,30 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `set_page_metafield_translation` | `PUT /api/2025-01/pages/{id}/metafields/{namespace}/{key}/translations/{locale}` | store:pages:write, store:settings.languages:write |
 | `create_page` | `POST /api/2025-01/pages` | store:pages:write |
 | `update_page` | `PUT /api/2025-01/pages/{id}` | store:pages:write |
+| `preview_page_changes` | `POST /api/2025-01/pages/{id}/preview-draft` | store:pages:write |
 | `delete_page` | `DELETE /api/2025-01/pages/{id}` | store:pages:write |
 | `bulk_delete_pages` | `POST /api/2025-01/pages/bulk-delete` | store:pages:write |
-| `get_page_translation` | `GET /api/2025-01/pages/{id}/translations/{locale}` | store:pages:read, store:settings.languages:read |
-| `set_page_translation` | `PUT /api/2025-01/pages/{id}/translations/{locale}` | store:pages:write, store:settings.languages:write |
-| `get_page_translations` | `GET /api/2025-01/pages/translations/{locale}` | store:pages:read, store:settings.languages:read |
-| `set_page_translations` | `PUT /api/2025-01/pages/translations` | store:pages:write, store:settings.languages:write |
+| `get_page_translation` | `GET /api/2025-01/pages/{id}/translations/{locale}` | store:pages:read |
+| `set_page_translation` | `PUT /api/2025-01/pages/{id}/translations/{locale}` | store:pages:write |
+| `get_page_translations` | `GET /api/2025-01/pages/translations/{locale}` | store:pages:read |
+| `set_page_translations` | `PUT /api/2025-01/pages/translations` | store:pages:write |
 | `get_policy_limits` | `GET /api/2025-01/policies/limits` | store:pages:read |
 | `list_policies` | `GET /api/2025-01/policies` | store:pages:read |
 | `get_policy` | `GET /api/2025-01/policies/{type}` | store:pages:read |
+| `preview_policy` | `POST /api/2025-01/policies/{type}/preview` | store:pages:read |
 | `update_policy` | `PUT /api/2025-01/policies/{type}` | store:pages:write |
+| `preview_policy_changes` | `POST /api/2025-01/policies/{type}/preview-draft` | store:pages:write |
 | `list_policy_revisions` | `GET /api/2025-01/policies/{type}/revisions` | store:pages:read |
 | `get_policy_revision` | `GET /api/2025-01/policies/{type}/revisions/{revision}` | store:pages:read |
-| `get_policy_translation` | `GET /api/2025-01/policies/{id}/translations/{locale}` | store:pages:read, store:settings.languages:read |
-| `set_policy_translation` | `PUT /api/2025-01/policies/{id}/translations/{locale}` | store:pages:write, store:settings.languages:write |
-| `get_policy_translations` | `GET /api/2025-01/policies/translations/{locale}` | store:pages:read, store:settings.languages:read |
-| `set_policy_translations` | `PUT /api/2025-01/policies/translations` | store:pages:write, store:settings.languages:write |
+| `get_policy_translation` | `GET /api/2025-01/policies/{id}/translations/{locale}` | store:pages:read |
+| `set_policy_translation` | `PUT /api/2025-01/policies/{id}/translations/{locale}` | store:pages:write |
+| `get_policy_translations` | `GET /api/2025-01/policies/translations/{locale}` | store:pages:read |
+| `set_policy_translations` | `PUT /api/2025-01/policies/translations` | store:pages:write |
 | `get_blog_post_limits` | `GET /api/2025-01/blog/posts/limits` | store:blog:read |
 | `list_blog_posts` | `GET /api/2025-01/blog/posts` | store:blog:read |
 | `search_blog_posts` | `GET /api/2025-01/blog/posts/search` | store:blog:read |
 | `get_blog_post` | `GET /api/2025-01/blog/posts/{id}` | store:blog:read |
+| `preview_blog_post` | `POST /api/2025-01/blog/posts/{id}/preview` | store:blog:read |
 | `list_blog_post_metafields` | `GET /api/2025-01/blog/posts/{id}/metafields` | store:blog:read |
 | `set_blog_post_metafield` | `PUT /api/2025-01/blog/posts/{id}/metafields` | store:blog:write |
 | `delete_blog_post_metafield` | `DELETE /api/2025-01/blog/posts/{id}/metafields/{namespace}/{key}` | store:blog:write |
@@ -148,7 +160,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `set_blog_post_metafield_translation` | `PUT /api/2025-01/blog/posts/{id}/metafields/{namespace}/{key}/translations/{locale}` | store:blog:write, store:settings.languages:write |
 | `create_blog_post` | `POST /api/2025-01/blog/posts` | store:blog:write |
 | `update_blog_post` | `PUT /api/2025-01/blog/posts/{id}` | store:blog:write |
-| `preview_blog_post` | `POST /api/2025-01/blog/posts/{id}/preview` | store:blog:read |
+| `preview_blog_post_changes` | `POST /api/2025-01/blog/posts/{id}/preview-draft` | store:blog:write |
 | `delete_blog_post` | `DELETE /api/2025-01/blog/posts/{id}` | store:blog:write |
 | `bulk_delete_blog_posts` | `POST /api/2025-01/blog/posts/bulk-delete` | store:blog:write |
 | `bulk_update_blog_post_status` | `POST /api/2025-01/blog/posts/bulk-update-status` | store:blog:write |
@@ -156,13 +168,14 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `bulk_assign_blog_post_tags` | `POST /api/2025-01/blog/posts/bulk-assign-tags` | store:blog:write |
 | `bulk_remove_blog_post_categories` | `POST /api/2025-01/blog/posts/bulk-remove-categories` | store:blog:write |
 | `bulk_remove_blog_post_tags` | `POST /api/2025-01/blog/posts/bulk-remove-tags` | store:blog:write |
-| `get_blog_post_translation` | `GET /api/2025-01/blog/posts/{id}/translations/{locale}` | store:blog:read, store:settings.languages:read |
-| `set_blog_post_translation` | `PUT /api/2025-01/blog/posts/{id}/translations/{locale}` | store:blog:write, store:settings.languages:write |
-| `get_blog_post_translations` | `GET /api/2025-01/blog/posts/translations/{locale}` | store:blog:read, store:settings.languages:read |
-| `set_blog_post_translations` | `PUT /api/2025-01/blog/posts/translations` | store:blog:write, store:settings.languages:write |
+| `get_blog_post_translation` | `GET /api/2025-01/blog/posts/{id}/translations/{locale}` | store:blog:read |
+| `set_blog_post_translation` | `PUT /api/2025-01/blog/posts/{id}/translations/{locale}` | store:blog:write |
+| `get_blog_post_translations` | `GET /api/2025-01/blog/posts/translations/{locale}` | store:blog:read |
+| `set_blog_post_translations` | `PUT /api/2025-01/blog/posts/translations` | store:blog:write |
 | `get_blog_category_limits` | `GET /api/2025-01/blog/categories/limits` | store:blog:read |
 | `list_blog_categories` | `GET /api/2025-01/blog/categories` | store:blog:read |
 | `get_blog_category` | `GET /api/2025-01/blog/categories/{id}` | store:blog:read |
+| `preview_blog_category` | `POST /api/2025-01/blog/categories/{id}/preview` | store:blog:read |
 | `list_blog_category_metafields` | `GET /api/2025-01/blog/categories/{id}/metafields` | store:blog:read |
 | `set_blog_category_metafield` | `PUT /api/2025-01/blog/categories/{id}/metafields` | store:blog:write |
 | `delete_blog_category_metafield` | `DELETE /api/2025-01/blog/categories/{id}/metafields/{namespace}/{key}` | store:blog:write |
@@ -170,12 +183,13 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `set_blog_category_metafield_translation` | `PUT /api/2025-01/blog/categories/{id}/metafields/{namespace}/{key}/translations/{locale}` | store:blog:write, store:settings.languages:write |
 | `create_blog_category` | `POST /api/2025-01/blog/categories` | store:blog:write |
 | `update_blog_category` | `PUT /api/2025-01/blog/categories/{id}` | store:blog:write |
+| `preview_blog_category_changes` | `POST /api/2025-01/blog/categories/{id}/preview-draft` | store:blog:write |
 | `delete_blog_category` | `DELETE /api/2025-01/blog/categories/{id}` | store:blog:write |
 | `bulk_delete_blog_categories` | `POST /api/2025-01/blog/categories/bulk-delete` | store:blog:write |
-| `get_blog_category_translation` | `GET /api/2025-01/blog/categories/{id}/translations/{locale}` | store:blog:read, store:settings.languages:read |
-| `set_blog_category_translation` | `PUT /api/2025-01/blog/categories/{id}/translations/{locale}` | store:blog:write, store:settings.languages:write |
-| `get_blog_category_translations` | `GET /api/2025-01/blog/categories/translations/{locale}` | store:blog:read, store:settings.languages:read |
-| `set_blog_category_translations` | `PUT /api/2025-01/blog/categories/translations` | store:blog:write, store:settings.languages:write |
+| `get_blog_category_translation` | `GET /api/2025-01/blog/categories/{id}/translations/{locale}` | store:blog:read |
+| `set_blog_category_translation` | `PUT /api/2025-01/blog/categories/{id}/translations/{locale}` | store:blog:write |
+| `get_blog_category_translations` | `GET /api/2025-01/blog/categories/translations/{locale}` | store:blog:read |
+| `set_blog_category_translations` | `PUT /api/2025-01/blog/categories/translations` | store:blog:write |
 | `get_blog_tag_limits` | `GET /api/2025-01/blog/tags/limits` | store:blog:read |
 | `list_blog_tags` | `GET /api/2025-01/blog/tags` | store:blog:read |
 | `get_blog_tag` | `GET /api/2025-01/blog/tags/{id}` | store:blog:read |
@@ -263,14 +277,16 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `delete_metaobject_definition` | `DELETE /api/2025-01/metaobject_definitions/{definitionId}` | store:metaobjects:write |
 | `list_metaobjects` | `GET /api/2025-01/metaobjects` | store:metaobjects:read |
 | `get_metaobject` | `GET /api/2025-01/metaobjects/{metaobjectId}` | store:metaobjects:read |
+| `preview_metaobject` | `POST /api/2025-01/metaobjects/{metaobjectId}/preview` | store:metaobjects:read |
 | `get_metaobject_by_handle` | `GET /api/2025-01/metaobject_definitions/{definitionId}/metaobjects/{handle}` | store:metaobjects:read |
 | `get_metaobject_usage` | `GET /api/2025-01/metaobjects/{metaobjectId}/used-on` | store:metaobjects:read |
 | `create_metaobject` | `POST /api/2025-01/metaobjects` | store:metaobjects:write |
 | `update_metaobject` | `PUT /api/2025-01/metaobjects/{metaobjectId}` | store:metaobjects:write |
+| `preview_metaobject_changes` | `POST /api/2025-01/metaobjects/{metaobjectId}/preview-draft` | store:metaobjects:write |
 | `bulk_upsert_metaobjects` | `POST /api/2025-01/metaobjects/bulk-upsert` | store:metaobjects:write |
 | `delete_metaobject` | `DELETE /api/2025-01/metaobjects/{metaobjectId}` | store:metaobjects:write |
-| `get_metaobject_translation` | `GET /api/2025-01/metaobjects/{metaobjectId}/translations/{locale}` | store:metaobjects:read, store:settings.languages:read |
-| `set_metaobject_translation` | `PUT /api/2025-01/metaobjects/{metaobjectId}/translations/{locale}` | store:metaobjects:write, store:settings.languages:write |
+| `get_metaobject_translation` | `GET /api/2025-01/metaobjects/{metaobjectId}/translations/{locale}` | store:metaobjects:read |
+| `set_metaobject_translation` | `PUT /api/2025-01/metaobjects/{metaobjectId}/translations/{locale}` | store:metaobjects:write |
 | `create_metaobject_bulk_operation` | `POST /api/2025-01/metaobjects/bulk-operations` | store:metaobjects:write |
 | `get_metaobject_bulk_operation` | `GET /api/2025-01/metaobjects/bulk-operations/{operationId}` | store:metaobjects:write |
 | `cancel_metaobject_bulk_operation` | `POST /api/2025-01/metaobjects/bulk-operations/{operationId}/cancel` | store:metaobjects:write |
@@ -300,6 +316,7 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `list_brands` | `GET /api/2025-01/brands` | store:products:read |
 | `search_brands` | `GET /api/2025-01/brands/search` | store:products:read |
 | `get_brand` | `GET /api/2025-01/brands/{id}` | store:products:read |
+| `preview_brand` | `POST /api/2025-01/brands/{id}/preview` | store:products:read |
 | `list_brand_metafields` | `GET /api/2025-01/brands/{id}/metafields` | store:products:read |
 | `set_brand_metafield` | `PUT /api/2025-01/brands/{id}/metafields` | store:products:write |
 | `delete_brand_metafield` | `DELETE /api/2025-01/brands/{id}/metafields/{namespace}/{key}` | store:products:write |
@@ -307,15 +324,17 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `set_brand_metafield_translation` | `PUT /api/2025-01/brands/{id}/metafields/{namespace}/{key}/translations/{locale}` | store:products:write, store:settings.languages:write |
 | `create_brand` | `POST /api/2025-01/brands` | store:products:write |
 | `update_brand` | `PUT /api/2025-01/brands/{id}` | store:products:write |
+| `preview_brand_changes` | `POST /api/2025-01/brands/{id}/preview-draft` | store:products:write |
 | `delete_brand` | `DELETE /api/2025-01/brands/{id}` | store:products:write |
-| `get_brand_translation` | `GET /api/2025-01/brands/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_brand_translation` | `PUT /api/2025-01/brands/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
-| `get_brand_translations` | `GET /api/2025-01/brands/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_brand_translations` | `PUT /api/2025-01/brands/translations` | store:products:write, store:settings.languages:write |
+| `get_brand_translation` | `GET /api/2025-01/brands/{id}/translations/{locale}` | store:products:read |
+| `set_brand_translation` | `PUT /api/2025-01/brands/{id}/translations/{locale}` | store:products:write |
+| `get_brand_translations` | `GET /api/2025-01/brands/translations/{locale}` | store:products:read |
+| `set_brand_translations` | `PUT /api/2025-01/brands/translations` | store:products:write |
 | `get_vendor_limits` | `GET /api/2025-01/vendors/limits` | store:products:read |
 | `list_vendors` | `GET /api/2025-01/vendors` | store:products:read |
 | `search_vendors` | `GET /api/2025-01/vendors/search` | store:products:read |
 | `get_vendor` | `GET /api/2025-01/vendors/{id}` | store:products:read |
+| `preview_vendor` | `POST /api/2025-01/vendors/{id}/preview` | store:products:read |
 | `list_vendor_metafields` | `GET /api/2025-01/vendors/{id}/metafields` | store:products:read |
 | `set_vendor_metafield` | `PUT /api/2025-01/vendors/{id}/metafields` | store:products:write |
 | `delete_vendor_metafield` | `DELETE /api/2025-01/vendors/{id}/metafields/{namespace}/{key}` | store:products:write |
@@ -323,11 +342,12 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 | `set_vendor_metafield_translation` | `PUT /api/2025-01/vendors/{id}/metafields/{namespace}/{key}/translations/{locale}` | store:products:write, store:settings.languages:write |
 | `create_vendor` | `POST /api/2025-01/vendors` | store:products:write |
 | `update_vendor` | `PUT /api/2025-01/vendors/{id}` | store:products:write |
+| `preview_vendor_changes` | `POST /api/2025-01/vendors/{id}/preview-draft` | store:products:write |
 | `delete_vendor` | `DELETE /api/2025-01/vendors/{id}` | store:products:write |
-| `get_vendor_translation` | `GET /api/2025-01/vendors/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_vendor_translation` | `PUT /api/2025-01/vendors/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
-| `get_vendor_translations` | `GET /api/2025-01/vendors/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_vendor_translations` | `PUT /api/2025-01/vendors/translations` | store:products:write, store:settings.languages:write |
+| `get_vendor_translation` | `GET /api/2025-01/vendors/{id}/translations/{locale}` | store:products:read |
+| `set_vendor_translation` | `PUT /api/2025-01/vendors/{id}/translations/{locale}` | store:products:write |
+| `get_vendor_translations` | `GET /api/2025-01/vendors/translations/{locale}` | store:products:read |
+| `set_vendor_translations` | `PUT /api/2025-01/vendors/translations` | store:products:write |
 | `get_file_limits` | `GET /api/2025-01/files/limits` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
 | `get_storage_quota` | `GET /api/2025-01/files/quota` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
 | `list_files` | `GET /api/2025-01/files` | store:files:read (Media), store:online_store.site_assets:read (Site Assets) or store:content_studio:read (Content Studio library) |
@@ -1125,7 +1145,6 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `list_duty_health_products` | `GET /api/2025-01/markets/duty-health/items` | store:markets:read, store:products:read |
 | `list_orderable_countries` | `GET /api/2025-01/markets/orderable-countries` | store:markets:read, store:orders:write |
 | `bulk_update_page_status` | `POST /api/2025-01/pages/bulk-update-status` | store:pages:write |
-| `preview_metaobject` | `POST /api/2025-01/metaobjects/{metaobjectId}/preview` | store:metaobjects:read |
 | `get_metaobject_theme_samples` | `GET /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:read |
 | `add_metaobject_theme_samples` | `POST /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:write |
 | `bulk_file_usage` | `POST /api/2025-01/files/usage` | store:files:read |
