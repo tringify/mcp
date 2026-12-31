@@ -18,7 +18,7 @@
     "api_key": "product_filters.sources",
     "api_method": "GET",
     "api_path": "/api/2025-01/product-filters/sources",
-    "description": "List attributes and metafield definitions available as filter sources. Each source includes compatible filter types, display choices, and a recommended configuration. Sources already used by a filter are omitted. A metafield definition must be readable by the token, visible on the storefront, and enabled for filtering. metafield_owner_type distinguishes product and variant definitions. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-filters/sources. Only the connected store is accessible.",
+    "description": "List attributes and metafield definitions available as filter sources. Start at `offset=0`, keep the source type and search fixed, and advance by the returned `limit` until you cover `total`. The default is 25 sources and the maximum is 100. Each source includes its supported displays and a recommended configuration. Eligible metafields are single select, lists of single selects, boolean, integer, decimal, color and lists of colors. Sources already used by a filter are omitted. A metafield definition must be readable by the token, visible on the storefront, and enabled for filtering. metafield_owner_type distinguishes product and variant definitions. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-filters/sources. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -53,7 +53,7 @@
     "api_key": "product_filters.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/product-filters",
-    "description": "Search, filter, and sort the store's storefront product filters. Search matches label or filter_key. store_total counts every definition, including disabled ones, even when search or filters narrow the response. The top-level revision covers the complete list; use it when reordering. Each definition has its own revision for updates. source_available reflects whether its source remains eligible and readable by the token. platform_labelled marks a built-in filter that still has its platform label: its label is returned in the store's default language, and Tringify provides it in every storefront language. Sorting this response does not change storefront order. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-filters. Only the connected store is accessible.",
+    "description": "Search, filter, and sort the store's storefront product filters. All matching definitions are returned together, up to 50 including built-in and disabled filters. Search matches `label` or `filter_key`. The `store_total` count includes all definitions. To reorder, use the top-level revision and every ID from an unfiltered read. Each definition has its own revision for edits. `source_available` indicates whether the source remains eligible and readable. The built-in English name is used for a `platform_labelled` filter without a store translation. Sorting this response leaves storefront order unchanged. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-filters. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -109,7 +109,7 @@
           "type": "string"
         },
         "hide_on": {
-          "description": "Never show the filter on these pages. A page in hide_on cannot also be in show_on.",
+          "description": "A target cannot appear in both lists. When ancestor rules overlap, `hide_on` wins. Include descendants only for categories. Clearing the last `show_on` target restores `page_types`.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -257,7 +257,7 @@
     "api_key": "product_filters.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/product-filters/{id}",
-    "description": "Update a filter's label, state, supported presentation, or position. Send the current definition revision. This is a merge update: omitted fields stay unchanged. A stale revision is rejected without saving. You can disable a filter even if its source is no longer eligible or readable. Built-in filter type and display are fixed; their labels, enabled state, and order can change. A built-in filter keeps its platform label, which Tringify provides in every storefront language, while its label equals that platform label in English or in the store's default language; any other label is the store's own text, translated like a custom filter's. Changing a base-language label marks its translations outdated without deleting them. A request that changes nothing leaves the revision unchanged and publishes no webhook; a successful change publishes `product_filters/update` with `changed_fields`. A new `sort_order` moves the filter and sends `product_filters/reorder` (with every filter's new position) instead of listing sort_order in `changed_fields`. Where the filter shows: `page_types` lists the listing pages it appears on (shop, category, collection, vendor, brand, search; all of them by default); `show_on` limits it to specific pages (a category, optionally with all its subcategories, a collection, a vendor or a brand), overriding `page_types`; `hide_on` never shows it on the pages it names, and wins over both. A filter a shopper has already applied always stays so it can be removed, and a filter that cannot narrow the page's results is hidden anyway. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/product-filters/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update a filter's label, state, supported presentation, or position. Send the current definition revision. This is a merge update: omitted fields stay unchanged. A stale revision is rejected without saving. You can disable a filter even if its source is no longer eligible or readable. Built-in filter type and display are fixed; their labels, enabled state, and order can change. A built-in filter keeps its platform label when its name matches the built-in English name. A custom name can be translated like any custom filter label. Changing a base-language label marks its translations outdated without deleting them. A request that changes nothing leaves the revision unchanged and publishes no webhook; a successful change publishes `product_filters/update` with `changed_fields`. A new `sort_order` moves the filter and sends `product_filters/reorder` (with every filter's new position) instead of listing sort_order in `changed_fields`. Where the filter shows: `page_types` lists the listing pages it appears on (shop, category, collection, vendor, brand, search; all of them by default); `show_on` limits it to specific pages (a category, optionally with all its subcategories, a collection, a vendor or a brand), overriding `page_types`; `hide_on` never shows it on the pages it names, and wins over both. A filter a shopper has already applied always stays so it can be removed, and a filter that cannot narrow the page's results is hidden anyway. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/product-filters/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -283,7 +283,7 @@
           ]
         },
         "hide_on": {
-          "description": "Never show the filter on these pages. A page in hide_on cannot also be in show_on.",
+          "description": "A target cannot appear in both lists. When ancestor rules overlap, `hide_on` wins. Include descendants only for categories. Clearing the last `show_on` target restores `page_types`.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -425,7 +425,7 @@
     "api_key": "product_filters.translation.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/product-filters/{id}/translations/{locale}",
-    "description": "Read a filter's label in one locale. The label is the only translatable field on a filter. label.origin is merchant for the store's own translation and platform for a built-in filter that still has its platform label: Tringify provides that label in every storefront language, so it is always present. A renamed built-in filter or a custom filter with no translation returns an empty fields object. Choice labels translate at their source. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-filters/{id}/translations/{locale}. Only the connected store is accessible.",
+    "description": "Read a filter's label in one locale. Only the heading `label` can be translated. A merchant translation has `origin=merchant`. A built-in name supplied for the requested language has `origin=platform`. Without either, the fields object is empty and shoppers see the original label. The current built-in names are English. Translate choices at their source. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-filters/{id}/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -455,7 +455,7 @@
     "api_key": "product_filters.translation.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/product-filters/{id}/translations/{locale}",
-    "description": "Translate a built-in or custom filter's label. Only supplied fields change. label accepts up to 100 characters. An empty string removes the translation; a built-in filter with its platform label then shows the platform label for the locale again, never English. Saving the platform label itself stores nothing. Changing the original label marks translations outdated; they remain visible until updated or removed. Translations do not change filter keys, choice values, matching behavior, or configuration revisions. A saved label publishes `product_filters/translations/update`; a removed one publishes `product_filters/translations/delete`; neither publishes `product_filters/update`. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/product-filters/{id}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Translate a built-in or custom filter's label. Supply a `label` of up to 100 characters. An empty string clears the translation and restores the original heading or built-in English name. Editing the original marks existing translations outdated. They remain visible until updated or removed. Translating a heading preserves filter keys, matching, order and configuration revisions. Saving or clearing a translation sends the corresponding `product_filters/translations/update` or `product_filters/translations/delete` event. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/product-filters/{id}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -494,7 +494,7 @@
     "api_key": "product_filters.translation.batch-get",
     "api_method": "GET",
     "api_path": "/api/2025-01/product-filters/translations/{locale}",
-    "description": "Read several filter labels in one locale. Each resources entry is keyed by product_filter_definition:{id}. label.origin is merchant for the store's own translation and platform for a built-in filter's platform label, which is always present. A renamed built-in filter or a custom filter with no translation has an empty object. Every requested filter must belong to the token's store. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-filters/translations/{locale}. Only the connected store is accessible.",
+    "description": "Read several filter labels in one locale. Each resources entry is keyed by product_filter_definition:{id}. label.origin is merchant for the store's own translation and platform when a built-in label is available for that language. When neither exists the object is empty. Every requested filter must belong to the token's store. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/product-filters/translations/{locale}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -35887,12 +35887,12 @@
     "api_key": "storefront_sorts.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/storefront-sorts",
-    "description": "Get the product sorts the storefront offers, in order, with their names. Every storefront sort is listed once, in storefront order, including hidden ones. `label` is the store's own name in its default language; empty means Tringify's name (`platform_label`, and `platform_labelled` true), which Tringify provides in every storefront language. `labels` holds the store's own name per other store language. Shoppers see, in the default language, `label` or else Tringify's name; in another language, its `labels` entry, else `label`, else Tringify's name in that language. Recently updated is a back-office sort and is never offered on a storefront; search pages add Best match first. `keys` lists the storefront sorts and `label_max_length` bounds names. `revision` is 0 until the store first saves. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/storefront-sorts. Only the connected store is accessible.",
+    "description": "Get the product sorts the storefront offers, in order, with their names. All nine configurable sorts, including hidden ones, are returned in a single response. `label_locales` lists the other enabled store languages for `labels`. The exact language name in `labels` takes precedence over the store’s `label`, then the English `platform_label`. A blank default label sets `platform_labelled` to true. Search adds Best match separately. A storefront may omit price, rating or discount choices without relevant store data. `keys` lists the accepted sorts and `label_max_length` limits each name. Keep the returned `revision`, including 0 before the first save. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/storefront-sorts. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "locale": {
-          "description": "Language code to name `platform_label` in, such as `de`. Omitted: the store's default language.",
+          "description": "Language for the names in the response. Built-in sort names currently use English. Store translations are returned separately in `labels`.",
           "type": "string"
         }
       },
@@ -35907,12 +35907,12 @@
     "api_key": "storefront_sorts.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/storefront-sorts",
-    "description": "Replace the storefront's sort order, visibility and names. Send `sorts` in storefront order with the `revision` from GET. Sorts you leave out keep Tringify's defaults (visible, at the end). Keep at least one visible. An empty `label` returns the sort to Tringify's name; a `labels` entry with an empty name removes that language's name. `labels` keys are the store's other languages. In a language without its own name, shoppers see `label`, or Tringify's name in that language when `label` is empty. A stale revision returns STOREFRONT_SORT_REVISION_STALE. A storefront link that asks for a hidden sort shows the page's default sort. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefront-sorts. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Replace the storefront's sort order, visibility and names. Send the current `revision` and a nonempty `sorts` array in display order. Each entry requires `key` and an explicit `visible` boolean. Include all nine to preserve their settings. Omitted sorts return to their visible defaults at the end. Keep at least one sort visible. Use `label` for the default name and `labels` for overrides keyed by a code in `label_locales`. An omitted or blank name clears that override. A missing translation uses the default name, then the built-in English name. On a stale revision, read and review the latest settings before saving. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefront-sorts. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "locale": {
-          "description": "Language code to name `platform_label` in, such as `de`. Omitted: the store's default language.",
+          "description": "Language for the names in the response. Built-in sort names currently use English. Store translations are returned separately in `labels`.",
           "type": "string"
         },
         "revision": {
@@ -35920,7 +35920,7 @@
           "type": "integer"
         },
         "sorts": {
-          "description": "Storefront sorts in display order.",
+          "description": "A nonempty list in display order. Use each key once.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -35944,7 +35944,7 @@
                 "type": "string"
               },
               "labels": {
-                "description": "The store's own name per other store language, keyed by that language's code. A language left out shows `label`, or Tringify's name when `label` is empty.",
+                "description": "The store's own name per other store language, keyed by that language's code. Omitting a language uses `label`, then the English name.",
                 "type": "object"
               },
               "visible": {
@@ -38973,7 +38973,7 @@
     "api_key": "search.settings.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/search/settings",
-    "description": "Get the store's storefront search settings. Returns whether storefront search and predictive search are on, the result types search returns, and `revision`: send it back when you update. `options.result_types` lists every selectable result type. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/search/settings. Only the connected store is accessible.",
+    "description": "Get the store's storefront search settings. Returns whether storefront search and predictive search are on, the result types search returns, and `revision`: send it back when you update. `options.result_types` lists every selectable result type. Settings apply to all storefronts in the store. Detailed search entries are retained for `options.query_history_retention_days` days. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/search/settings. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -39065,7 +39065,7 @@
     "api_key": "search.jobs.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/search/jobs",
-    "description": "List the store's search index rebuilds, newest first. `page_size` is the `limit` used. Finished rebuilds are kept for a limited time. Each rebuild carries `status_display`, its status in English. A failed rebuild carries `failure_message` with a support reference. `completed_types` of `total_types` resource types are done (`total_types` is 10: products, collections, categories, vendors, brands, pages, policies, blog posts, blog categories and custom content entries); `document_count` is the number of documents indexed so far, one per resource and language whose text differs from the default language's. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/search/jobs. Only the connected store is accessible.",
+    "description": "List the store's search index rebuilds, newest first. Start with `offset=0` and advance by the returned `page_size` until you cover `total`. The default is 20 jobs and the maximum is 100. `page_size_options` gives suggested sizes for a picker. Restart at offset 0 to refresh the newest jobs. Finished rebuilds are kept for a limited time. Each rebuild carries `status_display`, its status in English. A failed rebuild carries `failure_message` with a support reference. `completed_types` of `total_types` resource types are done (`total_types` is 10: products, collections, categories, vendors, brands, pages, policies, blog posts, blog categories and custom content entries); `document_count` is the number of documents indexed so far, one per resource and language whose text differs from the default language's. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/search/jobs. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -39143,7 +39143,7 @@
     "api_key": "search_synonyms.limits",
     "api_method": "GET",
     "api_path": "/api/2025-01/search-synonyms/limits",
-    "description": "Get search synonym limits. Returns validation and list controls. `list_page_size` is the default page size; `list_max_limit` is the maximum accepted size. `page_size_options` suggests UI choices, but any integer from 1 to `list_max_limit` is accepted. `max_terms_per_group` limits terms in one group; `max_groups_per_store` limits the groups a store can have across its languages. `bulk_delete_max` is the most group IDs one bulk delete accepts. `max_term_length` and `search_max_length` count Unicode code points. `sort_columns` lists the accepted sort keys. All fields shown in the response are present. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/search-synonyms/limits. Only the connected store is accessible.",
+    "description": "Get search synonym limits. Returns validation and list controls. `list_page_size` is the default page size; `list_max_limit` is the maximum accepted size. `page_size_options` suggests UI choices, but any integer from 1 to `list_max_limit` is accepted. `max_terms_per_group` limits terms in one group; `max_groups_per_store` limits the groups a store can have across its languages. `bulk_delete_max` limits the number of ID and revision pairs in one bulk deletion. `max_term_length` and `search_max_length` count Unicode code points. `sort_columns` lists the accepted sort keys. All fields shown in the response are present. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/search-synonyms/limits. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -39158,7 +39158,7 @@
     "api_key": "search_synonyms.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/search-synonyms",
-    "description": "List the store's search synonym groups. Omit `locale` to list groups across the store's languages. A supplied locale must be enabled on the store. `data.groups` is an array of complete group objects; `data.total` is the number of groups matching the filters before pagination. `data.store_total` is the number of groups in the store across all languages, whatever the filters. An empty result or a page beyond the end returns `groups: []` and the matching total. The default order is `created_at` descending; ties use ID descending. See the group response fields above. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/search-synonyms. Only the connected store is accessible.",
+    "description": "List the store's search synonym groups. Omit `locale` to list groups across the store's languages. A supplied locale must be enabled on the store. `data.groups` is an array of complete group objects; `data.total` is the number of groups matching the filters before pagination. `data.store_total` is the number of groups in the store across all languages, whatever the filters. An empty result or a page beyond the end returns `groups: []` and the matching total. Start at `page=1`. Keep the search, language, order and `per_page` fixed as you advance until the returned rows cover `data.total`. The default is 25 groups per page, with 100 at most. Newest groups come first by default, with ties ordered by descending ID. Keep each group’s `revision` for changes. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/search-synonyms. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -39229,7 +39229,7 @@
     "api_key": "search_synonyms.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/search-synonyms/{synonymId}",
-    "description": "Update a search synonym group. This PUT merges the supplied fields. Omitted or null fields retain their current values. A supplied `terms` array replaces the whole group; it does not append. The create validation rules still apply, so an empty array cannot clear a group. Changing `locale` moves the group to that enabled language and checks term ownership there. An update that changes nothing, including `{}`, returns the group as it is, without changing `updated_at` or emitting an event. The response contains the complete saved group with `code: SEARCH_SYNONYM_UPDATED` and an English message. A well-formed ID absent from the token's store returns 404. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/search-synonyms/{synonymId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Update a search synonym group. Send the current `revision` in the body. Omitted or null `locale` and `terms` keep their values. Supplying `terms` replaces the complete list. The new terms must meet the create rules. Changing `locale` checks term ownership in the new language. A change returns a new revision and sends `search_synonyms/update`. An unchanged save keeps the revision and sends no event. If another edit has changed the group, list it again and review the changes before retrying. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/search-synonyms/{synonymId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -39239,6 +39239,10 @@
             "string",
             "null"
           ]
+        },
+        "revision": {
+          "description": "Copy the revision of this group from the latest list, create or update response.",
+          "type": "string"
         },
         "synonym_id": {
           "description": "The group's UUID, returned by list or create. Use an ID from the token's store.",
@@ -39257,7 +39261,8 @@
         }
       },
       "required": [
-        "synonym_id"
+        "synonym_id",
+        "revision"
       ],
       "type": "object"
     },
@@ -39270,10 +39275,14 @@
     "api_key": "search_synonyms.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/search-synonyms/{synonymId}",
-    "description": "Delete a search synonym group. Removes the group from the token's store and emits `search_synonyms/delete`. Success has a code and message, with no data object. Repeating the deletion of a well-formed ID returns 404 once the group is absent; there is no restore endpoint. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/search-synonyms/{synonymId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete a search synonym group. Send the group’s current `revision` in the query string. A successful removal emits `search_synonyms/delete`. Success has a code and message, with no data object. Repeating the deletion of a well-formed ID returns 404 once the group is absent; there is no restore endpoint. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/search-synonyms/{synonymId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "revision": {
+          "description": "Copy the revision of this group from the latest list, create or update response.",
+          "type": "string"
+        },
         "synonym_id": {
           "description": "The group's UUID, returned by list or create. Use an ID from the token's store.",
           "minLength": 1,
@@ -39281,7 +39290,8 @@
         }
       },
       "required": [
-        "synonym_id"
+        "synonym_id",
+        "revision"
       ],
       "type": "object"
     },
@@ -39294,20 +39304,35 @@
     "api_key": "search_synonyms.bulk-delete",
     "api_method": "POST",
     "api_path": "/api/2025-01/search-synonyms/bulk-delete",
-    "description": "Delete several search synonym groups in one request. Send up to `bulk_delete_max` group IDs (see the limits endpoint). Duplicate IDs count once. The groups found in the token's store are deleted together in one transaction, each emitting `search_synonyms/delete`; an ID that cannot be deleted is reported in `data.failed` with a `reason`: `INVALID_INPUT` when it is not a well-formed UUID, `SEARCH_SYNONYM_NOT_FOUND` when it names no group in the store. The rest are still deleted. `data.deleted` lists the deleted IDs. The top-level `code` is `SEARCH_SYNONYM_BULK_DELETED` with an English message counting the deleted groups. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/search-synonyms/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete the reviewed versions of several groups. Send up to 100 groups with a distinct ID and current revision for each. A missing revision or duplicate group ID rejects the request. Groups that changed are kept. Check `data.deleted` and `data.failed` even on HTTP 200. Each failure gives the ID and a reason of `SEARCH_SYNONYM_REVISION_STALE`, `SEARCH_SYNONYM_NOT_FOUND` or `INVALID_INPUT` for a malformed ID. Each deletion emits one `search_synonyms/delete` event. Review a changed group before retrying. For more items than one call takes, do not loop: when list_import_types offers an import for this resource, send one CSV import with only the columns being changed (create_import_upload, finalize_import_upload, create_import, then confirm_import after the merchant reviews the preview). Uses the documented Store API fields, validation and permissions for POST /api/2025-01/search-synonyms/bulk-delete. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
-        "ids": {
-          "description": "Group UUIDs to delete, at most `bulk_delete_max`.",
+        "groups": {
+          "description": "One entry per selected group. Use up to `bulk_delete_max` entries.",
           "items": {
-            "type": "string"
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "Group UUID.",
+                "type": "string"
+              },
+              "revision": {
+                "description": "Copy the revision of this group from the latest list, create or update response.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "revision"
+            ],
+            "type": "object"
           },
           "type": "array"
         }
       },
       "required": [
-        "ids"
+        "groups"
       ],
       "type": "object"
     },

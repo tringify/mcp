@@ -599,7 +599,11 @@ This catalog lists the hosted connector’s supported tools and their native Sto
 
 ## Product filters
 
-Filter definitions are capped at 50 per store, including built-in and disabled filters. Source discovery pages accept at most 100 rows. Update requires the definition revision; reorder requires the complete list revision and every definition ID. Only labels are translatable; source values retain their filter tokens. Built-in filters keep a platform label, provided in every storefront language, until the merchant renames them; translation reads return `label.origin` (`merchant` or `platform`), and clearing a translation restores the platform label. Translation tools require both Products and Languages access.
+Use `list_product_filters` for the complete matching list. The store has up to 50 filters, including nine built-in filters and disabled filters. For new sources, call `list_product_filter_sources` with `source_type` and `offset`. Start at zero and add the returned `limit` until you cover `total`. The default is 25 and the maximum is 100. Use the recommended presentation or another choice the source supports. Eligible product and variant metafields include choices, colors, yes/no and numeric values.
+
+Pass the definition revision for an edit. Reordering takes the unfiltered list revision and all IDs, including disabled filters. A nonempty `show_on` overrides the page types. A target can appear in only one list. Overlapping category branches follow `hide_on` first. The two lists share a limit of 100 targets.
+
+Filter label tools use Products access. Translating a heading leaves the choices unchanged. A missing translation uses the original label, which defaults to English for a built-in filter. See [Product filters](https://dev-docs.tringify.com/store-api/2025-01/products/filters) for settings and [filter translations](https://dev-docs.tringify.com/store-api/2025-01/translations/product-filters) for the additional scopes used by direct Store API tokens.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
@@ -610,10 +614,19 @@ Filter definitions are capped at 50 per store, including built-in and disabled f
 | `reorder_product_filters` | `PUT /api/2025-01/product-filters/reorder` | store:products:write |
 | `update_product_filter` | `PUT /api/2025-01/product-filters/{id}` | store:products:write |
 | `delete_product_filter` | `DELETE /api/2025-01/product-filters/{id}` | store:products:write |
-| `get_product_filter_translation` | `GET /api/2025-01/product-filters/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_product_filter_translation` | `PUT /api/2025-01/product-filters/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
-| `get_product_filter_translations` | `GET /api/2025-01/product-filters/translations/{locale}` | store:products:read, store:settings.languages:read |
-| `set_product_filter_translations` | `PUT /api/2025-01/product-filters/translations` | store:products:write, store:settings.languages:write |
+| `get_product_filter_translation` | `GET /api/2025-01/product-filters/{id}/translations/{locale}` | store:products:read |
+| `set_product_filter_translation` | `PUT /api/2025-01/product-filters/{id}/translations/{locale}` | store:products:write |
+| `get_product_filter_translations` | `GET /api/2025-01/product-filters/translations/{locale}` | store:products:read |
+| `set_product_filter_translations` | `PUT /api/2025-01/product-filters/translations` | store:products:write |
+
+## Sorting
+
+`get_storefront_sorts` returns all nine settings together and the languages available for overrides in `label_locales`. Send `update_storefront_sorts` the current revision and a nonempty ordered list. Each sort requires its key and a visible flag. Include all nine to keep existing choices. Missing sorts return to visible defaults at the end. A missing translation uses the store’s default name, then the built-in English name. [Sorting reference](https://dev-docs.tringify.com/store-api/2025-01/products/sorting).
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
+| `get_storefront_sorts` | `GET /api/2025-01/storefront-sorts` | store:products:read |
+| `update_storefront_sorts` | `PUT /api/2025-01/storefront-sorts` | store:products:write |
 
 ## Reviews
 
@@ -931,7 +944,7 @@ Headless tools manage the store's headless storefronts (each its own sales chann
 | `revoke_headless_key` | `POST /api/2025-01/headless-storefronts/{headlessId}/keys/{keyId}/revoke` | store:settings.headless:write |
 | `get_headless_key_usage` | `GET /api/2025-01/headless-storefronts/{headlessId}/usage` | store:settings.headless:read |
 
-## Online Store: preferences, redirects, search, recommendations and messages
+## Online Store preferences and redirects
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
@@ -955,6 +968,13 @@ Headless tools manage the store's headless storefronts (each its own sales chann
 | `update_redirect` | `PUT /api/2025-01/redirects/{redirectId}` | store:online_store.redirects:write |
 | `delete_redirect` | `DELETE /api/2025-01/redirects/{redirectId}` | store:online_store.redirects:write |
 | `bulk_delete_redirects` | `POST /api/2025-01/redirects/bulk-delete` | store:online_store.redirects:write |
+
+## Search
+
+Use the settings revision when changing a store’s search or suggestion settings. Keep at least one result type while search is enabled. Only rebuild for missing results. A store can start one rebuild per hour and run one at a time. To follow it, use the returned job ID. For history, start at offset 0 and advance by `page_size` until you cover `total`. The default is 20 jobs and the maximum is 100. [Search reference](https://dev-docs.tringify.com/store-api/2025-01/online-store/search).
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
 | `get_search_settings` | `GET /api/2025-01/search/settings` | store:online_store.search:read |
 | `update_search_settings` | `PUT /api/2025-01/search/settings` | store:online_store.search:write |
 | `rebuild_search_index` | `POST /api/2025-01/search/reindex` | store:online_store.search:write |
@@ -962,6 +982,15 @@ Headless tools manage the store's headless storefronts (each its own sales chann
 | `list_search_index_jobs` | `GET /api/2025-01/search/jobs` | store:online_store.search:read |
 | `get_active_search_index_job` | `GET /api/2025-01/search/jobs/active` | store:online_store.search:read |
 | `get_search_index_job` | `GET /api/2025-01/search/jobs/{job_id}` | store:online_store.search:read |
+
+## Search synonyms
+
+List groups with `page` starting at 1 and `per_page` from 1 to 100, default 25. Keep the search, language and sort order fixed. Use `total` to stop paging. The store limit of 1,000 groups applies across languages. Each group has 2–25 terms of up to 64 characters.
+
+Read a group before changing it. Supply its `synonym_id` and exact `revision` to update or delete it. For bulk deletion, send `groups` with one `id` and `revision` per selected group, up to 100 groups. Check `failed` as well as `deleted`. Review a stale group with the merchant before retrying. Editing synonyms does not require a rebuild. [Search synonyms reference](https://dev-docs.tringify.com/store-api/2025-01/online-store/search-synonyms).
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
 | `list_search_synonym_languages` | `GET /api/2025-01/search-synonyms/locales` | store:online_store.search:read |
 | `get_search_synonym_limits` | `GET /api/2025-01/search-synonyms/limits` | store:online_store.search:read |
 | `list_search_synonyms` | `GET /api/2025-01/search-synonyms` | store:online_store.search:read |
@@ -969,6 +998,11 @@ Headless tools manage the store's headless storefronts (each its own sales chann
 | `update_search_synonym` | `PUT /api/2025-01/search-synonyms/{synonymId}` | store:online_store.search:write |
 | `delete_search_synonym` | `DELETE /api/2025-01/search-synonyms/{synonymId}` | store:online_store.search:write |
 | `bulk_delete_search_synonyms` | `POST /api/2025-01/search-synonyms/bulk-delete` | store:online_store.search:write |
+
+## Recommendations and storefront messages
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
 | `get_recommendation_limits` | `GET /api/2025-01/recommendations/limits` | store:online_store.recommendations:read |
 | `get_recommendation_settings` | `GET /api/2025-01/recommendations/settings` | store:online_store.recommendations:read |
 | `update_recommendation_settings` | `PUT /api/2025-01/recommendations/settings` | store:online_store.recommendations:write |
@@ -988,8 +1022,6 @@ Headless tools manage the store's headless storefronts (each its own sales chann
 | `get_search_engines` | `GET /api/2025-01/storefronts/{storefrontId}/search-engines` | store:online_store.storefronts:read |
 | `update_search_engines` | `PUT /api/2025-01/storefronts/{storefrontId}/search-engines` | store:online_store.storefronts:write |
 | `list_crawler_visits` | `GET /api/2025-01/storefronts/{storefrontId}/crawler-visits` | store:online_store.storefronts:read |
-| `get_storefront_sorts` | `GET /api/2025-01/storefront-sorts` | store:products:read |
-| `update_storefront_sorts` | `PUT /api/2025-01/storefront-sorts` | store:products:write |
 
 ## Gift Cards
 

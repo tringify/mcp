@@ -1,5 +1,11 @@
 # Changelog
 
+## Filters, sorting and search (31 December 2026)
+
+- Filter label tools follow Products access. Filter sources and rebuild jobs document how to request the next page.
+- Sorting lists the languages available for custom names. Saving requires a revision, at least one sort and an explicit visibility choice for each entry.
+- Synonym edits and deletions require the group revision. Bulk deletion uses `groups` with an ID and revision per entry and reports changed groups in `failed`.
+
 ## Every product to fix for duties (30 December 2026)
 
 - New: `list_duty_health_products` lists the products behind a duty health count, for one problem and, with `rule_id`, one destination.
