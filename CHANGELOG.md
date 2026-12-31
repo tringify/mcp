@@ -1,5 +1,11 @@
 # Changelog
 
+## Online Store recommendations (31 December 2026)
+
+- Read current revisions before replacing settings, rules or a product’s pins. Settings and rules can be saved in one call.
+- Curated product lists use cursors. Exclusions use page numbers and support title and slug search. Existing MCP permission names stay the same.
+- Attribute usage now reports recommendation rules that prevent deletion.
+
 ## Catalog reference and review invitations (31 December 2026)
 
 - The product lists and picker searches now explain their separate paging controls. Filter source offsets start at zero, and an explicit page size must be positive.

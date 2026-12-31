@@ -1031,7 +1031,15 @@ Read a group before changing it. Supply its `synonym_id` and exact `revision` to
 | `delete_search_synonym` | `DELETE /api/2025-01/search-synonyms/{synonymId}` | store:online_store.search:write |
 | `bulk_delete_search_synonyms` | `POST /api/2025-01/search-synonyms/bulk-delete` | store:online_store.search:write |
 
-## Recommendations and storefront messages
+## Recommendations
+
+These tools use the store’s **Online Store > Recommendations** permissions. Products access alone does not grant them. The [Store API reference](https://dev-docs.tringify.com/store-api/2025-01/online-store/recommendations) describes the corresponding token scopes.
+
+Read the current resource before replacing settings, rules or a product’s pins. Send the returned `revision` with the change. To save settings and rules together, pass the seven settings fields, the settings revision, `rules` and the rules revision as `rules_revision` to `update_recommendation_settings`. If a revision is stale, fetch the latest values and reconcile the edits. A failed combined save leaves both unchanged.
+
+Use `list_recommendation_pins` for curated products. Pass `next_cursor` as `cursor` while `has_more` is true. For `list_recommendation_exclusions`, use `page` from 1 and optional `search`. Reset to page 1 when the search or page size changes. The number of matching exclusions is `total`. Use `store_total` to calculate remaining capacity. A bulk response separates products already in the requested state from actual changes through the `changed` count.
+
+A `same_attribute` rule requires the attribute ID as a decimal string. When `usage_sources.recommendations` is true on an attribute, edit the rule before deleting the attribute.
 
 | Tool | Store API operation | Required access |
 | --- | --- | --- |
@@ -1048,6 +1056,11 @@ Read a group before changing it. Supply its `synonym_id` and exact `revision` to
 | `remove_recommendation_exclusion` | `DELETE /api/2025-01/recommendations/exclusions/{productId}` | store:online_store.recommendations:write |
 | `bulk_add_recommendation_exclusions` | `POST /api/2025-01/recommendations/exclusions/bulk-add` | store:online_store.recommendations:write |
 | `bulk_remove_recommendation_exclusions` | `POST /api/2025-01/recommendations/exclusions/bulk-remove` | store:online_store.recommendations:write |
+
+## Storefront messages and search engines
+
+| Tool | Store API operation | Required access |
+| --- | --- | --- |
 | `list_storefront_messages` | `GET /api/2025-01/storefront-messages` | store:online_store.storefront_messages:read |
 | `save_storefront_message` | `PUT /api/2025-01/storefront-messages/overrides` | store:online_store.storefront_messages:write |
 | `reset_storefront_message` | `DELETE /api/2025-01/storefront-messages/overrides/{code}` | store:online_store.storefront_messages:write |

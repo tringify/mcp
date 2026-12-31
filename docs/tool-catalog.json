@@ -6311,7 +6311,7 @@
           "type": "string"
         },
         "in_use": {
-          "description": "`true` for attributes used by products, saved filters or collection rules. Use `false` for unused attributes. Omit for both.",
+          "description": "`true` for attributes used by products, saved filters, collections or recommendations. Use `false` for unused attributes. Omit for both.",
           "type": "boolean"
         },
         "include": {
@@ -41172,7 +41172,7 @@
     "api_key": "recommendations.settings.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/recommendations/settings",
-    "description": "Get store-wide recommendation settings. These settings govern related-product and recently-viewed rails across storefronts. `related_limit` and `recently_viewed_limit` are the most products each rail returns; a theme section can show fewer. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/recommendations/settings. Only the connected store is accessible.",
+    "description": "Get store-wide recommendation settings. These settings apply across storefronts. Keep `revision` for the next update. `related_limit` and `recently_viewed_limit` are the most products each rail returns; a theme section can show fewer. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/recommendations/settings. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {},
@@ -41187,7 +41187,7 @@
     "api_key": "recommendations.settings.update",
     "api_method": "PUT",
     "api_path": "/api/2025-01/recommendations/settings",
-    "description": "Replace store-wide recommendation settings. Send the complete settings object returned by GET. The rail limits must be within `rail_min_limit`–`rail_max_limit`, `history_window_days` one of `history_window_options`, and `cross_device_history` one of `cross_device_modes`. A successful update publishes `recommendations/settings/update`. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/recommendations/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Replace store-wide recommendation settings. Send the complete settings at the top level. The rail limits must be within `rail_min_limit`–`rail_max_limit`, `history_window_days` one of `history_window_options`, and `cross_device_history` one of `cross_device_modes`. Include the top-level `revision` from GET with the seven settings fields. To save settings and rules together, add `rules` and the current `rules_revision`. Both changes commit together or neither does. The combined response includes the new `rules` and `rules_revision`. Only changed values publish events. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/recommendations/settings. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -41218,9 +41218,58 @@
         "related_limit": {
           "description": "Products in the related rail.",
           "type": "integer"
+        },
+        "revision": {
+          "description": "Copy the revision from the latest GET of the same resource. A stale revision returns 409.",
+          "type": "string"
+        },
+        "rules": {
+          "description": "Optional complete ordered list to save with the settings. Supply rules_revision too. An empty list restores the default.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "include_subcategories": {
+                "description": "For same_category: also match products in subcategories.",
+                "type": "boolean"
+              },
+              "match_kind": {
+                "description": "One of `rule_match_kinds` from the limits.",
+                "type": "string"
+              },
+              "match_value": {
+                "description": "Positive attribute ID as a decimal string, only for same_attribute.",
+                "type": "string"
+              },
+              "position": {
+                "description": "Ignored; the array order sets the position.",
+                "type": "integer"
+              },
+              "sort": {
+                "description": "One of `rule_sorts` from the limits.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "match_kind",
+              "sort"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rules_revision": {
+          "description": "Required only with rules. Copy revision from GET /recommendations/rules.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
+        "revision",
         "related_limit",
         "recently_viewed_enabled",
         "recently_viewed_limit",
@@ -41255,10 +41304,14 @@
     "api_key": "recommendations.rules.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/recommendations/rules",
-    "description": "Replace the ordered recommendation rule chain. Send rules in display order, at most `rules_max_per_store`. `same_attribute` requires an attribute id in match_value and no other rule takes one; include_subcategories applies only to same_category and is saved as false elsewhere. The same rule (kind, value, sort and include_subcategories) cannot appear twice. Rules sent from GET can be sent back unchanged: `position` is ignored and set from the array order. Send an empty array to restore the default category best-seller rule. A successful update publishes `recommendations/rules/update`. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/recommendations/rules. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Replace the ordered recommendation rule chain. Send the last `revision` and up to `rules_max_per_store` rules in display order. `same_attribute` requires an attribute id in match_value and no other rule takes one; include_subcategories applies only to same_category and is saved as false elsewhere. The same rule (kind, value, sort and include_subcategories) cannot appear twice. Rules sent from GET can be sent back unchanged: `position` is ignored and set from the array order. Send an empty array to restore the default category best-seller rule. The `bought_together` rule always ranks by purchase frequency. Its sort is stored as `best_selling` and it can occur only once. A change publishes `recommendations/rules/update`. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/recommendations/rules. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "revision": {
+          "description": "Copy the revision from the latest GET of the same resource. A stale revision returns 409.",
+          "type": "string"
+        },
         "rules": {
           "description": "Complete ordered rule list.",
           "items": {
@@ -41273,7 +41326,7 @@
                 "type": "string"
               },
               "match_value": {
-                "description": "The attribute id, for same_attribute only.",
+                "description": "Positive attribute ID as a decimal string, only for same_attribute.",
                 "type": "string"
               },
               "position": {
@@ -41295,6 +41348,7 @@
         }
       },
       "required": [
+        "revision",
         "rules"
       ],
       "type": "object"
@@ -41308,16 +41362,16 @@
     "api_key": "recommendations.pins.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/recommendations/pins",
-    "description": "List products that have pinned recommendation lists. Compact product references are included so clients do not need one product request per row: each carries `pin_count` (how many products it pins) and `image_url` (its main image, null without one). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/recommendations/pins. Only the connected store is accessible.",
+    "description": "List products that have pinned recommendation lists. Lists appear most recently saved first. Pass `next_cursor` as `cursor` while `has_more` is true. The final page omits the cursor. Each product has `pin_count` and a nullable `image_url`. The response does not count every list in the store. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/recommendations/pins. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
-        "limit": {
-          "description": "Page size bounded by the limits response.",
-          "type": "integer"
+        "cursor": {
+          "description": "Opaque next_cursor for this store. Omit to start from the newest list.",
+          "type": "string"
         },
-        "page": {
-          "description": "Page number.",
+        "limit": {
+          "description": "Page size, from 1 to list_max_limit. Omit to use list_default_limit.",
           "type": "integer"
         }
       },
@@ -41332,7 +41386,7 @@
     "api_key": "recommendations.pins.get",
     "api_method": "GET",
     "api_path": "/api/2025-01/recommendations/pins/{productId}",
-    "description": "Get one product's ordered pinned recommendations. The products array follows pin order and contains display identity, including `image_url` (the main image, null without one). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/recommendations/pins/{productId}. Only the connected store is accessible.",
+    "description": "Get one product's ordered pinned recommendations. Keep `revision` even if this product has no pins. The products array follows pin order and contains display identity, including `image_url` (the main image, null without one). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/recommendations/pins/{productId}. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -41356,7 +41410,7 @@
     "api_key": "recommendations.pins.set",
     "api_method": "PUT",
     "api_path": "/api/2025-01/recommendations/pins/{productId}",
-    "description": "Replace one product's ordered pinned recommendations. Pinned products show first in the product's related rail, in this order, before the rules fill the rest. Send at most `pins_max_per_product` ids; an empty array removes every pin. A product cannot pin itself, repeat a related product or pin a gift-only product. Drafts can be pinned and show once active and published; excluded or, with hide_out_of_stock, sold-out pins are skipped. A successful update publishes `recommendations/pins/update`. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/recommendations/pins/{productId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Replace one product's ordered pinned recommendations. Pinned products show first in the product's related rail, in this order, before the rules fill the rest. Send at most `pins_max_per_product` ids; an empty array removes every pin. A product cannot pin itself, repeat a related product or pin a gift-only product. Drafts can be pinned and show once active and published; excluded or, with hide_out_of_stock, sold-out pins are skipped. Send the `revision` from GET for this product. A change publishes `recommendations/pins/update`. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/recommendations/pins/{productId}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -41371,10 +41425,15 @@
             "type": "integer"
           },
           "type": "array"
+        },
+        "revision": {
+          "description": "Copy the revision from the latest GET of the same resource. A stale revision returns 409.",
+          "type": "string"
         }
       },
       "required": [
         "product_id",
+        "revision",
         "related_ids"
       ],
       "type": "object"
@@ -41388,17 +41447,21 @@
     "api_key": "recommendations.exclusions.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/recommendations/exclusions",
-    "description": "List products excluded from all recommendations. Compact product references are returned with the ID list, each with `image_url` (the main image, null without one). Uses the documented Store API fields, validation and permissions for GET /api/2025-01/recommendations/exclusions. Only the connected store is accessible.",
+    "description": "List products excluded from all recommendations. Exclusions appear newest first. Start at `page=1`, increment while `has_more` is true and restart when search or limit changes. `total` counts matches. `store_total` counts all exclusions against the store limit. Each product includes its main `image_url`, null without an image. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/recommendations/exclusions. Only the connected store is accessible.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "limit": {
-          "description": "Page size bounded by the limits response.",
+          "description": "Page size, from 1 to list_max_limit. Omit to use list_default_limit.",
           "type": "integer"
         },
         "page": {
-          "description": "Page number.",
+          "description": "Page number starting at 1.",
           "type": "integer"
+        },
+        "search": {
+          "description": "Search product titles and slugs, up to search_max_length characters. Each space-separated word must match. Punctuation is literal.",
+          "type": "string"
         }
       },
       "type": "object"
