@@ -27269,19 +27269,19 @@
     "api_key": "markets.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/markets/{marketId}",
-    "description": "Permanently delete a market. The primary market cannot be deleted. For any other market, the first request returns `CONFIRMATION_REQUIRED` with `details.warnings` and `details.confirmation_token`: the warnings name the countries the market stops serving and, when there are any, how many of its checkout orders are still waiting for payment (those shoppers can no longer pay). Repeat the request with `confirmed: true` and that token to delete. Deleting a market also deletes its market-specific settings, leaves its countries unassigned, and publishes `markets/delete`. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/markets/{marketId}. Only the connected store is accessible. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Permanently delete a market. The primary market cannot be deleted. For any other market, send the first DELETE without confirmation. HTTP 409 `CONFIRMATION_REQUIRED` returns `error.details.warnings` and a single-use `error.details.confirmation_token`. Show the warnings to the merchant. `error.details.impact` contains `market_name`, `countries` (country codes) and `unpaid_checkout_orders` (a count).\n\nAfter approval, repeat the DELETE with `confirmed: true` and the latest `confirmation_token`. If the market revision, countries, currencies or set of unpaid checkout orders changed, nothing is deleted. The API returns 409 again with `error.details.review_changed: true`, fresh warnings and a new token, even if the count stayed the same. Show the new review and ask for approval again. Never retry automatically.\n\nA successful deletion removes the market settings, leaves its countries unassigned and publishes `markets/delete`. Shoppers cannot start a new payment for affected unpaid checkout orders. Payments already in progress can finish. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/markets/{marketId}. Only the connected store is accessible. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
         "confirmation_token": {
-          "description": "Confirmation token returned by the first delete request.",
+          "description": "Use the latest `error.details.confirmation_token` for this market. It expires after five minutes.",
           "type": [
             "string",
             "null"
           ]
         },
         "confirmed": {
-          "description": "Set to `true` when retrying after a `CONFIRMATION_REQUIRED` response.",
+          "description": "Set to `true` only after the merchant approves the latest warnings.",
           "type": [
             "boolean",
             "null"
