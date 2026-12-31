@@ -3527,8 +3527,8 @@
           "description": "Suggestion count, 1 to `search_max_limit` (50); defaults to `search_default_limit` (10).",
           "type": "integer"
         },
-        "offset": {
-          "description": "Number of suggestions to skip.",
+        "page": {
+          "description": "Page number from 1 through 10,000. Keep the same limit as you go.",
           "type": "integer"
         },
         "q": {
@@ -4655,7 +4655,7 @@
           "type": "string"
         },
         "tree": {
-          "description": "When true and no search or filters are active, paginate roots by `limit`, then nest an ancestor-first prefix of their combined subtrees up to `request_caps.tree_max_limit` total nodes. `truncated: true` means later nodes were omitted by that expansion cap; it is independent of root-page `has_next`. Search or filter parameters return the complete flat cursor-paginated result instead. Accepted values: true, false.",
+          "description": "With no search or filters, page through roots and expand children within the response limits. Check `children_truncated` at each level independently of the root page’s `has_next`.",
           "type": "boolean"
         }
       },
@@ -4679,7 +4679,7 @@
           "type": "integer"
         },
         "page": {
-          "description": "Page number, from 1.",
+          "description": "Page number from 1 through 10,000. Keep the same limit as you go.",
           "type": "integer"
         },
         "q": {
@@ -5514,7 +5514,7 @@
           "type": "string"
         },
         "in_use": {
-          "description": "`true` for attributes used by variants, `false` for unused ones. Omit for both.",
+          "description": "`true` for attributes used by products, saved filters or collection rules. Use `false` for unused attributes. Omit for both.",
           "type": "boolean"
         },
         "include": {
@@ -5561,12 +5561,8 @@
           "description": "Page size, 1-50 (default 10).",
           "type": "integer"
         },
-        "offset": {
-          "description": "Matches to skip instead of `page`, from 0. Kept for existing callers; send `page` or `offset`, not both.",
-          "type": "integer"
-        },
         "page": {
-          "description": "Page number, from 1.",
+          "description": "Page number from 1 through 10,000. Keep the same limit as you go.",
           "type": "integer"
         },
         "q": {
@@ -5729,7 +5725,7 @@
           ]
         },
         "options": {
-          "description": "Required full replacement option array with at least one option. Existing options include their id; new options use `id: 0`. An existing option sent without `value` keeps its current value. Removing an option used by variants, or changing its `value`, is blocked.",
+          "description": "Required full replacement option array with at least one option. Existing options include their id; new options use `id: 0`. An existing option sent without `value` keeps its current value. An option used by variants or collection rules must keep its ID and value.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -12037,7 +12033,7 @@
           "type": "integer"
         },
         "page": {
-          "description": "Page number.",
+          "description": "Page number from 1 through 10,000. Keep the same limit as you go.",
           "type": "integer"
         },
         "q": {
@@ -12186,7 +12182,7 @@
     "api_key": "tags.delete",
     "api_method": "DELETE",
     "api_path": "/api/2025-01/tags/{id}",
-    "description": "Delete a tag. Deletes the tag and its translations, takes it off its products, and removes the collection rules that use it; order rules that name it stay, and that condition stops matching. Tags have no storefront pages, so no redirect is involved. Each collection that loses a rule sends `collections/update` with `changed_fields` `rules` and its remaining rules, shortly after the delete. When anything uses the tag, the first request returns `CONFIRMATION_REQUIRED` with `error.details.warnings` (a summary to show) and `error.details.impact`: `products.count` (each changed product once), the first 50 changed collections with `collections_total`, the first 50 discounts aimed at those collections with `discounts_total`, and the first 50 order rules that name it with `order_rules_total`. Confirmation covers the full impact, including entries past the first 50. Repeat with `confirmed: true` and the returned `confirmation_token`; if the impact changed in between, a new confirmation is returned. A delete that changes 250 products or fewer completes in the request and sends `products/update` for each changed product. A larger one hides the tag at once (it can no longer be assigned or used in rules), removes its rules at once, and takes it off its products in background batches, each sending `products/update` for the products it changes; the tag is deleted after the last batch. Either way the tag's name and slug are free as soon as the delete returns, so a tag with the same name can be created at once. Deleting a tag sends `tags/delete` and, for each language it was translated into, `tags/translations/delete`, together with the delete; deliveries can arrive in any order. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/tags/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "description": "Delete a tag. Deletes the tag and its translations, takes it off its products, and removes the collection rules that use it; an order rule stays saved and its condition stops matching. A theme product source that selects this tag returns no products until you change the selection. Tags have no storefront pages, so no redirect is involved. Each collection that loses a rule sends `collections/update` with `changed_fields` `rules` and its remaining rules, shortly after the delete. When anything uses the tag, the first request returns `CONFIRMATION_REQUIRED` with `error.details.warnings` (a summary to show) and `error.details.impact`: `products.count` (each changed product once), the first 50 changed collections with `collections_total`, the first 50 discounts aimed at those collections with `discounts_total`, and the first 50 order rules that name it with `order_rules_total`. Confirmation covers the full impact, including entries past the first 50. Repeat with `confirmed: true` and the returned `confirmation_token`; if the impact changed in between, a new confirmation is returned. A delete that changes 250 products or fewer completes in the request and sends `products/update` for each changed product. A larger one hides the tag at once (it can no longer be assigned or used in rules), removes its rules at once, and takes it off its products in background batches, each sending `products/update` for the products it changes; the tag is deleted after the last batch. Either way the tag's name and slug are free as soon as the delete returns, so a tag with the same name can be created at once. Deleting a tag sends `tags/delete` and, for each language it was translated into, `tags/translations/delete`, together with the delete; deliveries can arrive in any order. Uses the documented Store API fields, validation and permissions for DELETE /api/2025-01/tags/{id}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
@@ -12596,7 +12592,7 @@
           "type": "integer"
         },
         "page": {
-          "description": "Page number, from 1.",
+          "description": "Page number from 1 through 10,000. Keep the same limit as you go.",
           "type": "integer"
         },
         "q": {
@@ -13446,7 +13442,7 @@
           "type": "integer"
         },
         "page": {
-          "description": "Page number, from 1.",
+          "description": "Page number from 1 through 10,000. Keep the same limit as you go.",
           "type": "integer"
         },
         "q": {
