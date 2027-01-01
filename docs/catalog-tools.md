@@ -814,10 +814,6 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `create_location` | `POST /api/2025-01/locations` | store:locations:write |
 | `update_location` | `PUT /api/2025-01/locations/{id}` | store:locations:write |
 | `delete_location` | `DELETE /api/2025-01/locations/{id}` | store:locations:write |
-| `get_location_translation` | `GET /api/2025-01/locations/{id}/translations/{locale}` | store:locations:read, store:settings.languages:read |
-| `set_location_translation` | `PUT /api/2025-01/locations/{id}/translations/{locale}` | store:locations:write, store:settings.languages:write |
-| `get_location_translations` | `GET /api/2025-01/locations/translations/{locale}` | store:locations:read, store:settings.languages:read |
-| `set_location_translations` | `PUT /api/2025-01/locations/translations` | store:locations:write, store:settings.languages:write |
 | `reorder_locations` | `POST /api/2025-01/locations/reorder` | store:locations:write |
 | `get_location_fulfillment_settings` | `GET /api/2025-01/locations/fulfillment-settings` | store:locations:read |
 | `update_location_fulfillment_settings` | `PUT /api/2025-01/locations/fulfillment-settings` | store:locations:write |
