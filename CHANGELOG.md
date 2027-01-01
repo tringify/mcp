@@ -152,9 +152,8 @@
 - File tools for the Content Studio library ask for Content Studio; Ad assets stay with Marketing.
 - Connections approved before keep what they could do: they hold the new permissions too.
 
-## Headless permission (22 December 2026)
+## Translation scopes (22 December 2026)
 
-- Headless storefront tools (`list_headless_storefronts`, `get_headless_storefront`, `create_headless_storefront`, `update_headless_storefront`, `delete_headless_storefront`, `create_headless_key`, `revoke_headless_key`, `get_headless_key_usage`) now ask for the Headless permission (`settings.headless`) instead of Storefronts. The Store API scopes stay `read_headless` and `write_headless`.
 - The `read_translations` and `write_translations` scopes are described as what they cover: the stores languages, and the translations of every resource, each with that resources own scope.
 
 ## Inbox email: only forwarded email is kept (21 December 2026)
@@ -189,10 +188,6 @@
 - `list_inbox_messages` takes `date_from` and `date_to` (`YYYY-MM-DD`, days in the store's time zone, both included) to list conversations by the date of their last message; an invalid date, or `date_to` before `date_from`, is refused with `INVALID_INPUT`.
 - `get_inbox_message` returns a conversation's latest 500 messages (oldest first) and `older_messages: true` when it has more.
 - `get_inbox_message` takes `before` (a message id in the conversation) for the 500 messages before it, so a long conversation can be read in full; `older_messages` again says whether more remain.
-
-## Headless key usage: custom date range — 17 December 2026
-
-- `get_headless_key_usage` takes `from` and `to` (`YYYY-MM-DD`, days in the store's time zone within the last 90) for a custom range; `days` (7, 30 or 90) is no longer required. A range that is not two such days with `from` on or before `to` is refused with `HEADLESS_USAGE_RANGE_INVALID`.
 
 ## Returned shipments: search, filters and resends — 14 December 2026
 
@@ -231,12 +226,6 @@
 
 - Removed the 12 AI Studio tools (`get_ai_studio_limits`, `scan_ai_studio_seo` and the `*_ai_studio_job*` tools) and the 15 Product Studio tools (`get_product_studio_contract` and the `*_product_studio_*` blueprint, design and job tools). Both features are gone; the other AI tools (image generation and edits, product shots, alt text, translations) are unchanged.
 - File type `product_studio_design` no longer exists.
-
-## Headless storefront tools — 11 December 2026
-
-- Added `list_headless_storefronts`, `get_headless_storefront`, `create_headless_storefront`, `update_headless_storefront` and `delete_headless_storefront` (`store:online_store.storefronts:read` / `write`): the store's headless storefronts, each its own sales channel, with their allowed origins and keys.
-- Added `create_headless_key` and `revoke_headless_key`: a storefront key (`kind: public`, `tfpk_`) for browser and app code, or a server key (`kind: private`, `tfsk_`), whose token is returned only once. A revoked key is refused within about 10 seconds.
-- Added `get_headless_key_usage`: each key's requests per day over 7, 30 or 90 days, on the store's calendar days.
 
 ## Consent banner and general settings tools — 10 December 2026
 
@@ -289,7 +278,7 @@
 - `mood` (`clean_studio`, `warm_natural` or `minimal`) and `brand_colors` (up to 3 `#RRGGBB` colours) style the scene around the product; the product keeps its own colours. An invalid value returns `STORAGE_PRODUCT_SHOT_STYLE_INVALID`.
 - The store's own scenes are kept, the latest 6: `list_product_shot_recent_scenes` lists them and `remove_product_shot_recent_scene` removes one. Both use `store:ai.image_generation:write` and charge nothing.
 - To review shots before they reach a live product, leave out `add_to_product_id` and add the shots the merchant keeps with `update_product`.
-- The inventory also lists the storefront selling mode and app links tools.
+- The inventory also lists the storefront selling mode tools.
 
 ## Partner review edits — 1 December 2026
 
