@@ -1763,7 +1763,7 @@
           "type": "string"
         },
         "variants": {
-          "description": "Variable products only; required (at least one variant). The initial variant set, validated together: combination uniqueness against the declared attributes, attribute coverage, at least one variant, and store-wide SKU uniqueness. Each entry:\n\n- `sku` (string, required) — unique across the entire store.\n- `attribute_values` (array, required) — One entry per declared attribute: `{attribute_id, option_id, sort_order?}`, choosing one of that attribute's options. Without `sort_order`, an entry is stored at its position in this array. Attribute and option ids come from `GET /attributes` (the product's `attribute_ids` must cover every `attribute_id` used). Two variants can never share the same combination.\n- `prices` (array, required) — per-currency rows `{currency_code, regular_price, sale_price?, cost_price?, sale_starts_at?, sale_ends_at?}`; the base currency row is required. Amounts are decimal strings.\n- `title` (string, optional) — auto-composed from option labels (\"Red / M\") unless supplied.\n- `barcode` is variant-specific. `condition`, `mpn`, and `no_manufacturer_identifiers` can override the parent’s values. `identifier_status` describes whether identifiers are provided, unknown, or not applicable; use the identifier fields and declaration consistently.\n- `weight`, `weight_unit`, `length`, `width`, `height`, `dimension_unit`, `hs_code`, `country_of_origin` — physical overrides.\n- `inventory_source` (`track` | `none` | `group`), `inventory` (per-location rows `{location_id, quantity, low_stock_threshold?, expected_quantity?}` when tracking), `inventory_group_id` (when `group`).\n- `image_file_id` (string, optional) — Media-library upload UUID; non-empty values require `read_files` in addition to `write_products`. `image_id` selects an existing product gallery row and does not require `read_files`.\n- `max_order_quantity` is an optional per-order cap; `overall_low_stock_threshold` (total available stock across all locations) applies only to directly tracked stock. Change it later with `variants` on Product update or the variant set-threshold endpoint.\n- `sort_order` (integer, optional) — the variant's place in variant lists. Without it, the variant is stored at its position in this array (0 for the first).\n\nCreate supplies the initial set here. Later edits use the delta fields on Product update; read operations use the paginated Variant endpoints.",
+          "description": "Variable products only; required (at least one variant). The initial variant set, validated together: combination uniqueness against the declared attributes, attribute coverage, at least one variant, and store-wide SKU uniqueness. Each entry:\n\n- `sku` (string, required) — unique across the entire store.\n- `attribute_values` (array, required) — One entry per declared attribute: `{attribute_id, option_id}`, choosing one of that attribute's options. The variant's choices follow the product's order of `attribute_ids`. Attribute and option ids come from `GET /attributes` (the product's `attribute_ids` must cover every `attribute_id` used). Two variants can never share the same combination.\n- `prices` (array, required) — per-currency rows `{currency_code, regular_price, sale_price?, cost_price?, sale_starts_at?, sale_ends_at?}`; the base currency row is required. Amounts are decimal strings.\n- `title` (string, optional) — auto-composed from option labels (\"Red / M\") unless supplied.\n- `barcode` is variant-specific. `condition`, `mpn`, and `no_manufacturer_identifiers` can override the parent’s values. `identifier_status` describes whether identifiers are provided, unknown, or not applicable; use the identifier fields and declaration consistently.\n- `weight`, `weight_unit`, `length`, `width`, `height`, `dimension_unit`, `hs_code`, `country_of_origin` — physical overrides.\n- `inventory_source` (`track` | `none` | `group`), `inventory` (per-location rows `{location_id, quantity, low_stock_threshold?, expected_quantity?}` when tracking), `inventory_group_id` (when `group`).\n- `image_file_id` (string, optional) — Media-library upload UUID; non-empty values require `read_files` in addition to `write_products`. `image_id` selects an existing product gallery row and does not require `read_files`.\n- `max_order_quantity` is an optional per-order cap; `overall_low_stock_threshold` (total available stock across all locations) applies only to directly tracked stock. Change it later with `variants` on Product update or the variant set-threshold endpoint.\n- `sort_order` (integer, optional) — the variant's place in variant lists. Without it, the variant is stored at its position in this array (0 for the first).\n\nCreate supplies the initial set here. Later edits use the delta fields on Product update; read operations use the paginated Variant endpoints.",
           "items": {},
           "type": [
             "array",
@@ -5791,13 +5791,6 @@
             "null"
           ]
         },
-        "sort_order": {
-          "description": "Store-wide display order. Omit to place the attribute after the last one.",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
         "sub_type": {
           "description": "One of `standard`, `swatch`, or `image`. Controls which option fields are required.",
           "type": "string"
@@ -5891,13 +5884,6 @@
           "description": "Optional slug. Omit to keep the current slug; send an empty string to regenerate it from the effective name. Changes are blocked while products or storefront filters use this attribute.",
           "type": [
             "string",
-            "null"
-          ]
-        },
-        "sort_order": {
-          "description": "Store-wide display order. Omit to keep the current position.",
-          "type": [
-            "integer",
             "null"
           ]
         },
@@ -6075,32 +6061,6 @@
       "type": "object"
     },
     "name": "acknowledge_attribute_bulk_operation",
-    "scopes": [
-      "store:products:write"
-    ]
-  },
-  {
-    "api_key": "attributes.reorder",
-    "api_method": "POST",
-    "api_path": "/api/2025-01/attributes/reorder",
-    "description": "Set the order of selected attributes. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/attributes/reorder. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
-    "input_schema": {
-      "additionalProperties": false,
-      "properties": {
-        "attribute_ids": {
-          "description": "Attribute ids in display order.",
-          "items": {
-            "type": "integer"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "attribute_ids"
-      ],
-      "type": "object"
-    },
-    "name": "reorder_attributes",
     "scopes": [
       "store:products:write"
     ]

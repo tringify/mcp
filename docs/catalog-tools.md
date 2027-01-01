@@ -111,7 +111,6 @@ A nonempty catalog `image_id` or an attribute option image also requires `store:
 | `get_attribute_bulk_operation` | `GET /api/2025-01/attributes/bulk-operations/{operationId}` | store:products:write |
 | `cancel_attribute_bulk_operation` | `POST /api/2025-01/attributes/bulk-operations/{operationId}/cancel` | store:products:write |
 | `acknowledge_attribute_bulk_operation` | `POST /api/2025-01/attributes/bulk-operations/{operationId}/acknowledge` | store:products:write |
-| `reorder_attributes` | `POST /api/2025-01/attributes/reorder` | store:products:write |
 | `reorder_attribute_options` | `POST /api/2025-01/attributes/{id}/options/reorder` | store:products:write |
 | `get_attribute_translation` | `GET /api/2025-01/attributes/{id}/translations/{locale}` | store:products:read, store:settings.languages:read |
 | `set_attribute_translation` | `PUT /api/2025-01/attributes/{id}/translations/{locale}` | store:products:write, store:settings.languages:write |
