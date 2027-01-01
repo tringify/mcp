@@ -635,6 +635,10 @@ Send `update_storefront_sorts` the current revision and a nonempty ordered list.
 | --- | --- | --- |
 | `get_storefront_sorts` | `GET /api/2025-01/storefront-sorts` | store:products:read |
 | `update_storefront_sorts` | `PUT /api/2025-01/storefront-sorts` | store:products:write |
+| `get_storefront_sort_translation` | `GET /api/2025-01/storefront-sorts/{key}/translations/{locale}` | store:products:read |
+| `set_storefront_sort_translation` | `PUT /api/2025-01/storefront-sorts/{key}/translations/{locale}` | store:products:write |
+| `get_storefront_sort_translations` | `GET /api/2025-01/storefront-sorts/translations/{locale}` | store:products:read |
+| `set_storefront_sort_translations` | `PUT /api/2025-01/storefront-sorts/translations` | store:products:write |
 
 ## Reviews
 

@@ -35954,6 +35954,178 @@
     ]
   },
   {
+    "api_key": "storefront_sorts.translation.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/storefront-sorts/{key}/translations/{locale}",
+    "description": "Read a sort's name in one locale. Only `label` can be translated. Its source is the store's own name for the sort, or Tringify's English name when the store has not renamed it. Without a translation the fields object is empty and shoppers see that source name. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/storefront-sorts/{key}/translations/{locale}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "The sort's key, `relevance` (Best match) included.",
+          "enum": [
+            "relevance",
+            "featured",
+            "best_selling",
+            "created_at",
+            "title",
+            "title_desc",
+            "price_asc",
+            "price_desc",
+            "top_rated",
+            "discount_desc"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "locale": {
+          "description": "Enabled non-default store locale.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "locale"
+      ],
+      "type": "object"
+    },
+    "name": "get_storefront_sort_translation",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "storefront_sorts.translation.set",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/storefront-sorts/{key}/translations/{locale}",
+    "description": "Translate a sort's name, Best match included. Supply a `label` of up to 60 characters. An empty string clears the translation. Renaming the sort in its default language marks existing translations outdated; they stay visible until updated or removed. This is the same name `labels` of Get storefront sorting returns. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefront-sorts/{key}/translations/{locale}. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "idempotency_key": {
+          "description": "Optional stable key for this translation write. Reuse only for the exact same intended request.",
+          "type": "string"
+        },
+        "key": {
+          "description": "The sort's key, `relevance` (Best match) included.",
+          "enum": [
+            "relevance",
+            "featured",
+            "best_selling",
+            "created_at",
+            "title",
+            "title_desc",
+            "price_asc",
+            "price_desc",
+            "top_rated",
+            "discount_desc"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "locale": {
+          "description": "Enabled non-default store locale.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "translations": {
+          "description": "Field-keyed string values. Only label is supported.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "key",
+        "locale",
+        "translations"
+      ],
+      "type": "object"
+    },
+    "name": "set_storefront_sort_translation",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "storefront_sorts.translation.batch-get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/storefront-sorts/translations/{locale}",
+    "description": "Read several sort names in one locale. Each resources entry is keyed by storefront_sort:{key}. A sort without a translation has an empty object. Fields without a translation in this locale are omitted from the response. An omitted field is not empty: shoppers see the store's base-language value, which the resource's own GET endpoint returns. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/storefront-sorts/translations/{locale}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "keys": {
+          "description": "Comma-separated sort keys.",
+          "type": "string"
+        },
+        "locale": {
+          "description": "Enabled non-default store locale.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "locale",
+        "keys"
+      ],
+      "type": "object"
+    },
+    "name": "get_storefront_sort_translations",
+    "scopes": [
+      "store:products:read"
+    ]
+  },
+  {
+    "api_key": "storefront_sorts.translation.batch-set",
+    "api_method": "PUT",
+    "api_path": "/api/2025-01/storefront-sorts/translations",
+    "description": "Set sort translations for any languages in one call. Each row is one sort in one language: `id`, `locale` (any enabled non-default store locale) and `fields`. Rows for several languages can be mixed in one call; send at most 100 rows (one row = one sort in one locale) and at most one row per sort and locale. Each row is saved on its own: a failing row never stops the others. Empty values clear the matching field translation; omitted fields keep their translation. Every row is validated exactly like the single translation endpoint. The response has `totals` (`rows`, `saved`, `failed`) and one `results` entry per row in request order: `{id, locale, status}` with status `saved` or `failed`. A failed row carries the full `error` (code, message, details); its codes are the single endpoint's codes plus `TRANSLATION_ROW_DUPLICATE`. A top-level `code` and `message` give the outcome: `TRANSLATIONS_SAVED` (200, every row saved), `TRANSLATIONS_PARTIALLY_SAVED` (200, `success: true`; the message counts saved and failed rows and names the failure reasons, e.g. \"2 saved, 1 failed. No source text found for the requested fields (description).\") `TRANSLATIONS_NOT_SAVED_RETRY` (503 with a `Retry-After` header, `success: false`; no row saved because every row failed only with `TRANSLATION_WRITE_BUSY`, so the same call can be sent again after `error.details.retry_after_seconds`) or `TRANSLATIONS_NOT_SAVED` (422, `success: false`; no row saved and at least one row failed for another reason). Both carry the same `totals` and `results` in `error.details`. With an `Idempotency-Key`, repeating the same request re-applies nothing that already saved and retries the failed rows. Send the rows in the same order: a row whose place in the request was used under that key with other values fails with `TRANSLATION_MUTATION_CONFLICT` and saves nothing. A write waits at most 2 seconds for other translation writes of the same item or of a clashing name or slug (for example a translation CSV import writing the same language); writes of other items, types and languages never wait. A row or call that fails with `TRANSLATION_WRITE_BUSY` (HTTP 503) saved nothing: send it again after `error.details.retry_after_seconds` (the call's `Retry-After` header says the same). Every row or call either saved or reports an error; none is left in an unknown state. Uses the documented Store API fields, validation and permissions for PUT /api/2025-01/storefront-sorts/translations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "idempotency_key": {
+          "description": "Optional stable key for this translation write. Reuse only for the exact same intended request.",
+          "type": "string"
+        },
+        "translations": {
+          "description": "Up to 100 rows shaped as {id, locale, fields}. Only `label` is translatable.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "fields": {
+                "description": "Field-keyed translated strings. Only `label` is translatable.",
+                "type": "object"
+              },
+              "id": {
+                "description": "The sort's key.",
+                "type": "string"
+              },
+              "locale": {
+                "description": "Enabled non-default store locale.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "locale",
+              "fields"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "translations"
+      ],
+      "type": "object"
+    },
+    "name": "set_storefront_sort_translations",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
     "api_key": "custom_pixels.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/storefronts/{storefrontId}/custom-pixels",
