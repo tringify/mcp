@@ -764,6 +764,7 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `set_product_variant_threshold` | `POST /api/2025-01/products/{id}/variants/{variantId}/set-threshold` | store:inventory:write |
 | `list_inventory_transfers` | `GET /api/2025-01/transfers` | store:inventory:read |
 | `get_inventory_transfer` | `GET /api/2025-01/transfers/{transferId}` | store:inventory:read |
+| `list_inventory_transfer_receipts` | `GET /api/2025-01/transfers/{transferId}/receipts` | store:inventory:read |
 | `create_inventory_transfer` | `POST /api/2025-01/transfers` | store:inventory:write |
 | `update_inventory_transfer_status` | `PUT /api/2025-01/transfers/{transferId}/status` | store:inventory:write |
 | `bulk_inventory_transfer_status` | `POST /api/2025-01/transfers/bulk-status` | store:inventory:write |
@@ -779,8 +780,9 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `get_inventory_group_limits` | `GET /api/2025-01/inventory-groups/limits` | store:inventory:read |
 | `list_inventory_groups` | `GET /api/2025-01/inventory-groups` | store:inventory:read |
 | `get_inventory_group` | `GET /api/2025-01/inventory-groups/{groupId}` | store:inventory:read |
-| `list_inventory_group_products` | `GET /api/2025-01/inventory-groups/{groupId}/products` | store:inventory:read, store:products:read |
-| `list_inventory_group_variants` | `GET /api/2025-01/inventory-groups/{groupId}/variants` | store:inventory:read, store:products:read |
+| `list_inventory_group_items` | `GET /api/2025-01/inventory-groups/{groupId}/items` | store:inventory:read, store:products:read |
+| `link_inventory_group_item` | `POST /api/2025-01/inventory-groups/{groupId}/items/link` | store:inventory:write, store:products:write |
+| `unlink_inventory_group_item` | `POST /api/2025-01/inventory-groups/{groupId}/items/unlink` | store:inventory:write, store:products:write |
 | `create_inventory_group` | `POST /api/2025-01/inventory-groups` | store:inventory:write |
 | `update_inventory_group` | `PUT /api/2025-01/inventory-groups/{groupId}` | store:inventory:write |
 | `delete_inventory_group` | `DELETE /api/2025-01/inventory-groups/{groupId}` | store:inventory:write |
