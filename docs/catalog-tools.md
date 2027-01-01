@@ -2,7 +2,7 @@
 
 This catalog lists the hosted connector’s supported tools and their native Store API operations. Tool input schemas provide the current field names and types. Access is checked against the connected user and store on every call.
 
-For [item previews](../README.md#preview-one-item), the saved preview tool lists access for opening. Sharing, revoking and discarding also require write access to the item. Tools that preview edits use the update permissions, including Files access when a change requires it. [Collection tools](../README.md#work-with-collections) use the current revision for all individual edits to a collection and its rules.
+[Collection tools](../README.md#work-with-collections) use the current revision for all individual edits to a collection and its rules.
 
 For vendors, brands, categories, attributes, tags and collections, start the list without `cursor`. Set `limit` from 1 to 100 (default 50). Pass back one unchanged cursor at a time with the same filters, order and size. Use a new cursor sequence for each collection’s products. List a collection’s rules in one call.
 
