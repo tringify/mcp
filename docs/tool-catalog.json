@@ -44155,6 +44155,30 @@
     ]
   },
   {
+    "api_key": "locations.make-primary",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/locations/{id}/make-primary",
+    "description": "Make another location the store's primary. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/locations/{id}/make-primary. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Location id.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "make_primary_location",
+    "scopes": [
+      "store:locations:write"
+    ]
+  },
+  {
     "api_key": "locations.reorder",
     "api_method": "POST",
     "api_path": "/api/2025-01/locations/reorder",
