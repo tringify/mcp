@@ -1522,7 +1522,7 @@
           ]
         },
         "category_ids": {
-          "description": "Category IDs in this store, up to max_categories. Duplicates are removed. On update, replaces the assignment set; [] clears it and omission keeps it.",
+          "description": "Category IDs in this store, up to max_categories, in your order. The first is the product's main category: its breadcrumbs on the storefront, in Google's breadcrumb data and in headless, and the category product feeds send. Duplicates are removed, keeping the first. On update, replaces the assignment set and its order, so put another category first to make it the main one; [] clears it and omission keeps it. Reads return `category_ids` and `categories` in the same order.",
           "items": {},
           "type": [
             "array",
@@ -1853,7 +1853,7 @@
           ]
         },
         "category_ids": {
-          "description": "Category IDs in this store, up to max_categories. Duplicates are removed. On update, replaces the assignment set; [] clears it and omission keeps it.",
+          "description": "Category IDs in this store, up to max_categories, in your order. The first is the product's main category: its breadcrumbs on the storefront, in Google's breadcrumb data and in headless, and the category product feeds send. Duplicates are removed, keeping the first. On update, replaces the assignment set and its order, so put another category first to make it the main one; [] clears it and omission keeps it. Reads return `category_ids` and `categories` in the same order.",
           "items": {},
           "type": [
             "array",
@@ -2902,7 +2902,7 @@
           "type": "string"
         },
         "category_ids": {
-          "description": "Non-empty array of category IDs in this store. Duplicates are ignored.",
+          "description": "Non-empty array of category IDs in this store. Duplicates are ignored. Added categories go after each product's own, so its main category (the first) stays.",
           "items": {
             "type": "integer"
           },
@@ -22330,7 +22330,7 @@
           ]
         },
         "category_ids": {
-          "description": "Category IDs in this store, up to max_categories. Duplicates are removed. On update, replaces the assignment set; [] clears it and omission keeps it.",
+          "description": "Category IDs in this store, up to max_categories, in your order. The first is the product's main category: its breadcrumbs on the storefront, in Google's breadcrumb data and in headless, and the category product feeds send. Duplicates are removed, keeping the first. On update, replaces the assignment set and its order, so put another category first to make it the main one; [] clears it and omission keeps it. Reads return `category_ids` and `categories` in the same order.",
           "items": {},
           "type": [
             "array",
