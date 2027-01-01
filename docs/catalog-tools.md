@@ -63,6 +63,10 @@ A nonempty catalog `image_id` or an attribute option image also requires `store:
 | `delete_collection` | `DELETE /api/2025-01/collections/{id}` | store:products:write |
 | `bulk_delete_collections` | `POST /api/2025-01/collections/bulk-delete` | store:products:write |
 | `bulk_update_collection_status` | `POST /api/2025-01/collections/bulk-activate` | store:products:write |
+| `create_collection_bulk_operation` | `POST /api/2025-01/collections/bulk-operations` | store:products:write |
+| `get_collection_bulk_operation` | `GET /api/2025-01/collections/bulk-operations/{operationId}` | store:products:write |
+| `cancel_collection_bulk_operation` | `POST /api/2025-01/collections/bulk-operations/{operationId}/cancel` | store:products:write |
+| `acknowledge_collection_bulk_operation` | `POST /api/2025-01/collections/bulk-operations/{operationId}/acknowledge` | store:products:write |
 | `list_collection_products` | `GET /api/2025-01/collections/{id}/products` | store:products:read |
 | `list_collection_product_details` | `GET /api/2025-01/collections/{id}/products/details` | store:products:read |
 | `list_collection_rules` | `GET /api/2025-01/collections/{id}/rules` | store:products:read |
