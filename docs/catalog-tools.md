@@ -725,7 +725,6 @@ Email subscriber lifecycle webhooks are `subscribers/create`, `subscribers/updat
 | `cancel_customer_bulk_operation` | `POST /api/2025-01/customers/bulk-operations/{operationId}/cancel` | store:customers:write |
 | `acknowledge_customer_bulk_operation` | `POST /api/2025-01/customers/bulk-operations/{operationId}/acknowledge` | store:customers:write |
 | `list_customer_journey` | `GET /api/2025-01/customers/{id}/journey` | store:customers:read |
-| `bulk_set_customer_status` | `POST /api/2025-01/customers/bulk-status` | store:customers:write |
 | `list_customer_addresses` | `GET /api/2025-01/customers/{id}/addresses` | store:customers:read |
 | `get_customer_address` | `GET /api/2025-01/customers/{id}/addresses/{addressId}` | store:customers:read |
 | `create_customer_address` | `POST /api/2025-01/customers/{id}/addresses` | store:customers:write |
@@ -901,8 +900,6 @@ Storefront tools read each storefront with its `go_live` verdict and `cache` sta
 | `update_storefront_page_seo_country` | `PUT /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:write |
 | `delete_storefront_page_seo_country` | `DELETE /api/2025-01/storefronts/{storefrontId}/page-seo/{pageType}/countries/{countryCode}/{locale}` | store:online_store.storefronts:write |
 | `update_storefront_password` | `PUT /api/2025-01/storefronts/{storefrontId}/password` | store:online_store.storefronts:write |
-| `get_storefront_app_links` | `GET /api/2025-01/storefronts/{storefrontId}/app-links` | store:online_store.storefronts:read |
-| `update_storefront_app_links` | `PUT /api/2025-01/storefronts/{storefrontId}/app-links` | store:online_store.storefronts:write |
 | `get_storefront_languages` | `GET /api/2025-01/storefronts/{storefrontId}/languages` | store:online_store.storefronts:read |
 | `set_storefront_languages` | `PUT /api/2025-01/storefronts/{storefrontId}/languages` | store:online_store.storefronts:write |
 | `set_storefront_primary_language` | `PUT /api/2025-01/storefronts/{storefrontId}/languages/primary` | store:online_store.storefronts:write |
@@ -946,21 +943,6 @@ Pixel tools manage a storefront's custom pixels and the merchant's switch for ea
 | `upload_store_font` | `POST /api/2025-01/fonts` | store:online_store.storefronts:write |
 | `update_store_font` | `PATCH /api/2025-01/fonts/{fontId}` | store:online_store.storefronts:write |
 | `delete_store_font` | `DELETE /api/2025-01/fonts/{fontId}` | store:online_store.storefronts:write |
-
-## Online Store: headless storefronts
-
-Headless tools manage the store's headless storefronts (each its own sales channel) and their shopper API keys, with the Headless permission. `create_headless_key` with `kind: private` returns a server key once: give it to the merchant then; lists show a storefront key's token and never a server key's. Revoking a key, or deleting its storefront, refuses it within about 10 seconds. Deleting a headless storefront revokes all its keys and removes its sales channel at once and can't be undone: confirm with the merchant first. Usage is per key, on the store's calendar days, over 7, 30 or 90 days.
-
-| Tool | Store API operation | Required access |
-| --- | --- | --- |
-| `list_headless_storefronts` | `GET /api/2025-01/headless-storefronts` | store:settings.headless:read |
-| `get_headless_storefront` | `GET /api/2025-01/headless-storefronts/{headlessId}` | store:settings.headless:read |
-| `create_headless_storefront` | `POST /api/2025-01/headless-storefronts` | store:settings.headless:write |
-| `update_headless_storefront` | `PATCH /api/2025-01/headless-storefronts/{headlessId}` | store:settings.headless:write |
-| `delete_headless_storefront` | `DELETE /api/2025-01/headless-storefronts/{headlessId}` | store:settings.headless:write |
-| `create_headless_key` | `POST /api/2025-01/headless-storefronts/{headlessId}/keys` | store:settings.headless:write |
-| `revoke_headless_key` | `POST /api/2025-01/headless-storefronts/{headlessId}/keys/{keyId}/revoke` | store:settings.headless:write |
-| `get_headless_key_usage` | `GET /api/2025-01/headless-storefronts/{headlessId}/usage` | store:settings.headless:read |
 
 ## Online Store preferences and redirects
 
@@ -1166,6 +1148,13 @@ Each tool needs the access of the import or export `type` it works on: read for 
 | `bulk_update_page_status` | `POST /api/2025-01/pages/bulk-update-status` | store:pages:write |
 | `get_metaobject_theme_samples` | `GET /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:read |
 | `add_metaobject_theme_samples` | `POST /api/2025-01/metaobject_definitions/theme-samples/{themeId}` | store:metaobjects:write |
+| `get_metaobject_list_seo` | `GET /api/2025-01/metaobject_definitions/{definitionId}/list-seo` | store:metaobjects:read |
+| `update_metaobject_list_seo` | `PUT /api/2025-01/metaobject_definitions/{definitionId}/list-seo` | store:metaobjects:write |
+| `get_metaobject_list_seo_translation` | `GET /api/2025-01/metaobject_definitions/{definitionId}/list-seo/translations/{locale}` | store:metaobjects:read |
+| `set_metaobject_list_seo_translation` | `PUT /api/2025-01/metaobject_definitions/{definitionId}/list-seo/translations/{locale}` | store:metaobjects:write |
+| `get_metaobject_list_seo_country` | `GET /api/2025-01/metaobject_definitions/{definitionId}/list-seo/countries/{countryCode}/{locale}` | store:metaobjects:read |
+| `update_metaobject_list_seo_country` | `PUT /api/2025-01/metaobject_definitions/{definitionId}/list-seo/countries/{countryCode}/{locale}` | store:metaobjects:write |
+| `delete_metaobject_list_seo_country` | `DELETE /api/2025-01/metaobject_definitions/{definitionId}/list-seo/countries/{countryCode}/{locale}` | store:metaobjects:write |
 | `bulk_file_usage` | `POST /api/2025-01/files/usage` | store:files:read |
 
 ## Customer emails

@@ -303,11 +303,11 @@
 - `create_partner_review`, `update_partner_review` and `delete_partner_review` write, change and remove the store owner's review: 1 to 5 stars and 10 to 2,000 characters, optionally signed with the store's name. Reviews appear on the partner's Partner Directory listing at once.
 - Only the store owner can review partners (`PARTNER_REVIEW_OWNER_ONLY`). They use `store:reviews:read` and `store:reviews:write`.
 
-## Customer addresses, privacy requests, journey and bulk status — 29 November 2026
+## Customer addresses, privacy requests and journey — 29 November 2026
 
 - Customer addresses: `list_customer_addresses`, `get_customer_address`, `create_customer_address`, `update_customer_address`, `set_default_customer_address` and `delete_customer_address`. Addresses follow their country's address rules; one default per address type. Changes send the `customer_addresses/create`, `customer_addresses/update` and `customer_addresses/delete` webhooks.
 - Privacy requests: `get_privacy_request_limits`, `list_privacy_requests`, `get_privacy_request` (history in `events`; an approved deletion that cannot run yet is `processing` with `waiting`: `reason`, `reason_display`, `since` and, for `open_orders`, the open orders), `record_privacy_request`, `approve_privacy_request`, `decline_privacy_request`, `extend_privacy_request`, `hold_privacy_request` and `release_privacy_request_hold`. They use `store:customers:read` and `store:customers:write`.
-- `list_customer_journey` reads a customer's timeline. `bulk_set_customer_status` enables or disables customers by id and returns `updated`, `unchanged` and `not_found`. `update_customer_store_credit_settings` replaces the Store Credit checkout policy.
+- `list_customer_journey` reads a customer's timeline. `update_customer_store_credit_settings` replaces the Store Credit checkout policy.
 - `list_customers` filters by `rto_count_min` and `rto_count_max` and sorts by `rto_desc` and `rto_asc`; customers carry `email_verified_at` and `last_login_at`.
 
 ## Resend the Order Placed notification — 29 November 2026
