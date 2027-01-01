@@ -4141,6 +4141,132 @@
     ]
   },
   {
+    "api_key": "collections.bulk-operation.create",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/collections/bulk-operations",
+    "description": "Queue a change to every collection that matches a filter. Selects every collection matching `filter` when the request is made (at most 100000) and applies `action` to them in the background, in steps of at most `bulk_max` from the limits (100 for `delete`); a collection already active or inactive as asked counts as succeeded and sends no webhook. One audit log entry names the collections changed when the operation ends. Actions: `hide` sets each collection to inactive as Bulk activate collections does with `is_active: false`, sending `collections/update` with `changed_fields: [\"is_active\"]` for each one that was active; `show` sets each collection to active as Bulk activate collections does with `is_active: true`, sending `collections/update` with `changed_fields: [\"is_active\"]` for each one that was inactive; `delete` deletes each collection as Bulk delete collections does (rules, translations, custom data values, redirects, menu links, discount targets; `collections/delete` for each); a collection a package assignment rule uses is kept and reported in `failures` with `COLLECTION_IN_PACKAGING_RULE` while the others are deleted. Returns HTTP 202 with the operation; poll Get collection bulk operation until its status is no longer queued. For `delete`, if discounts, menu links, saved theme selections or custom data refer to any selected collection, the first request returns `CONFIRMATION_REQUIRED` with warnings that count them and say what happens to them; repeat it with `confirmed: true` and the returned token. `hide` and `show` need no confirmation. The token covers exactly the collections selected at that moment: if the selection changes before you repeat, the request asks again. Collections created or changed to match after the request are not included. A store runs one collection bulk operation at a time. Reusing `operation_id` with the same `action`, `filter` and `params` returns the existing operation; a different request returns 409. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/bulk-operations. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "One of `hide`, `show`, `delete`.",
+          "enum": [
+            "hide",
+            "show",
+            "delete"
+          ],
+          "type": "string"
+        },
+        "confirmation_token": {
+          "description": "Token returned by the first request.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confirmed": {
+          "description": "Set true when repeating a request that returned `CONFIRMATION_REQUIRED`.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filter": {
+          "description": "The collections to change, as the list filters them: `search` (text in the name or slug) and `status` (active or inactive), as List collections takes them. All optional and combined with AND. An empty or omitted filter selects every collection in the store. An unknown field is refused.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "operation_id": {
+          "description": "A new UUID for this operation. Reuse it only to repeat the same request after an interrupted one.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation_id",
+        "action"
+      ],
+      "type": "object"
+    },
+    "name": "create_collection_bulk_operation",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "collections.bulk-operation.get",
+    "api_method": "GET",
+    "api_path": "/api/2025-01/collections/bulk-operations/{operationId}",
+    "description": "Read a bulk operation's progress and results. Use the operation UUID returned when queueing it, or `current`: the store's running operation, or, when none runs, the caller's newest finished operation not yet acknowledged among those they started in Store Admin. An operation started through the Store API, a connected tool or an app is never returned this way, because whoever started it already has its result: follow it by its UUID. `started_by_you` is true when the caller started the operation. `status` is queued (running), completed, cancelled or failed. `processed` rises from 0 to `total` as the operation works through the collections it selected; `succeeded` and `failed` split it (collections the action leaves as they were count as succeeded). `failures` lists each collection the action could not change with its `code` and `reason` (NOT_FOUND when it was already gone); the first 500 are kept, `failed` counts them all. `summary` is the operation's state in the caller's language. A failed operation keeps what it had already done; `error` says why it stopped. Operations remain available for 30 days after they finish. `current` returns `operation: null` when there is nothing to show. Uses the documented Store API fields, validation and permissions for GET /api/2025-01/collections/bulk-operations/{operationId}. Only the connected store is accessible.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "description": "Operation UUID, or `current` for the store's running operation.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_collection_bulk_operation",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "collections.bulk-operation.cancel",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/collections/bulk-operations/{operationId}/cancel",
+    "description": "Stop a running bulk operation. Stops the operation; the step in progress is rolled back. Collections already changed stay changed; the others are left as they were. Returns the operation with status cancelled. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/bulk-operations/{operationId}/cancel. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "description": "Operation UUID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation_id"
+      ],
+      "type": "object"
+    },
+    "name": "cancel_collection_bulk_operation",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
+    "api_key": "collections.bulk-operation.acknowledge",
+    "api_method": "POST",
+    "api_path": "/api/2025-01/collections/bulk-operations/{operationId}/acknowledge",
+    "description": "Mark a finished bulk operation as seen. After presenting a finished result, acknowledge its UUID so `current` no longer returns it. Only the caller who started the operation can acknowledge it: acknowledging an operation someone else started succeeds without changing it and returns `acknowledged: false`. It stays readable by UUID for 30 days. Repeating it is safe. A running operation cannot be acknowledged. Uses the documented Store API fields, validation and permissions for POST /api/2025-01/collections/bulk-operations/{operationId}/acknowledge. Only the connected store is accessible. Preserve omitted fields. Present confirmation impact before resubmitting with confirmation; inspect bulk success and failure results. Do not retry an uncertain write automatically.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "description": "Operation UUID.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation_id"
+      ],
+      "type": "object"
+    },
+    "name": "acknowledge_collection_bulk_operation",
+    "scopes": [
+      "store:products:write"
+    ]
+  },
+  {
     "api_key": "collections.products.list",
     "api_method": "GET",
     "api_path": "/api/2025-01/collections/{id}/products",
