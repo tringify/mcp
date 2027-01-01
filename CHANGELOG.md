@@ -1,5 +1,10 @@
 # Changelog
 
+## Support cases in parts (2 January 2027)
+
+- The list of a store's support cases uses a cursor: pass `next_cursor` as `cursor`. Page numbers are gone.
+- A case brings its newest messages. While `older_before` is set there are older ones: pass it as `before`.
+
 ## Online Store recommendations (31 December 2026)
 
 - Read current revisions before replacing settings, rules or a product’s pins. Settings and rules can be saved in one call.

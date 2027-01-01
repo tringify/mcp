@@ -45703,20 +45703,20 @@
     "api_method": "GET",
     "api_path": "/api/v1/support/tickets",
     "connector": "store",
-    "description": "List the store's support requests the merchant can see (their own, and the team's when they hold Support): cases with app and theme developers (C-\u003cn\u003e) and requests to Tringify (T-\u003cn\u003e), each with display_status. Makes no changes.",
+    "description": "List the store's support requests the merchant can see (their own, and the team's when they hold Support): cases with app and theme developers (C-\u003cn\u003e) and requests to Tringify (T-\u003cn\u003e), each with display_status, newest change first. next_cursor is set while there are more: pass it as cursor. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "cursor": {
+          "description": "next_cursor of the page before.",
+          "type": "string"
+        },
         "limit": {
           "enum": [
             25,
             50,
             100
           ],
-          "type": "integer"
-        },
-        "page": {
-          "minimum": 1,
           "type": "integer"
         },
         "status": {
@@ -45740,10 +45740,14 @@
     "api_method": "GET",
     "api_path": "/api/v1/support/tickets/{ticketId}",
     "connector": "store",
-    "description": "Read one support request or case with its replies, what was shared, whether the merchant can ask Tringify to step in (escalation.can_escalate) and whether it can be rated. Makes no changes.",
+    "description": "Read one support request or case with its replies, what was shared, whether the merchant can ask Tringify to step in (escalation.can_escalate) and whether it can be rated. Brings the newest replies; older_before is set while there are older ones: pass it as before. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "before": {
+          "description": "older_before of the answer before, for the older part of the conversation.",
+          "type": "string"
+        },
         "case_id": {
           "description": "The case or request id (from the list tool), not its C-/T- number.",
           "type": "string"
@@ -45949,10 +45953,14 @@
     "api_method": "GET",
     "api_path": "/api/v1/support/cases/{caseId}",
     "connector": "developer",
-    "description": "Read one case: the merchant's messages (merchant by first name only), the organization's replies and internal notes, what the merchant shared (store, plan, region, version, recent errors), its status, assignee, the newest AI draft (ai_draft) and other cases from the same store. Makes no changes.",
+    "description": "Read one case: the merchant's messages (merchant by first name only), the organization's replies and internal notes, what the merchant shared (store, plan, region, version, recent errors), its status, assignee, the newest AI draft (ai_draft) and other cases from the same store. Brings the newest messages; older_before is set while there are older ones: pass it as before. Makes no changes.",
     "input_schema": {
       "additionalProperties": false,
       "properties": {
+        "before": {
+          "description": "older_before of the answer before, for the older part of the conversation.",
+          "type": "string"
+        },
         "case_id": {
           "description": "The case or request id (from the list tool), not its C-/T- number.",
           "type": "string"
