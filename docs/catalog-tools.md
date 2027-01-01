@@ -1098,12 +1098,12 @@ Read `get_gift_card` before editing or resending. Use `can_edit_delivery` and `e
 
 ## CSV imports and exports
 
-Translation CSV uses `type: "translations"` and `options: {resource: "message_template" | "email" | "order_status" | "file" | "product_media", locale: "fr"}` for these resources, alongside the other types Tringify returns. List the current import/export types and use their permissions and limits. Upload-intent creation keeps `resource` at its existing top level.
+Translation CSV uses `type: "translations"` and `options: {resource: "message_template" | "email" | "order_status" | "file", locale: "fr"}` for these resources, alongside the other types Tringify returns. List the current import/export types and use their permissions and limits. Upload-intent creation keeps `resource` at its existing top level.
 
 - Message Templates: one SMS/WhatsApp message type and channel per row, field `content`.
 - Emails: one editor text per row, field `content`; `text_id` is `<template UUID>:<exact text_key>`. Subject, preview line, preheader, reachable visual block texts and code-mode text runs have the same granularity as the editor. Keep the exported keys, source columns and template syntax; edit translated text. Layout stays with the source template.
 - Order statuses: one custom status per row, field `name`. System statuses are supplied by Tringify and cannot be translated.
-- Files and Product media: field `alt_text`, addressed by library file UUID / product gallery item ID. File alt text also has the existing individual translation tools.
+- Files: field `alt_text`, addressed by library file UUID. A product photo shows its file's alt text. File alt text also has the existing individual translation tools.
 
 Blank translated cells preserve stored values; `__CLEAR__` clears a translation. Preview counts, row errors, confirmation, job progress and downloads use the ordinary CSV workflow. The standard AI Translator estimate/review/apply flow is available in Store Admin and mobile; there is no public MCP AI job tool or dedicated per-email translation tool. Theme text uses its existing storefront/theme-scoped workflow and CSV format.
 
